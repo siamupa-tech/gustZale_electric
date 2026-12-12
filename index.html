@@ -7,8 +7,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Gust.Zāle" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ef4444' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f97316'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#171110" />
+  <!-- Vector Favicon + Runtime High-Res iOS / Android Home Screen App Button Icons -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2316100f'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%235a231b' stroke='%237c352a' stroke-width='3' stroke-dasharray='7 4.9'/%3E%3Ccircle cx='60' cy='60' r='43' fill='%23181211' stroke='%233d1813' stroke-width='2.5'/%3E%3Ctext x='60' y='36' text-anchor='middle' fill='%23f59e0b' font-family='Arial,sans-serif' font-size='10.5' font-weight='900' letter-spacing='2.4'%3EZ%C4%80LE%3C/text%3E%3Ctext x='60' y='67' text-anchor='middle' fill='%23faf6f0' font-family='Georgia,Times,serif' font-size='33' font-weight='900'%3EGust.%3C/text%3E%3Cpolygon points='63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="webAppManifest" rel="manifest" href="" />
   <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte & Sadalu Pase (v3.4 Ekspluatācija + Vilkšana)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -99,16 +102,34 @@
   <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-        <!-- Title & Badge -->
+        <!-- Brand Logo Emblem + Title & Badge -->
         <div class="flex items-start sm:items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-red-600 text-white">v3.4 PASE</span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">11,05 × 9,43 m • 66 līnijas • Drošinātāji (1.1, 2.4…) &amp; Vājstrāvas porti</span>
+          <div class="flex items-center gap-3">
+            <!-- Gust. Bottle-Cap App Icon Emblem -->
+            <div class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#16100f] p-0.5 shadow-md border border-[#5a231b]/70 flex items-center justify-center" title="Gust.Zāle Aplikācijas ikona">
+              <svg viewBox="0 0 120 120" class="w-full h-full block select-none" aria-label="Gust.Zāle logo">
+                <!-- 24-Point Bottle Crown Cap Scalloped Rim -->
+                <circle cx="60" cy="60" r="52" fill="#4e1d16" />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#783227" stroke-width="5.5" stroke-dasharray="6.8 6.28" stroke-linecap="round" />
+                <circle cx="60" cy="60" r="44" fill="#171110" stroke="#3b1712" stroke-width="2.4" />
+                <!-- Top Hall Tag Above Gust.: ZĀLE -->
+                <text x="60" y="36" text-anchor="middle" fill="#f59e0b" font-size="10.5" font-weight="900" letter-spacing="2.5">ZĀLE</text>
+                <!-- Center Condensed Display Wordmark: Gust. -->
+                <text x="60" y="67" text-anchor="middle" fill="#faf6f0" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="900" textLength="65" lengthAdjust="spacingAndGlyphs">Gust.</text>
+                <!-- Bottom Electricity Lightning Bolt Below Gust. -->
+                <polygon points="63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86" fill="#fbbf24" />
+              </svg>
             </div>
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mt-0.5">
-              GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; Sadalu Ekspluatācijas Pase
-            </h1>
+
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-red-600 text-white">v3.4 PASE</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">11,05 × 9,43 m • 66 līnijas • Drošinātāji (1.1, 2.4…) &amp; Vājstrāvas porti</span>
+              </div>
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mt-0.5">
+                GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; Sadalu Ekspluatācijas Pase
+              </h1>
+            </div>
           </div>
           <!-- Theme Toggle (Mobile right) -->
           <button id="btnTheme" type="button" title="Pārslēgt gaišo/tumšo režīmu"
@@ -3438,6 +3459,9 @@
         if (endL) endL.innerHTML = '';
         if (listL) listL.innerHTML = '';
         clone.querySelector('#blueprintSvg')?.classList.remove('blueprint-dimmed');
+        // Reset runtime-generated icon/manifest URLs so downloaded index.html stays clean & regenerates fresh on load
+        clone.querySelector('#appleTouchIcon')?.setAttribute('href', '');
+        clone.querySelector('#webAppManifest')?.setAttribute('href', '');
 
         const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -3451,9 +3475,126 @@
       });
 
       // =========================================================================
+      // 9C. RUNTIME HOME SCREEN APP BUTTON ICON (iOS Apple-Touch-Icon + PWA Manifest)
+      // =========================================================================
+      function buildGustCapIconPng(size) {
+        const cv = document.createElement('canvas');
+        cv.width = size;
+        cv.height = size;
+        const ctx = cv.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
+
+        // 1. Deep espresso rounded square background (prevents white corners on iOS Home Screen)
+        ctx.fillStyle = '#140e0d';
+        ctx.fillRect(0, 0, size, size);
+
+        const radGlow = ctx.createRadialGradient(cx, cy, size * 0.08, cx, cy, size * 0.52);
+        radGlow.addColorStop(0, '#271714');
+        radGlow.addColorStop(1, '#120c0b');
+        ctx.fillStyle = radGlow;
+        ctx.fillRect(0, 0, size, size);
+
+        // 2. 21-ridge scalloped dark mahogany bottle-cap crown outer rim
+        const ridges = 21;
+        const outerR = size * 0.435;
+        const valleyR = size * 0.402;
+        ctx.beginPath();
+        for (let i = 0; i < ridges * 2; i++) {
+          const ang = (i * Math.PI) / ridges - Math.PI / 2;
+          const r = (i % 2 === 0) ? outerR : valleyR;
+          const px = cx + Math.cos(ang) * r;
+          const py = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = '#5c231a';
+        ctx.fill();
+        ctx.lineWidth = size * 0.012;
+        ctx.strokeStyle = '#83372b';
+        ctx.stroke();
+
+        // 3. Inner bottle-cap dark espresso face + subtle rim ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, size * 0.365, 0, Math.PI * 2);
+        ctx.fillStyle = '#171110';
+        ctx.fill();
+        ctx.lineWidth = size * 0.014;
+        ctx.strokeStyle = '#3c1712';
+        ctx.stroke();
+
+        // 4. Crisp amber "ZĀLE" badge ABOVE "Gust."
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = `900 ${Math.round(size * 0.082)}px Inter, Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Z Ā L E', cx, cy - size * 0.215);
+
+        // 5. Tall condensed center wordmark: "Gust."
+        ctx.save();
+        ctx.translate(cx, cy - size * 0.005);
+        ctx.scale(0.76, 1.08); // tall condensed vintage proportion matching Gust. cap
+        ctx.fillStyle = '#faf6f0';
+        ctx.font = `900 ${Math.round(size * 0.25)}px Georgia, "Times New Roman", serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Gust.', 0, 0);
+        ctx.restore();
+
+        // 6. Sharp golden Electricity Lightning Bolt BELOW "Gust."
+        ctx.save();
+        ctx.shadowColor = 'rgba(251, 191, 36, 0.35)';
+        ctx.shadowBlur = size * 0.03;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(cx + size * 0.026, cy + size * 0.122);
+        ctx.lineTo(cx - size * 0.062, cy + size * 0.238);
+        ctx.lineTo(cx - size * 0.005, cy + size * 0.238);
+        ctx.lineTo(cx - size * 0.026, cy + size * 0.334);
+        ctx.lineTo(cx + size * 0.062, cy + size * 0.214);
+        ctx.lineTo(cx + size * 0.005, cy + size * 0.214);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        return cv.toDataURL('image/png');
+      }
+
+      function initAppIconsAndManifest() {
+        try {
+          const icon180 = buildGustCapIconPng(180);
+          const icon512 = buildGustCapIconPng(512);
+
+          const appleLink = document.getElementById('appleTouchIcon');
+          if (appleLink) appleLink.setAttribute('href', icon180);
+
+          const manifestObj = {
+            name: 'Gust.Zāle — Kabeļu & Sadalu Pase',
+            short_name: 'Gust.Zāle',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#140e0d',
+            theme_color: '#171110',
+            icons: [
+              { src: icon180, sizes: '180x180', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const mUrl = URL.createObjectURL(mBlob);
+          const manifestLink = document.getElementById('webAppManifest');
+          if (manifestLink) manifestLink.setAttribute('href', mUrl);
+        } catch (e) {
+          console.warn('App icon init skipped:', e);
+        }
+      }
+
+      // =========================================================================
       // 10. INITIALIZE APP
       // =========================================================================
       initTheme();
+      initAppIconsAndManifest();
       loadState();
       loadGhConfig();
       updateModeUI();
