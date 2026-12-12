@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Gust.Zāle" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ef4444' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f97316'/%3E%3C/svg%3E" />
-  <title>GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte & Kontrolsaraksts (v3.2 GitHub)</title>
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte & Kontrolsaraksts (v3.3 Lieljauda / Mazjauda)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for .xlsx Import / Export -->
@@ -87,11 +87,11 @@
         <div class="flex items-start sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-red-600 text-white">v3.1 FINĀLS</span>
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">11,05 × 9,43 m • 66 pozīcijas (Nicolaudie pie Sadales)</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-red-600 text-white">v3.3 FINĀLS</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">11,05 × 9,43 m • 66 pozīcijas (⚡ Lieljauda vs 🔌 Mazjauda)</span>
             </div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mt-0.5">
-              GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte &amp; Kontrolsaraksts (v3.1 FINĀLS)
+              GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte &amp; Sadalu Kontrolsaraksts
             </h1>
           </div>
           <!-- Theme Toggle (Mobile right) -->
@@ -508,23 +508,37 @@
                 <rect x="255" y="492" width="44" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"></rect>
                 <text x="277" y="503" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e40af">WC Skanda</text>
 
-                <!-- NICOLAUDIE PANELIS (Mounted locally right beside Sadales skapis in Noliktava #18) -->
+                <!-- NICOLAUDIE PANELIS (Mounted locally in Noliktava #18 next to Mazjaudas skapis) -->
                 <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-6')">
-                  <rect x="394" y="412" width="56" height="15" rx="2.5" fill="#15803d" stroke="#052e16" stroke-width="1.4"></rect>
-                  <text x="422" y="422.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#ffffff">NICOLAUDIE</text>
-                  <line x1="450" y1="419.5" x2="455" y2="419.5" stroke="#16a34a" stroke-width="2.2"></line>
+                  <rect x="378" y="412" width="48" height="15" rx="2.5" fill="#15803d" stroke="#052e16" stroke-width="1.4"></rect>
+                  <text x="402" y="422.2" text-anchor="middle" font-size="6.3" font-weight="900" fill="#ffffff">NICOLAUDIE</text>
+                  <line x1="426" y1="419.5" x2="430" y2="419.5" stroke="#16a34a" stroke-width="2"></line>
                 </g>
 
-                <!-- HUB 2: SADALES SKAPIS (Dark-red against top storage wall in #18) -->
-                <g class="cursor-pointer" onclick="window.appFilterZone('SADALE')">
-                  <rect x="455" y="412" width="48" height="15" fill="#991b1b" stroke="#450a0a" stroke-width="1.6"></rect>
-                  <text x="479" y="422.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff">SADALE</text>
-                  <!-- Callout right -->
-                  <rect x="562" y="403" width="164" height="44" rx="5" fill="#7f1d1d" stroke="#dc2626" stroke-width="1.4"></rect>
-                  <text x="644" y="418" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">HUB 2: SADALES SKAPIS</text>
-                  <text x="644" y="429" text-anchor="middle" font-size="7.3" fill="#fecaca">230V/400V, DMX Splitter, Dimmeri,</text>
-                  <text x="644" y="439" text-anchor="middle" font-size="7.3" fill="#bbf7d0">PoE Switch + NICOLAUDIE (2 m)</text>
-                  <line x1="503" y1="420" x2="562" y2="424" stroke="#dc2626" stroke-width="1.3"></line>
+                <!-- HUB 2B: MAZJAUDAS SKAPIS (#18 Low-Voltage Cabinet: DMX Splitter & PoE Switch) -->
+                <g class="cursor-pointer" onclick="window.appSetPanelFilter('MAZ_SADALE')">
+                  <rect x="430" y="412" width="38" height="15" rx="2" fill="#0f766e" stroke="#042f2e" stroke-width="1.5"></rect>
+                  <text x="449" y="422.2" text-anchor="middle" font-size="6.4" font-weight="900" fill="#ffffff">MAZJ.</text>
+                </g>
+
+                <!-- HUB 2A: LIELJAUDAS SADALE (#18 High-Voltage Panel: 230V/400V Breakers, RCD, DIN Dimmers) -->
+                <g class="cursor-pointer" onclick="window.appSetPanelFilter('LIEL_SADALE')">
+                  <rect x="471" y="412" width="42" height="15" rx="2" fill="#991b1b" stroke="#450a0a" stroke-width="1.6"></rect>
+                  <text x="492" y="422.2" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff">230/400V</text>
+                </g>
+
+                <!-- Split Callout on Right for HUB 2 (Lieljauda vs Mazjauda in Noliktava #18) -->
+                <g class="cursor-pointer" onclick="window.appSetPanelFilter('LIEL_SADALE')">
+                  <rect x="562" y="396" width="174" height="27" rx="5" fill="#7f1d1d" stroke="#dc2626" stroke-width="1.4"></rect>
+                  <text x="649" y="408.5" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">⚡ LIELJAUDAS SADALE (#18)</text>
+                  <text x="649" y="418.5" text-anchor="middle" font-size="7" fill="#fecaca">230V/400V Automāti, RCD, Dimmeri (38)</text>
+                  <line x1="513" y1="418" x2="562" y2="410" stroke="#dc2626" stroke-width="1.3"></line>
+                </g>
+                <g class="cursor-pointer" onclick="window.appSetPanelFilter('MAZ_SADALE')">
+                  <rect x="562" y="427" width="174" height="27" rx="5" fill="#134e4a" stroke="#14b8a6" stroke-width="1.4"></rect>
+                  <text x="649" y="439.5" text-anchor="middle" font-size="8" font-weight="900" fill="#ffffff">🔌 MAZJAUDAS SKAPIS (#18)</text>
+                  <text x="649" y="449.5" text-anchor="middle" font-size="7" fill="#99f6e4">DMX Splitter, PoE Switch, Nicolaudie (10)</text>
+                  <line x1="449" y1="427" x2="562" y2="440" stroke="#14b8a6" stroke-width="1.3" stroke-dasharray="3,2"></line>
                 </g>
 
                 <!-- LEGEND BOX ON RIGHT SIDE OF SVG -->
@@ -618,6 +632,7 @@
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="detCodeBadge" class="px-2.5 py-1 rounded-lg text-sm font-black tracking-tight text-white bg-blue-600">VEN-A-1</span>
+                <span id="detPanelBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold"></span>
                 <span id="detNewTag" class="hidden px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">JAUNS v3</span>
                 <h2 id="detTarget" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Centrālā kolonna (Audio/Video)</h2>
               </div>
@@ -699,6 +714,19 @@
           <button id="btnClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-bold">✕</button>
         </div>
 
+        <!-- Filter Row 0: Sadales tips (Lieljaudas vs Mazjaudas sadale) -->
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Sadales tips (Lieljauda 230V/400V vs Mazjauda / Vājstrāva)</span>
+          <div id="panelFilterBar" class="flex flex-wrap gap-1.5">
+            <button data-pnl="ALL" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">Visi (66)</button>
+            <button data-pnl="LIELJAUDA" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">⚡ Lieljauda 230/400V</button>
+            <button data-pnl="LIEL_SADALE" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">⚡ Lieljaudas skapis #18</button>
+            <button data-pnl="MAZJAUDA" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">🔌 Visa Mazjauda</button>
+            <button data-pnl="MAZ_SADALE" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🔌 Mazjaudas skapis #18</button>
+            <button data-pnl="MAZ_FOH" class="pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">🎛️ FOH 19" Rack</button>
+          </div>
+        </div>
+
         <!-- Filter Row 1: By Wall Hole -->
         <div>
           <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Sienas caurums / Trase</span>
@@ -755,8 +783,9 @@
       // 1. SVG COORDINATE NODE GRAPH (Matching Blueprint ViewBox 840 x 560)
       // =========================================================================
       const PT = {
-        SADALE:   [479, 420], // HUB 2: Sadales skapis in Noliktava #18
-        NICOL:    [422, 420], // v3.1: NICOLAUDIE PANELIS mounted right beside Sadales skapis in Noliktava #18!
+        SADALE:     [492, 420], // HUB 2A: Lieljaudas sadales skapis (230V/400V) in Noliktava #18
+        SADALE_MAZ: [449, 420], // HUB 2B: Mazjaudas skapis (DMX Splitter & PoE Switch) in Noliktava #18
+        NICOL:      [402, 420], // v3.1: NICOLAUDIE PANELIS mounted right beside Mazjaudas skapis in Noliktava #18
         STOR_LOC: [448, 444], // Local Noliktava outlets/light
         C3_IN:    [514, 421],
         C3:       [514, 406],
@@ -1492,11 +1521,144 @@
 
       let activeCableCode = null;
       let activeHoleCard  = null;
+      let filterPanel  = 'ALL'; // ALL | LIELJAUDA | LIEL_SADALE | MAZJAUDA | MAZ_SADALE | MAZ_FOH
       let filterHole   = 'ALL';
       let filterGroup  = 'ALL';
       let filterStatus = 'ALL';
       let filterZone   = null;
       let searchQuery  = '';
+
+      // Route all GR-3 (Vājstrāva / Mazjauda) cables that visit Noliktava #18 directly to SADALE_MAZ box on the SVG map
+      function routeLowVoltageToMazjaudaBox(cableList) {
+        cableList.forEach(c => {
+          if (c.group === 'GR-3' && Array.isArray(c.paths)) {
+            c.paths = c.paths.map(branch =>
+              branch.map(ptKey => (ptKey === 'SADALE' ? 'SADALE_MAZ' : ptKey))
+            );
+          }
+        });
+      }
+      routeLowVoltageToMazjaudaBox(cables);
+
+      // Classify every cable into Lieljaudas sadale vs Mazjaudas sadale / FOH Rack / Bāra NVR
+      function getPowerPanelInfo(c) {
+        const flatPts = (c.paths || []).reduce((acc, br) => acc.concat(br), []);
+        if (c.group !== 'GR-3') {
+          if (c.code === 'VEN-AC1-COM' || c.code === 'VEN-AC2-COM') {
+            return {
+              type: 'LIELJAUDA',
+              sub: 'LIEL_AC',
+              touchesSadale18: false,
+              touchesFoh: false,
+              shortBadge: '⚡ Lieljauda (AC bloki)',
+              detailBadge: '⚡ LIELJAUDA • Siltumsūkņu starpbloku 230V',
+              excelType: 'Lieljauda (230V/400V)',
+              excelHub: 'AC Āra ↔ Iekšas bloks (neiet #18 skapī)',
+              cls: 'bg-red-100 text-red-900 border border-red-300 dark:bg-red-950/70 dark:text-red-200 dark:border-red-800'
+            };
+          }
+          return {
+            type: 'LIELJAUDA',
+            sub: 'LIEL_SADALE',
+            touchesSadale18: true,
+            touchesFoh: flatPts.includes('FOH'),
+            shortBadge: '⚡ Lieljaudas sadale #18',
+            detailBadge: '⚡ LIELJAUDAS SADALE (#18 • 230V/400V Automāti / Dimmeri)',
+            excelType: 'Lieljauda (230V/400V)',
+            excelHub: 'Lieljaudas sadale #18 (230V/400V)',
+            cls: 'bg-red-100 text-red-900 border border-red-300 dark:bg-red-950/70 dark:text-red-200 dark:border-red-800'
+          };
+        }
+
+        // GR-3: Mazjauda / Vājstrāva (DMX, XLR, Cat6, AOC HDMI)
+        const inMazSadale = flatPts.includes('SADALE_MAZ') || flatPts.includes('SADALE');
+        const inFoh       = flatPts.includes('FOH');
+
+        if (inMazSadale && inFoh) {
+          return {
+            type: 'MAZJAUDA',
+            sub: 'MAZ_SADALE',
+            touchesSadale18: true,
+            touchesFoh: true,
+            shortBadge: '🔌 Mazjauda #18 ↔ FOH',
+            detailBadge: '🔌 MAZJAUDAS SKAPIS (#18 DMX/PoE) ↔ FOH 19" RACK',
+            excelType: 'Mazjauda (Vājstrāva)',
+            excelHub: 'Mazjaudas skapis #18 (DMX/PoE) ↔ FOH 19" Rack',
+            cls: 'bg-teal-100 text-teal-900 border border-teal-300 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-800'
+          };
+        }
+        if (inMazSadale) {
+          return {
+            type: 'MAZJAUDA',
+            sub: 'MAZ_SADALE',
+            touchesSadale18: true,
+            touchesFoh: false,
+            shortBadge: '🔌 Mazjaudas skapis #18',
+            detailBadge: '🔌 MAZJAUDAS SKAPIS (#18 • DMX Splitter / PoE Switch)',
+            excelType: 'Mazjauda (Vājstrāva)',
+            excelHub: 'Mazjaudas skapis #18 (DMX Splitter / PoE Switch)',
+            cls: 'bg-teal-100 text-teal-900 border border-teal-300 dark:bg-teal-950/70 dark:text-teal-200 dark:border-teal-800'
+          };
+        }
+        if (c.code === 'IT-BAR-2' || c.code === 'IT-BAR-2B') {
+          return {
+            type: 'MAZJAUDA',
+            sub: 'MAZ_BARS',
+            touchesSadale18: false,
+            touchesFoh: false,
+            shortBadge: '📹 Mazjauda (Bāra NVR)',
+            detailBadge: '📹 MAZJAUDA • Bāra NVR PoE → Zāles IP Kamera',
+            excelType: 'Mazjauda (Vājstrāva)',
+            excelHub: 'Bāra NVR rakstītājs (PoE Kameras)',
+            cls: 'bg-purple-100 text-purple-900 border border-purple-300 dark:bg-purple-950/70 dark:text-purple-200 dark:border-purple-800'
+          };
+        }
+        return {
+          type: 'MAZJAUDA',
+          sub: 'MAZ_FOH',
+          touchesSadale18: false,
+          touchesFoh: true,
+          shortBadge: '🎛️ Mazjauda (FOH Rack)',
+          detailBadge: '🎛️ MAZJAUDA • FOH 19" Rack (Audio XLR / HDMI / Stagebox)',
+          excelType: 'Mazjauda (Vājstrāva)',
+          excelHub: 'FOH 19" Rack (Audio / Video)',
+          cls: 'bg-indigo-100 text-indigo-900 border border-indigo-300 dark:bg-indigo-950/70 dark:text-indigo-200 dark:border-indigo-800'
+        };
+      }
+
+      function matchesPanelFilter(c, pnlFilter) {
+        if (!pnlFilter || pnlFilter === 'ALL') return true;
+        const info = getPowerPanelInfo(c);
+        if (pnlFilter === 'LIELJAUDA')   return info.type === 'LIELJAUDA';
+        if (pnlFilter === 'LIEL_SADALE') return info.type === 'LIELJAUDA' && info.touchesSadale18;
+        if (pnlFilter === 'MAZJAUDA')    return info.type === 'MAZJAUDA';
+        if (pnlFilter === 'MAZ_SADALE')  return info.type === 'MAZJAUDA' && info.touchesSadale18;
+        if (pnlFilter === 'MAZ_FOH')     return info.type === 'MAZJAUDA' && info.touchesFoh;
+        return true;
+      }
+
+      function updatePanelFilterCounts() {
+        const counts = {
+          ALL: cables.length,
+          LIELJAUDA: cables.filter(c => matchesPanelFilter(c, 'LIELJAUDA')).length,
+          LIEL_SADALE: cables.filter(c => matchesPanelFilter(c, 'LIEL_SADALE')).length,
+          MAZJAUDA: cables.filter(c => matchesPanelFilter(c, 'MAZJAUDA')).length,
+          MAZ_SADALE: cables.filter(c => matchesPanelFilter(c, 'MAZ_SADALE')).length,
+          MAZ_FOH: cables.filter(c => matchesPanelFilter(c, 'MAZ_FOH')).length
+        };
+        const labels = {
+          ALL: `Visi (${counts.ALL})`,
+          LIELJAUDA: `⚡ Lieljauda (${counts.LIELJAUDA})`,
+          LIEL_SADALE: `⚡ Lieljaudas skapis #18 (${counts.LIEL_SADALE})`,
+          MAZJAUDA: `🔌 Visa Mazjauda (${counts.MAZJAUDA})`,
+          MAZ_SADALE: `🔌 Mazjaudas skapis #18 (${counts.MAZ_SADALE})`,
+          MAZ_FOH: `🎛️ FOH 19" Rack (${counts.MAZ_FOH})`
+        };
+        document.querySelectorAll('.pnl-pill').forEach(btn => {
+          const k = btn.dataset.pnl;
+          if (labels[k]) btn.textContent = labels[k];
+        });
+      }
 
       function loadState() {
         try {
@@ -1842,6 +2004,11 @@
             badge.textContent = c.code;
             badge.style.backgroundColor = CAT_COLOR[c.cat] || '#2563eb';
 
+            const pnlInfo = getPowerPanelInfo(c);
+            const pnlBadge = document.getElementById('detPanelBadge');
+            pnlBadge.textContent = pnlInfo.detailBadge;
+            pnlBadge.className = `px-2.5 py-0.5 rounded-md text-[11px] font-extrabold ${pnlInfo.cls}`;
+
             const newTag = document.getElementById('detNewTag');
             if (c.isNew) newTag.classList.remove('hidden');
             else newTag.classList.add('hidden');
@@ -1925,6 +2092,19 @@
       }
 
       function updateFilterButtonsUI() {
+        updatePanelFilterCounts();
+        document.querySelectorAll('.pnl-pill').forEach(btn => {
+          const active = btn.dataset.pnl === filterPanel;
+          const isLiel = btn.dataset.pnl.startsWith('LIEL');
+          const isMaz  = btn.dataset.pnl.startsWith('MAZ');
+          const activeBg = isLiel
+            ? 'bg-red-600 text-white shadow-sm'
+            : (isMaz ? 'bg-teal-700 text-white shadow-sm' : 'bg-slate-900 dark:bg-blue-600 text-white shadow-sm');
+          btn.className = active
+            ? `pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold ${activeBg} transition`
+            : 'pnl-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+
         document.querySelectorAll('.hole-pill').forEach(btn => {
           const active = btn.dataset.hole === filterHole;
           btn.className = active
@@ -1950,6 +2130,9 @@
       function getFilteredCables() {
         const q = searchQuery.trim().toLowerCase();
         return cables.filter(c => {
+          if (!matchesPanelFilter(c, filterPanel)) {
+            return false;
+          }
           if (filterHole !== 'ALL') {
             if (filterHole === 'INTERNAL') {
               if (c.holes.length > 0) return false;
@@ -2031,11 +2214,15 @@
             ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200">JAUNS v3</span>`
             : '';
 
+          const pnlInfo = getPowerPanelInfo(c);
+          const panelBadgeHtml = `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${pnlInfo.cls}">${pnlInfo.shortBadge}</span>`;
+
           card.innerHTML = `
             <div class="flex items-start justify-between gap-2.5">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-md text-xs font-black text-white tracking-tight" style="background-color:${col}">${c.code}</span>
+                  ${panelBadgeHtml}
                   <span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">${c.group}</span>
                   ${newBadgeHtml}
                   ${holesBadges}
@@ -2159,6 +2346,7 @@
       function resetAllFilters() {
         activeCableCode = null;
         activeHoleCard = null;
+        filterPanel = 'ALL';
         filterHole = 'ALL';
         filterGroup = 'ALL';
         filterStatus = 'ALL';
@@ -2173,6 +2361,36 @@
         updateDetailBanner();
         renderCableList();
       }
+
+      // Highlight & filter by Lieljaudas vs Mazjaudas panel (callable from SVG boxes & filter pills)
+      window.appSetPanelFilter = function (pnlKey) {
+        activeCableCode = null;
+        activeHoleCard = null;
+        filterZone = null;
+        filterPanel = (filterPanel === pnlKey && pnlKey !== 'ALL') ? 'ALL' : pnlKey;
+        clearMapHighlight();
+        if (filterPanel !== 'ALL') {
+          blueprintSvg.classList.add('blueprint-dimmed');
+          const ns = 'http://www.w3.org/2000/svg';
+          cables.filter(c => matchesPanelFilter(c, filterPanel)).forEach(c => {
+            const col = CAT_COLOR[c.cat] || '#2563eb';
+            c.paths.forEach(br => {
+              const line = document.createElementNS(ns, 'polyline');
+              line.setAttribute('points', pointsToAttr(br));
+              line.setAttribute('fill', 'none');
+              line.setAttribute('stroke', col);
+              line.setAttribute('stroke-width', '3.2');
+              line.setAttribute('stroke-opacity', '0.68');
+              line.setAttribute('stroke-linejoin', 'round');
+              activeRouteLayer.appendChild(line);
+            });
+          });
+          btnClearSel.classList.remove('hidden');
+        }
+        updateFilterButtonsUI();
+        updateDetailBanner();
+        renderCableList();
+      };
 
       window.appFilterZone = function (zoneKey) {
         activeCableCode = null;
@@ -2205,6 +2423,12 @@
       };
 
       // Wire Filter Bars & Search
+      document.querySelectorAll('.pnl-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.appSetPanelFilter(btn.dataset.pnl);
+        });
+      });
+
       document.querySelectorAll('.hole-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           const h = btn.dataset.hole;
@@ -2245,6 +2469,7 @@
         activeCableCode = null;
         activeHoleCard = null;
         filterZone = null;
+        filterPanel = 'ALL';
         if (HOLE_INFO[filterHole]) filterHole = 'ALL';
         clearMapHighlight();
         updateFilterButtonsUI();
@@ -2343,20 +2568,24 @@
       document.getElementById('btnExportXlsx').addEventListener('click', () => {
         const exportRows = [
           [
-            'Kods', 'Excel Grupa', 'Jauns v3', 'Mērķis / Apraksts', 'Kabelis (dzīslas × mm²)',
-            'Garums (m)', 'Sienu caurumi', 'Fāze', 'Automāts / Pieslēgums',
-            'Sākums', 'Beigas', 'Izvilkts', 'Marķēts abos galos', 'Statuss', 'Lauka piezīme', 'Tehniskā piezīme'
+            'Kods', 'Sadales tips (Lieljauda / Mazjauda)', 'Sadales skapis / Mezgls', 'Excel Grupa', 'Jauns v3',
+            'Mērķis / Apraksts', 'Kabelis (dzīslas × mm²)', 'Garums (m)', 'Sienu caurumi', 'Fāze',
+            'Automāts / Pieslēgums', 'Sākums', 'Beigas', 'Izvilkts', 'Marķēts abos galos', 'Statuss',
+            'Lauka piezīme', 'Tehniskā piezīme'
           ]
         ];
 
         cables.forEach(c => {
           const st = getCableState(c.code);
+          const pnl = getPowerPanelInfo(c);
           const statusTxt = (st.pulled && st.labeled)
             ? 'Marķēts (Pabeigts)'
             : (st.pulled ? 'Izvilkts' : 'Nav sākts');
 
           exportRows.push([
             c.code,
+            pnl.excelType,
+            pnl.excelHub,
             c.group,
             c.isNew ? 'JAUNS v3' : 'Oriģināls',
             c.target,
@@ -2375,17 +2604,46 @@
           ]);
         });
 
+        // Build Sheet 2: Sadalu_Kopsavilkums (Lieljauda vs Mazjauda breakdown for Electrician)
+        const buckets = [
+          { key: 'LIEL_SADALE', name: '1. Lieljaudas sadales skapis #18 (230V / 400V Automāti, RCD, DIN Dimmeri)', fn: c => matchesPanelFilter(c, 'LIEL_SADALE') },
+          { key: 'LIEL_AC',     name: '2. Lieljauda — Siltumsūkņu starpbloku vadi (neiet #18 skapī)', fn: c => getPowerPanelInfo(c).sub === 'LIEL_AC' },
+          { key: 'MAZ_SADALE',  name: '3. Mazjaudas skapis #18 (DMX Splitter, PoE Switch, Nicolaudie)', fn: c => matchesPanelFilter(c, 'MAZ_SADALE') },
+          { key: 'MAZ_FOH_ONLY',name: '4. Mazjauda — FOH 19" Rack tiešās AV līnijas (Audio XLR, AOC HDMI, Stagebox)', fn: c => getPowerPanelInfo(c).sub === 'MAZ_FOH' },
+          { key: 'MAZ_BARS',    name: '5. Mazjauda — Bāra NVR PoE IP Kameru līnijas caur C5', fn: c => getPowerPanelInfo(c).sub === 'MAZ_BARS' }
+        ];
+        const summaryRows = [
+          ['Sadales mezgls / Kategorija', 'Pozīciju skaits', 'Kopējais garums (m)', 'Izvilkti (gab.)', 'Kabeļu kodi šajā sadalē']
+        ];
+        buckets.forEach(b => {
+          const list = cables.filter(b.fn);
+          const meters = list.reduce((s, x) => s + (Number(x.length) || 0), 0);
+          const pulled = list.filter(x => getCableState(x.code).pulled).length;
+          summaryRows.push([
+            b.name,
+            list.length,
+            meters,
+            pulled,
+            list.map(x => x.code).join(', ')
+          ]);
+        });
+
         if (typeof XLSX !== 'undefined') {
           const ws = XLSX.utils.aoa_to_sheet(exportRows);
           ws['!cols'] = [
-            { wch: 16 }, { wch: 9 }, { wch: 11 }, { wch: 38 }, { wch: 22 },
-            { wch: 11 }, { wch: 22 }, { wch: 15 }, { wch: 18 },
-            { wch: 24 }, { wch: 24 }, { wch: 9 }, { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 65 }
+            { wch: 16 }, { wch: 22 }, { wch: 40 }, { wch: 9 }, { wch: 11 },
+            { wch: 38 }, { wch: 22 }, { wch: 11 }, { wch: 22 }, { wch: 15 },
+            { wch: 18 }, { wch: 24 }, { wch: 24 }, { wch: 9 }, { wch: 14 },
+            { wch: 18 }, { wch: 28 }, { wch: 65 }
           ];
+          const wsSum = XLSX.utils.aoa_to_sheet(summaryRows);
+          wsSum['!cols'] = [{ wch: 64 }, { wch: 15 }, { wch: 18 }, { wch: 15 }, { wch: 90 }];
+
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Vilkšanas_Statuss_v3_1');
-          XLSX.writeFile(wb, 'Gust_Zale_Kabelu_Statuss_v3_1.xlsx');
-          showToast('Eksportēts fails: Gust_Zale_Kabelu_Statuss_v3_1.xlsx');
+          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_3');
+          XLSX.utils.book_append_sheet(wb, wsSum, 'Sadalu_Kopsavilkums');
+          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_3.xlsx');
+          showToast('Eksportēts XLSX ar Lieljaudas un Mazjaudas sadalījumu!');
         } else {
           // Fallback CSV export if offline
           const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -2393,7 +2651,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Gust_Zale_Kabelu_Statuss_v3.csv';
+          a.download = 'Gust_Zale_Kabelu_Statuss_v3_3.csv';
           a.click();
           URL.revokeObjectURL(url);
           showToast('Eksportēts CSV fails!');
