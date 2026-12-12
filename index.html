@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="lv" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gust.Zāle" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23ef4444' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f97316'/%3E%3C/svg%3E" />
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte & Kontrolsaraksts (v3.2 GitHub)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for .xlsx Import / Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Marching ants directional animation for highlighted cable paths */
+    @keyframes marchForward {
+      to { stroke-dashoffset: -28; }
+    }
+    .cable-route-anim {
+      stroke-dasharray: 10 4;
+      animation: marchForward 0.75s linear infinite;
+    }
+
+    /* Pulsing rings for active wall holes and start/end hubs */
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.9; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .pulse-circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    /* Smooth dimming when a cable or hole is selected */
+    .blueprint-dimmed .base-layer {
+      opacity: 0.20;
+      transition: opacity 0.22s ease;
+    }
+    .base-layer {
+      opacity: 1;
+      transition: opacity 0.22s ease;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+    /* Prevent accidental text selection while panning blueprint */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body class="min-h-full bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col">
+
+  <!-- ================= TOP HEADER & PROGRESS DASHBOARD ================= -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <!-- Title & Badge -->
+        <div class="flex items-start sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-red-600 text-white">v3.1 FINĀLS</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">11,05 × 9,43 m • 66 pozīcijas (Nicolaudie pie Sadales)</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug mt-0.5">
+              GUST.ZĀLE — Interaktīvā Kabeļu Vilkšanas Karte &amp; Kontrolsaraksts (v3.1 FINĀLS)
+            </h1>
+          </div>
+          <!-- Theme Toggle (Mobile right) -->
+          <button id="btnTheme" type="button" title="Pārslēgt gaišo/tumšo režīmu"
+            class="lg:hidden shrink-0 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <svg id="iconSunMob" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="iconMoonMob" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+        </div>
+
+        <!-- Progress Metrics & Excel Sync Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Progress Card -->
+          <div class="flex-1 sm:flex-initial min-w-[230px] bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1.5">
+            <div class="flex items-center justify-between text-xs font-bold mb-1 gap-3">
+              <span id="statCablesText" class="text-slate-800 dark:text-slate-100">Izvilkti: 0 / 66 (0 marķēti)</span>
+              <span id="statMetersText" class="text-emerald-700 dark:text-emerald-400 font-extrabold">0 / 0 m</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
+              <div id="barLabeled" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+              <div id="barPulledOnly" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Excel Import / Export / Reset Controls -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <label for="xlsxInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white shadow-sm transition">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
+              <span>Ielādēt .xlsx</span>
+            </label>
+            <input id="xlsxInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+
+            <button id="btnExportXlsx" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+              <span>Eksportēt XLSX</span>
+            </button>
+
+            <button id="btnOpenGithub" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+              <span id="githubBtnLabel">GitHub</span>
+              <span id="githubSyncDot" class="hidden w-2 h-2 rounded-full bg-emerald-300"></span>
+            </button>
+
+            <button id="btnThemeDesktop" type="button" title="Pārslēgt gaišo/tumšo režīmu"
+              class="hidden lg:inline-flex p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+              <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+              <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-3 rounded-2xl shadow-xl border border-slate-700 dark:border-slate-300 text-xs font-semibold flex items-center gap-2.5">
+    <span id="toastMsg">Statuss saglabāts</span>
+  </div>
+
+  <!-- ================= GITHUB PAGES & GIST CLOUD SYNC MODAL ================= -->
+  <div id="githubModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-center justify-center">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <h2 class="text-sm sm:text-base font-extrabold">GitHub Pages Publicēšana &amp; Mākoņa Sinhronizācija</h2>
+        </div>
+        <button id="btnCloseGithub" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-5 space-y-5 text-xs">
+        <!-- STEP 1: Download clean index.html for GitHub Pages -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-extrabold text-slate-900 dark:text-white text-sm">1. Publicēšana GitHub Pages (bezmaksas saite telefonam)</span>
+            <button id="btnDownloadIndexHtml" type="button" class="px-3 py-2 rounded-xl font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-sm transition inline-flex items-center gap-1.5">
+              <span>⬇ Lejupielādēt kā index.html</span>
+            </button>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li>Nospied pogu <strong>Lejupielādēt kā index.html</strong> augšā.</li>
+            <li>Savā GitHub kontā izveido jaunu repozitoriju (piem., <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">gust-zale</code>) un iemet tajā šo <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">index.html</code> failu.</li>
+            <li>Atver <strong>Settings → Pages → Branch: main → Save</strong>. Pēc ~40 sekundēm karte būs dzīva adresē <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">https://&lt;tavs-github&gt;.github.io/gust-zale/</code>!</li>
+          </ol>
+        </div>
+
+        <!-- STEP 2: Live Cloud Sync via GitHub Gist -->
+        <div class="border border-indigo-200 dark:border-indigo-900/70 bg-indigo-50/50 dark:bg-indigo-950/20 rounded-xl p-3.5 space-y-3">
+          <div>
+            <span class="font-extrabold text-slate-900 dark:text-white text-sm block">2. Dzīvā sinhronizācija starp ierīcēm (GitHub Gist)</span>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">
+              Ja gribi, lai telefonā uz trepēm atķeksētie vadi uzreiz parādās arī datorā vai elektriķa telefonā (citādi tie glabājas tikai konkrētās ierīces pārlūkā), pievieno GitHub <em>Personal Access Token</em> (ar <code class="font-bold">gist</code> atļauju).
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">GitHub Token (tikai ar <code class="font-extrabold">gist</code> atļauju — glabājas tikai tavā ierīcē)</label>
+              <input id="ghTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx vai github_pat_..."
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Gist ID (aizpildās automātiski, izveidojot jaunu)</label>
+                <input id="ghGistIdInput" type="text" placeholder="piem., a1b2c3d4e5f6..."
+                  class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-xs" />
+              </div>
+              <button id="btnCreateGist" type="button" class="px-3 py-2 rounded-xl font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">
+                + Izveidot jaunu Gist
+              </button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 pt-1 cursor-pointer select-none">
+              <input id="ghAutoSyncToggle" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <span class="font-bold text-slate-800 dark:text-slate-200">Automātiski sūtīt uz GitHub pie katras atķeksēšanas</span>
+            </label>
+          </div>
+
+          <!-- Cloud Actions Row -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="btnPushGist" type="button" class="px-3 py-2 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-sm">
+              ☁ Saglabāt mākonī (Push)
+            </button>
+            <button id="btnPullGist" type="button" class="px-3 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+              ↻ Ielādēt no mākoņa (Pull)
+            </button>
+            <button id="btnCopyShareUrl" type="button" class="px-3 py-2 rounded-xl font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-700 dark:text-indigo-300 transition">
+              🔗 Kopēt saiti elektriķim
+            </button>
+          </div>
+
+          <div id="ghSyncStatusText" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            Statuss: Lokālais režīms (ierīces atmiņa).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN SPLIT WORKSPACE ================= -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-2.5 sm:px-5 py-3 grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+    <!-- ================= LEFT COLUMN: INTERACTIVE SVG ARCHITECTURAL MAP ================= -->
+    <section class="xl:col-span-7 xl:sticky xl:top-[76px] flex flex-col gap-3">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+
+        <!-- Map Toolbar -->
+        <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 dark:bg-slate-800/50">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">1. stāva arhitektūras plāns</span>
+            <span class="hidden sm:inline-block text-[11px] text-slate-500 dark:text-slate-400">• Klikšķini uz vada, cauruma (C1–C5) vai zonas</span>
+          </div>
+          <!-- Zoom & Clear Controls -->
+          <div class="flex items-center gap-1.5">
+            <button id="btnClearSelection" type="button" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-500/20 dark:text-amber-300 transition">
+              ✕ Notīrīt izcelšanu
+            </button>
+            <button id="btnZoomIn" type="button" title="Tuvināt" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">+</button>
+            <button id="btnZoomOut" type="button" title="Tālināt" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">−</button>
+            <button id="btnZoomReset" type="button" title="Atstatīt skatu" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">100%</button>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Canvas Wrapper (Pan & Zoom enabled) -->
+        <div id="mapViewport" class="relative w-full bg-white dark:bg-slate-950 overflow-hidden cursor-grab active:cursor-grabbing no-select" style="touch-action: none;">
+          <svg id="blueprintSvg" viewBox="0 0 840 560" class="w-full h-auto block select-none">
+            <defs>
+              <!-- Architectural Technical Grid -->
+              <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.9" class="dark:stroke-slate-800/80"></path>
+              </pattern>
+              <!-- Masonry Wall Hatch -->
+              <pattern id="bpHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="1.2"></line>
+              </pattern>
+              <!-- Glow Filter for Highlighted Cable Route -->
+              <filter id="routeGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Master Zoom/Pan Group -->
+            <g id="svgPanZoomGroup">
+              <!-- Grid Background -->
+              <rect x="0" y="0" width="840" height="560" fill="url(#bpGrid)"></rect>
+
+              <!-- ================= ARCHITECTURAL WALLS & ROOMS (Always crisp) ================= -->
+              <g id="archStructure">
+                <!-- TOP: BĀRS "GUST." (#10 left 36.1m2, #9 right 82.8m2) -->
+                <rect x="155" y="18" width="385" height="132" fill="#f8fafc" class="dark:fill-slate-900" stroke="#334155" stroke-width="2"></rect>
+                <!-- Partition between #10 and #9 -->
+                <rect x="325" y="18" width="8" height="90" fill="url(#bpHatch)" stroke="#334155" stroke-width="1.4"></rect>
+                <!-- Narrow 1.40m Corridor #11 (7.9 m2) separating #10 from Hall -->
+                <rect x="155" y="108" width="178" height="8" fill="url(#bpHatch)" stroke="#334155" stroke-width="1.4"></rect>
+                <rect x="325" y="108" width="8" height="42" fill="url(#bpHatch)" stroke="#334155" stroke-width="1.4"></rect>
+
+                <text x="238" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">BĀRS “GUST.” #10</text>
+                <text x="238" y="62" text-anchor="middle" font-size="9.2" fill="#64748b">36,1 m² (5,63 m)</text>
+                <text x="452" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">BĀRS “GUST.” #9</text>
+                <text x="452" y="55" text-anchor="middle" font-size="9.2" fill="#64748b">82,8 m²</text>
+                <text x="236" y="133" text-anchor="middle" font-size="9" font-weight="700" fill="#475569" class="dark:fill-slate-400">Koridors #11 (7,9 m² | 1,40 m)</text>
+
+                <!-- MAIN HALL "GUST.ZĀLE" (11.05 x 9.43 m = 104.2 m2) -->
+                <!-- Masonry Outer Shell: x=155..540, y=150..412 -->
+                <rect x="155" y="150" width="385" height="262" fill="url(#bpHatch)" stroke="#1e293b" stroke-width="2.2"></rect>
+                <!-- Inner Floor: x=167..528 (w=361 -> 11.05m), y=162..400 (h=238 -> 9.43m) -->
+                <rect x="167" y="162" width="361" height="238" fill="#ffffff" class="dark:fill-slate-900/95" stroke="#1e293b" stroke-width="1.8"></rect>
+
+                <!-- 4 Corner Pilasters (25x25 cm) & 4 Mid-wall Pilasters (60x25 cm) -->
+                <rect x="167" y="162" width="8" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="520" y="162" width="8" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="167" y="392" width="8" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="520" y="392" width="8" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <!-- Mid pilasters -->
+                <rect x="338" y="162" width="19" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="338" y="392" width="19" height="8" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="167" y="272" width="8" height="18" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <rect x="520" y="272" width="8" height="18" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.1"></rect>
+                <!-- Blind Chimney Masonry outside bottom-left wall -->
+                <rect x="143" y="352" width="12" height="34" fill="url(#bpHatch)" stroke="#334155" stroke-width="1.4"></rect>
+                <text x="139" y="372" text-anchor="end" font-size="7.8" fill="#64748b">Skurstenis</text>
+
+                <!-- Hall Watermark Title -->
+                <text x="347" y="216" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a" fill-opacity="0.85" class="dark:fill-slate-200">“GUST.ZĀLE” (104,2 m²)</text>
+                <text x="347" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">11,05 m × 9,43 m</text>
+
+                <!-- BOTTOM SERVICE BLOCK: WC (#13, #14, #15) & NOLIKTAVA (#17, #18) -->
+                <rect x="155" y="412" width="385" height="122" fill="#f8fafc" class="dark:fill-slate-900" stroke="#334155" stroke-width="2"></rect>
+                <!-- Partition wall between WC and Noliktava at x=352 -->
+                <rect x="352" y="412" width="8" height="122" fill="url(#bpHatch)" stroke="#334155" stroke-width="1.4"></rect>
+                <!-- 4 Toilet Stalls on far left of WC -->
+                <line x1="155" y1="442" x2="204" y2="442" stroke="#64748b" stroke-width="1.2"></line>
+                <line x1="155" y1="470" x2="204" y2="470" stroke="#64748b" stroke-width="1.2"></line>
+                <line x1="155" y1="498" x2="204" y2="498" stroke="#64748b" stroke-width="1.2"></line>
+                <line x1="204" y1="412" x2="204" y2="534" stroke="#64748b" stroke-width="1.2"></line>
+                <ellipse cx="168" cy="427" rx="5" ry="3.5" fill="none" stroke="#64748b" stroke-width="1.1"></ellipse>
+                <ellipse cx="168" cy="455" rx="5" ry="3.5" fill="none" stroke="#64748b" stroke-width="1.1"></ellipse>
+                <ellipse cx="168" cy="483" rx="5" ry="3.5" fill="none" stroke="#64748b" stroke-width="1.1"></ellipse>
+                <ellipse cx="168" cy="513" rx="5" ry="3.5" fill="none" stroke="#64748b" stroke-width="1.1"></ellipse>
+
+                <!-- Partition #17 / #18 & Stairwell #19 -->
+                <line x1="442" y1="412" x2="442" y2="492" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></line>
+                <rect x="380" y="492" width="160" height="42" fill="#f1f5f9" class="dark:fill-slate-800/60" stroke="#64748b" stroke-width="1"></rect>
+                <text x="460" y="516" text-anchor="middle" font-size="8.5" fill="#64748b">Kāpņu telpa #19 (9,3 m²)</text>
+
+                <text x="278" y="458" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">WC “GUST.ZĀLE”</text>
+                <text x="278" y="471" text-anchor="middle" font-size="8.8" fill="#64748b">#13, #14, #15 — 21,5 m²</text>
+                <text x="448" y="460" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">NOLIKTAVA</text>
+                <text x="448" y="473" text-anchor="middle" font-size="8.8" fill="#64748b">#17 (6,9 m²) | #18 (7,3 m²)</text>
+
+                <!-- ================= BLACK ARCHITECTURAL DOORS ================= -->
+                <!-- 1. Bārs Double Doors (Top-right connecting #9 to Hall: x=428..472, y=150..162) -->
+                <rect x="428" y="148" width="44" height="16" fill="#ffffff" class="dark:fill-slate-900"></rect>
+                <line x1="428" y1="156" x2="428" y2="134" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 428 134 A 22 22 0 0 1 450 156" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+                <line x1="472" y1="156" x2="472" y2="134" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 472 134 A 22 22 0 0 0 450 156" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+
+                <!-- 2. Right Wall Double EVAKUĀCIJAS DURVIS (x=528..540, y=215..265) -->
+                <rect x="526" y="215" width="16" height="50" fill="#ffffff" class="dark:fill-slate-900"></rect>
+                <line x1="536" y1="215" x2="561" y2="215" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 561 215 A 25 25 0 0 1 536 240" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+                <line x1="536" y1="265" x2="561" y2="265" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 561 265 A 25 25 0 0 0 536 240" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+                <text x="566" y="237" font-size="8.8" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">EVAKUĀCIJAS</text>
+                <text x="566" y="248" font-size="8.8" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">DURVIS</text>
+
+                <!-- 3. WC Black Door into Hall (x=238..266, y=400..412) -->
+                <rect x="238" y="398" width="28" height="16" fill="#ffffff" class="dark:fill-slate-900"></rect>
+                <line x1="238" y1="410" x2="238" y2="436" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 238 436 A 26 26 0 0 0 264 410" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+
+                <!-- 4. WC -> Noliktava Door (under C4: x=352..360, y=434..460) -->
+                <rect x="350" y="434" width="12" height="26" fill="#ffffff" class="dark:fill-slate-900"></rect>
+                <line x1="358" y1="434" x2="382" y2="434" stroke="#0f172a" class="dark:stroke-slate-200" stroke-width="2.2"></line>
+                <path d="M 382 434 A 24 24 0 0 1 358 458" fill="none" stroke="#0f172a" class="dark:stroke-slate-400" stroke-width="1.2"></path>
+              </g>
+
+              <!-- ================= BASE INFRASTRUCTURE & TRAYS (Dims when route active) ================= -->
+              <g class="base-layer">
+                <!-- GREEN: 4x LUSTRAS paths from C2 (347,406) -->
+                <polyline points="334,406 334,346 258,346 258,218" fill="none" stroke="#16a34a" stroke-width="2.5"></polyline>
+                <polyline points="334,346 436,346 436,218" fill="none" stroke="#16a34a" stroke-width="2.5"></polyline>
+
+                <!-- BLUE: 2x VENTILATORI dashed paths from C2 -->
+                <polyline points="341,406 341,282 258,282" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="5,3"></polyline>
+                <polyline points="353,406 353,282 436,282" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-dasharray="5,3"></polyline>
+
+                <!-- RED: BASE CABLE TRAYS -->
+                <!-- 1. WC / Storage Tray (C1 - C2 - C4 - Sadale - C3) -->
+                <polyline points="216,392 216,421 514,421 514,392" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linejoin="round"></polyline>
+                <!-- 2. Central Arch Tray (C2 -> Central Pillar) -->
+                <line x1="347" y1="421" x2="347" y2="290" stroke="#dc2626" stroke-width="3.8"></line>
+                <!-- 3. Left Wall & Top Wall Tray (C1 -> FOH -> Stage -> TOP-TL -> Top wall -> C5 -> Bārs) -->
+                <polyline points="216,395 172,395 172,166 316,166 316,88" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linejoin="round"></polyline>
+                <!-- 4. Right Wall Tray (C3 -> TOP-BR -> above double doors -> TOP-TR) -->
+                <polyline points="514,395 523,395 523,174" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linejoin="round"></polyline>
+              </g>
+
+              <!-- ================= ZONES, FIXTURES & HUBS (Interactive targets) ================= -->
+              <g id="zonesLayer" class="base-layer">
+                <!-- HUB 3: BĀRS (Rūteris & NVR) upper center-right -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('BARS')">
+                  <rect x="344" y="64" width="122" height="34" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"></rect>
+                  <text x="405" y="79" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">HUB 3: BĀRS</text>
+                  <text x="405" y="91" text-anchor="middle" font-size="8" fill="#cbd5e1">Rūteris, NVR &amp; Bāra pults</text>
+                </g>
+
+                <!-- SKATUVE (NĀKOTNEI) / STAGE at Left 9.43m wall middle -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('SKATUVE')">
+                  <rect x="177" y="232" width="54" height="96" rx="3" fill="#f1f5f9" class="dark:fill-slate-800" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3"></rect>
+                  <text x="204" y="276" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b" class="dark:fill-slate-200">SKATUVE</text>
+                  <text x="204" y="286" text-anchor="middle" font-size="7.5" font-weight="700" fill="#64748b">(NĀKOTNEI)</text>
+                  <!-- 2x Subwoofers -->
+                  <rect x="181" y="238" width="17" height="17" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"></rect>
+                  <circle cx="189.5" cy="246.5" r="4.5" fill="#334155"></circle>
+                  <rect x="181" y="293" width="17" height="17" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"></rect>
+                  <circle cx="189.5" cy="301.5" r="4.5" fill="#334155"></circle>
+                  <!-- Stagebox -->
+                  <rect x="181" y="314" width="24" height="9" rx="1.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"></rect>
+                  <text x="208" y="321" font-size="7.2" font-weight="700" fill="#6d28d9">Stagebox</text>
+                </g>
+
+                <!-- HUB 1: FOH OPERATORA GALDS & 19" RACK (Bottom-left blind corner) -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('FOH')">
+                  <rect x="177" y="370" width="19" height="19" rx="2" fill="#0f172a" stroke="#3b82f6" stroke-width="1.5"></rect>
+                  <text x="186.5" y="382" text-anchor="middle" font-size="7.5" font-weight="800" fill="#ffffff">19"</text>
+                  <!-- Operator Desk -->
+                  <rect x="199" y="352" width="35" height="15" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"></rect>
+                  <rect x="202" y="355" width="11" height="9" fill="#334155"></rect>
+                  <rect x="217" y="355" width="11" height="8" fill="#ffffff" stroke="#334155" stroke-width="0.9"></rect>
+                  <circle cx="207" cy="374" r="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"></circle>
+                  <circle cx="223" cy="374" r="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"></circle>
+                  <!-- Label badge left -->
+                  <rect x="14" y="358" width="124" height="34" rx="5" fill="#0f172a" stroke="#2563eb" stroke-width="1.4"></rect>
+                  <text x="76" y="372" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">HUB 1: FOH &amp; 19" RACK</text>
+                  <text x="76" y="384" text-anchor="middle" font-size="7.5" fill="#93c5fd">DCX2496, Pults, HDMI</text>
+                  <line x1="138" y1="375" x2="176" y2="379" stroke="#2563eb" stroke-width="1.2"></line>
+                </g>
+
+                <!-- 4m EKRĀNS & Kamera 2 (Top 11.05m wall center, left of pilaster) -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('EKRANS')">
+                  <rect x="282" y="171" width="84" height="5" rx="1.5" fill="#0f172a" class="dark:fill-slate-200"></rect>
+                  <text x="324" y="186" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">4m EKRĀNS</text>
+                  <!-- Kamera 2 (IT-BAR-2B) -->
+                  <rect x="322" y="189" width="20" height="10" rx="2" fill="#7c3aed"></rect>
+                  <text x="332" y="197" text-anchor="middle" font-size="6.8" font-weight="800" fill="#ffffff">KAM.2</text>
+                </g>
+
+                <!-- CENTRĀLAIS STABS (Ø 282 mm) with Projector & 4x DMX PAR -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('STABS')">
+                  <circle cx="347" cy="282" r="18" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,2"></circle>
+                  <circle cx="347" cy="282" r="8.5" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"></circle>
+                  <!-- Projector box pointing up toward screen -->
+                  <rect x="342" y="259" width="10" height="8" rx="1" fill="#ea580c" stroke="#0f172a" stroke-width="1"></rect>
+                  <text x="347" y="253" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">CENTRĀLAIS STABS (Ø 282)</text>
+                </g>
+
+                <!-- 4x LUSTRAS (Green circles in 2x2 grid) -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('LUSTRAS')">
+                  <circle cx="258" cy="218" r="12.5" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"></circle>
+                  <circle cx="258" cy="346" r="12.5" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"></circle>
+                  <circle cx="436" cy="218" r="12.5" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"></circle>
+                  <circle cx="436" cy="346" r="12.5" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"></circle>
+                  <text x="258" y="221" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803d">L1</text>
+                  <text x="258" y="349" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803d">L2</text>
+                  <text x="436" y="349" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803d">L3</text>
+                  <text x="436" y="221" text-anchor="middle" font-size="7.5" font-weight="800" fill="#15803d">L4</text>
+                  <text x="258" y="368" text-anchor="middle" font-size="8.2" font-weight="800" fill="#15803d">4× LUSTRAS</text>
+                </g>
+
+                <!-- 2x VENTILATORI (Blue fan icons centered vertically between left/right pairs) -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('KLIMATS')">
+                  <circle cx="258" cy="282" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"></circle>
+                  <circle cx="258" cy="282" r="2.5" fill="#0284c7"></circle>
+                  <line x1="258" y1="282" x2="258" y2="271" stroke="#0284c7" stroke-width="2"></line>
+                  <line x1="258" y1="282" x2="249" y2="288" stroke="#0284c7" stroke-width="2"></line>
+                  <line x1="258" y1="282" x2="267" y2="288" stroke="#0284c7" stroke-width="2"></line>
+
+                  <circle cx="436" cy="282" r="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"></circle>
+                  <circle cx="436" cy="282" r="2.5" fill="#0284c7"></circle>
+                  <line x1="436" y1="282" x2="436" y2="271" stroke="#0284c7" stroke-width="2"></line>
+                  <line x1="436" y1="282" x2="427" y2="288" stroke="#0284c7" stroke-width="2"></line>
+                  <line x1="436" y1="282" x2="445" y2="288" stroke="#0284c7" stroke-width="2"></line>
+                  <text x="436" y="305" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369a1">2× VENTILATORI</text>
+                </g>
+
+                <!-- 4x CORNER SPEAKERS (TOP-BL, TOP-TL + Kamera 1, TOP-TR + Nicolaudie, TOP-BR) -->
+                <!-- TOP-TL + Kamera 1 -->
+                <polygon points="177,174 191,169 195,181 181,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
+                <text x="198" y="182" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TL</text>
+                <rect x="198" y="185" width="21" height="10" rx="2" fill="#7c3aed"></rect>
+                <text x="208.5" y="193" text-anchor="middle" font-size="6.8" font-weight="800" fill="#ffffff">KAM.1</text>
+
+                <!-- TOP-TR (Nicolaudie moved to Noliktava #18 next to Sadales skapis in v3.1) -->
+                <polygon points="518,174 504,169 500,181 514,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
+                <text x="497" y="182" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TR</text>
+
+                <!-- TOP-BL -->
+                <polygon points="177,388 191,393 195,381 181,376" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
+                <text x="198" y="346" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-BL</text>
+
+                <!-- TOP-BR -->
+                <polygon points="518,388 504,393 500,381 514,376" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
+                <text x="496" y="376" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-BR</text>
+
+                <!-- WC SKANDA ICON -->
+                <rect x="255" y="492" width="44" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"></rect>
+                <text x="277" y="503" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e40af">WC Skanda</text>
+
+                <!-- NICOLAUDIE PANELIS (Mounted locally right beside Sadales skapis in Noliktava #18) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-6')">
+                  <rect x="394" y="412" width="56" height="15" rx="2.5" fill="#15803d" stroke="#052e16" stroke-width="1.4"></rect>
+                  <text x="422" y="422.5" text-anchor="middle" font-size="6.8" font-weight="900" fill="#ffffff">NICOLAUDIE</text>
+                  <line x1="450" y1="419.5" x2="455" y2="419.5" stroke="#16a34a" stroke-width="2.2"></line>
+                </g>
+
+                <!-- HUB 2: SADALES SKAPIS (Dark-red against top storage wall in #18) -->
+                <g class="cursor-pointer" onclick="window.appFilterZone('SADALE')">
+                  <rect x="455" y="412" width="48" height="15" fill="#991b1b" stroke="#450a0a" stroke-width="1.6"></rect>
+                  <text x="479" y="422.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff">SADALE</text>
+                  <!-- Callout right -->
+                  <rect x="562" y="403" width="164" height="44" rx="5" fill="#7f1d1d" stroke="#dc2626" stroke-width="1.4"></rect>
+                  <text x="644" y="418" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">HUB 2: SADALES SKAPIS</text>
+                  <text x="644" y="429" text-anchor="middle" font-size="7.3" fill="#fecaca">230V/400V, DMX Splitter, Dimmeri,</text>
+                  <text x="644" y="439" text-anchor="middle" font-size="7.3" fill="#bbf7d0">PoE Switch + NICOLAUDIE (2 m)</text>
+                  <line x1="503" y1="420" x2="562" y2="424" stroke="#dc2626" stroke-width="1.3"></line>
+                </g>
+
+                <!-- LEGEND BOX ON RIGHT SIDE OF SVG -->
+                <g transform="translate(632, 34)">
+                  <rect x="0" y="0" width="196" height="186" rx="6" fill="#ffffff" class="dark:fill-slate-900" stroke="#cbd5e1" stroke-width="1.3"></rect>
+                  <rect x="0" y="0" width="196" height="24" rx="5" fill="#0f172a"></rect>
+                  <text x="98" y="16" text-anchor="middle" font-size="9" font-weight="800" fill="#ffffff">KRĀSU KODI TRASĒM</text>
+
+                  <line x1="12" y1="40" x2="34" y2="40" stroke="#2563eb" stroke-width="3.5"></line>
+                  <text x="42" y="43" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">Audio XLR / GR-1 (L1)</text>
+
+                  <line x1="12" y1="62" x2="34" y2="62" stroke="#16a34a" stroke-width="3.5"></line>
+                  <text x="42" y="65" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">DMX / Lustras GR-2</text>
+
+                  <line x1="12" y1="84" x2="34" y2="84" stroke="#ea580c" stroke-width="3.5"></line>
+                  <text x="42" y="87" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">Optiskais HDMI / Video</text>
+
+                  <line x1="12" y1="106" x2="34" y2="106" stroke="#7c3aed" stroke-width="3.5"></line>
+                  <text x="42" y="109" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">Cat6 Dati / PoE Kameras</text>
+
+                  <line x1="12" y1="128" x2="34" y2="128" stroke="#dc2626" stroke-width="3.5"></line>
+                  <text x="42" y="131" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">230V / 400V Spēka kabeļi</text>
+
+                  <line x1="12" y1="150" x2="34" y2="150" stroke="#0284c7" stroke-width="3.5"></line>
+                  <text x="42" y="153" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">Klimats / Ventilatori</text>
+
+                  <circle cx="23" cy="171" r="5.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.3"></circle>
+                  <text x="42" y="174" font-size="8.5" font-weight="700" fill="#334155" class="dark:fill-slate-300">Sienu urbumi C1–C5</text>
+                </g>
+              </g>
+
+              <!-- ================= DYNAMIC HIGHLIGHT ROUTE OVERLAY LAYER ================= -->
+              <g id="activeRouteLayer"></g>
+
+              <!-- ================= 5 CLICKABLE ORANGE WALL HOLES (C1 - C5) ================= -->
+              <g id="wallHolesLayer">
+                <!-- C1: bottom wall far-left (216, 406) -->
+                <g id="holeNode-C1" class="cursor-pointer" onclick="window.appSelectHole('C1')">
+                  <circle id="holePulse-C1" cx="216" cy="406" r="9" fill="#f97316" class="hidden pulse-circle"></circle>
+                  <circle cx="216" cy="406" r="8.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"></circle>
+                  <text x="216" y="409" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">C1</text>
+                </g>
+
+                <!-- C2: bottom wall center (347, 406) -->
+                <g id="holeNode-C2" class="cursor-pointer" onclick="window.appSelectHole('C2')">
+                  <circle id="holePulse-C2" cx="347" cy="406" r="9" fill="#f97316" class="hidden pulse-circle"></circle>
+                  <circle cx="347" cy="406" r="8.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"></circle>
+                  <text x="347" y="409" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">C2</text>
+                </g>
+
+                <!-- C3: bottom wall far-right (514, 406) -->
+                <g id="holeNode-C3" class="cursor-pointer" onclick="window.appSelectHole('C3')">
+                  <circle id="holePulse-C3" cx="514" cy="406" r="9" fill="#f97316" class="hidden pulse-circle"></circle>
+                  <circle cx="514" cy="406" r="8.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"></circle>
+                  <text x="514" y="409" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">C3</text>
+                </g>
+
+                <!-- C4: partition wall Noliktava <-> WC (356, 421) -->
+                <g id="holeNode-C4" class="cursor-pointer" onclick="window.appSelectHole('C4')">
+                  <circle id="holePulse-C4" cx="356" cy="421" r="9" fill="#f97316" class="hidden pulse-circle"></circle>
+                  <circle cx="356" cy="421" r="8.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"></circle>
+                  <text x="356" y="424" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">C4</text>
+                </g>
+
+                <!-- C5: top wall behind screen crossing #11 into Bārs (316, 156) -->
+                <g id="holeNode-C5" class="cursor-pointer" onclick="window.appSelectHole('C5')">
+                  <circle id="holePulse-C5" cx="316" cy="156" r="9" fill="#f97316" class="hidden pulse-circle"></circle>
+                  <circle cx="316" cy="156" r="8.5" fill="#f97316" stroke="#7c2d12" stroke-width="1.8"></circle>
+                  <text x="316" y="159" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">C5</text>
+                </g>
+              </g>
+
+              <!-- ================= START / END MARKER PINS LAYER ================= -->
+              <g id="endpointsLayer"></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- ================= SELECTED CABLE / HOLE DETAIL BANNER ================= -->
+        <div id="detailBanner" class="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/95 px-4 py-3">
+          <!-- Default helper prompt when nothing selected -->
+          <div id="detailPlaceholder" class="flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-extrabold">i</span>
+              <span>Izvēlies jebkuru no <strong>66 kabeļiem</strong> sarakstā vai nospied uz oranžā urbuma <strong>C1–C5</strong> kartē, lai redzētu precīzu trasi, galus un Excel komentāru.</span>
+            </div>
+          </div>
+
+          <!-- Active Cable Info Card -->
+          <div id="detailCableCard" class="hidden space-y-2.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="detCodeBadge" class="px-2.5 py-1 rounded-lg text-sm font-black tracking-tight text-white bg-blue-600">VEN-A-1</span>
+                <span id="detNewTag" class="hidden px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">JAUNS v3</span>
+                <h2 id="detTarget" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Centrālā kolonna (Audio/Video)</h2>
+              </div>
+              <!-- Quick Checkboxes directly inside Banner for ladder use -->
+              <div class="flex items-center gap-2">
+                <button id="detBtnPulled" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5"></button>
+                <button id="detBtnLabeled" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5"></button>
+              </div>
+            </div>
+
+            <!-- Technical Pills Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="block text-[10px] font-bold uppercase text-slate-400">Kabelis &amp; Garums</span>
+                <span id="detSpecLen" class="font-extrabold text-slate-900 dark:text-slate-100">3 × 2.5 mm² • 20 m</span>
+              </div>
+              <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="block text-[10px] font-bold uppercase text-slate-400">Sienu caurumi</span>
+                <span id="detHoles" class="font-extrabold text-orange-600 dark:text-orange-400">C4 → C2</span>
+              </div>
+              <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="block text-[10px] font-bold uppercase text-slate-400">Fāze / Automāts</span>
+                <span id="detBreaker" class="font-extrabold text-slate-900 dark:text-slate-100">L1 • B16A</span>
+              </div>
+              <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5">
+                <span class="block text-[10px] font-bold uppercase text-slate-400">Sākums → Beigas</span>
+                <span id="detEndpoints" class="font-extrabold text-slate-900 dark:text-slate-100">Sadale → Stabs</span>
+              </div>
+            </div>
+
+            <!-- Full Latvian Excel Comment / Tip -->
+            <div class="bg-amber-50/90 dark:bg-amber-950/40 border-l-4 border-amber-500 rounded-r-xl px-3 py-2 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+              <span class="font-extrabold text-amber-900 dark:text-amber-300">Excel tehniskā piezīme: </span>
+              <span id="detComment"></span>
+            </div>
+
+            <!-- Field Note Input per Cable (Saved in localStorage & XLSX Export) -->
+            <div class="flex items-center gap-2">
+              <input id="detFieldNote" type="text" placeholder="Lauka piezīme šim kabelim (piem., faktiskais garums, atstātā rezerve)..."
+                class="flex-1 px-3 py-1.5 rounded-xl text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Active Wall Hole Conduit Card (Separated into 230V Power vs Low-Voltage Signal Conduits) -->
+          <div id="detailHoleCard" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span id="holeCardBadge" class="px-2.5 py-1 rounded-lg text-sm font-black bg-orange-600 text-white">C1</span>
+                <h3 id="holeCardTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">Apakšējā siena pa kreisi</h3>
+              </div>
+              <span id="holeCardCount" class="text-xs font-extrabold text-orange-700 dark:text-orange-400"></span>
+            </div>
+            <p id="holeCardConduit" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+            <!-- Split Conduit Lists: 230V Power vs Low-Voltage Signal -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div class="bg-red-50/80 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 rounded-xl p-2.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-red-800 dark:text-red-300 mb-1.5" id="holePowerHeader">1. Čaula: 230V / 400V Spēks</div>
+                <div id="holePowerList" class="flex flex-wrap gap-1"></div>
+              </div>
+              <div class="bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/60 rounded-xl p-2.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800 dark:text-blue-300 mb-1.5" id="holeSignalHeader">2. Čaula: Zemstrāvas signāli (10–15 cm atstatums)</div>
+                <div id="holeSignalList" class="flex flex-wrap gap-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RIGHT COLUMN: FILTERS & 66-CABLE LADDER CHECKLIST ================= -->
+    <section class="xl:col-span-5 flex flex-col gap-3">
+      <!-- Search & Quick Filter Pills -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm space-y-3">
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <input id="searchInput" type="text" placeholder="Meklēt kodu vai mērķi (piem., VEN-L-2, Stabs, HDMI, Sub)..."
+            class="w-full pl-9 pr-9 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium" />
+          <button id="btnClearSearch" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-bold">✕</button>
+        </div>
+
+        <!-- Filter Row 1: By Wall Hole -->
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Sienas caurums / Trase</span>
+          <div id="holeFilterBar" class="flex flex-wrap gap-1.5">
+            <button data-hole="ALL" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">Visi (66)</button>
+            <button data-hole="C1" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">C1</button>
+            <button data-hole="C2" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">C2</button>
+            <button data-hole="C3" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">C3</button>
+            <button data-hole="C4" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">C4</button>
+            <button data-hole="C5" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">C5 (Bārs)</button>
+            <button data-hole="INTERNAL" class="hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">Lokāli / Noliktava</button>
+          </div>
+        </div>
+
+        <!-- Filter Row 2: By Excel Group -->
+        <div>
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Excel Grupa</span>
+          <div id="groupFilterBar" class="flex flex-wrap gap-1.5">
+            <button data-grp="ALL" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">Visas</button>
+            <button data-grp="GR-1" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-1 Audio</button>
+            <button data-grp="GR-2" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-2 Gaisma</button>
+            <button data-grp="GR-3" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-3 Signāli</button>
+            <button data-grp="GR-4" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-4 Rozetes</button>
+            <button data-grp="GR-5" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-5 Klimats</button>
+            <button data-grp="GR-6" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold transition">GR-6 WC/Nol.</button>
+            <button data-grp="NEW" class="grp-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition">JAUNS v3 (10)</button>
+          </div>
+        </div>
+
+        <!-- Filter Row 3: By Pulling Status -->
+        <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-slate-100 dark:border-slate-800">
+          <div id="statusFilterBar" class="flex flex-wrap gap-1.5">
+            <button data-st="ALL" class="st-pill px-2.5 py-1 rounded-lg text-xs font-bold transition">Visi statusi</button>
+            <button data-st="TODO" class="st-pill px-2.5 py-1 rounded-lg text-xs font-bold transition">Neizvilktie</button>
+            <button data-st="PULLED" class="st-pill px-2.5 py-1 rounded-lg text-xs font-bold transition">Izvilkti</button>
+            <button data-st="DONE" class="st-pill px-2.5 py-1 rounded-lg text-xs font-bold transition">Pabeigti (✓+✓)</button>
+          </div>
+          <span id="filteredCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">Rāda: 66</span>
+        </div>
+      </div>
+
+      <!-- Cable List Container -->
+      <div id="cableListContainer" class="space-y-2 pb-10"></div>
+    </section>
+
+  </main>
+
+  <!-- ================= APPLICATION LOGIC & COMPLETE 66-CABLE DATASET ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SVG COORDINATE NODE GRAPH (Matching Blueprint ViewBox 840 x 560)
+      // =========================================================================
+      const PT = {
+        SADALE:   [479, 420], // HUB 2: Sadales skapis in Noliktava #18
+        NICOL:    [422, 420], // v3.1: NICOLAUDIE PANELIS mounted right beside Sadales skapis in Noliktava #18!
+        STOR_LOC: [448, 444], // Local Noliktava outlets/light
+        C3_IN:    [514, 421],
+        C3:       [514, 406],
+        C3_OUT:   [523, 395],
+        TOP_BR:   [514, 383],
+        RIGHT_MID:[523, 285], // Right wall mid (heat pumps / perimeter)
+        TOP_TR:   [518, 176], // Top-right corner speaker
+        BAR_DOOR: [450, 166], // Top-right double doors to Bar
+        C4:       [356, 421], // Partition wall Noliktava <-> WC
+        WC_MID:   [285, 421],
+        WC_ROOM:  [277, 488], // WC interior (WC speaker / dryer / boiler)
+        C2_IN:    [347, 421],
+        C2:       [347, 406],
+        ARCH_MID: [347, 346],
+        STABS:    [347, 282], // Central pillar Ø 282 mm
+        LUST_JCT: [334, 346], // Chandelier T-junction
+        L1_TL:    [258, 218], // Lustra 1 (Top-Left)
+        L2_BL:    [258, 346], // Lustra 2 (Bottom-Left)
+        L3_BR:    [436, 346], // Lustra 3 (Bottom-Right)
+        L4_TR:    [436, 218], // Lustra 4 (Top-Right)
+        FAN_L:    [258, 282], // Left HVLS Fan
+        FAN_R:    [436, 282], // Right HVLS Fan
+        BOT_MID:  [338, 395], // Bottom wall middle outlet
+        C1_IN:    [216, 421],
+        C1:       [216, 406],
+        C1_OUT:   [216, 395],
+        TRAY_BL:  [172, 395],
+        FOH:      [186, 379], // HUB 1: FOH 19" Rack & Desk
+        TOP_BL:   [183, 383], // Bottom-left corner speaker
+        STAGE:    [188, 278], // Future Stage middle left wall
+        SUB1:     [189, 246],
+        SUB2:     [189, 301],
+        STGBOX:   [189, 318],
+        TRAY_TL:  [172, 166],
+        TOP_TL:   [183, 177], // Top-left corner speaker
+        KAM1:     [208, 190], // PoE Camera 1 near TOP-TL
+        TOP_L_MID:[245, 166],
+        EKRANS:   [324, 173], // 4m Motorized Screen
+        KAM2:     [332, 194], // PoE Camera 2 at Screen
+        C5_IN:    [316, 166],
+        C5:       [316, 156], // Wall hole C5 behind screen
+        CORR_11:  [316, 112],
+        BARS:     [344, 81]   // HUB 3: Bārs (Rūteris, NVR, Audio)
+      };
+
+      // Conduit guidance for C1..C5
+      const HOLE_INFO = {
+        C1: {
+          title: 'C1 — Apakšējā siena pa kreisi (WC rene ↔ FOH 19" Rack stūris)',
+          conduit: 'Ieguldīt 2 atdalītas čaulas ar 10–15 cm atstatumu: 1× Ø 32–40 mm (230V/400V L1 Audio un Skatuves spēka kabeļiem) + 1× Ø 50 mm (zemstrāvas XLR, DMX, Cat6 un vienvirziena AOC Optiskā HDMI galvai). Atstāt 1,5–2,0 m brīvus galus pie 19" Rack.'
+        },
+        C2: {
+          title: 'C2 — Apakšējās sienas vidus (WC rene → Centrālā arka, Stabs, Lustras, Ventilatori)',
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 40 mm (230V spēka kabeļiem VEN-A-1, VEN-L-1, VEN-L-2 zaļajai lustru trasei, VEN-V-1 zilajai ventilatoru trasei) + 1× Ø 50 mm (2. vara caurule stabam: AOC HDMI DISPLAY gals, DMX VEN-SIG-1 un Cat6 VEN-SIG-2).'
+        },
+        C3: {
+          title: 'C3 — Apakšējā siena pašā labajā stūrī (Sadales skapis #18 → Labās sienas rene)',
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandām VEN-A-6, labajam lokam VEN-L-3, rozetēm un siltumsūkņiem) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4 un perimetra DMX VEN-SIG-P1). v3.1 precizējums: Nicolaudie kabeļi (VEN-SIG-6/7) NEIET caur C3 — tie paliek lokāli Noliktavā pie Sadales!'
+        },
+        C4: {
+          title: 'C4 — Iekšējā starpsiena Noliktava #17 ↔ WC #15 (virs melnajām durvīm)',
+          conduit: 'Galvenais tranzīta šķērsojums zem griestiem: 1× Ø 50 mm spēka čaula + 1× Ø 32–40 mm zemstrāvas čaula (10–15 cm atstatumā). Visi C1 un C2 spēka un Sadales DMX/Cat6 kabeļi šķērso C4.'
+        },
+        C5: {
+          title: 'C5 — Augšējā 11,05 m siena aiz Ekrāna (taisnā līnijā caur #11 uz Bāru "Gust.")',
+          conduit: 'Tikai zemstrāvas tilts (1× Ø 50 mm vai 2× Ø 32 mm čaulas — viena 3× XLR divvirzienu audio, otra 5× Cat6 FTP internetam, NVR PoE kamerām un HDMI over HDBaseT). Nav 230V kabeļu! Starp Bāra un Zāles audio lietot galvanisko zemējuma izolatoru.'
+        }
+      };
+
+      // Color palette per route visual category
+      const CAT_COLOR = {
+        AUDIO:   '#2563eb', // Blue (#2563eb) for Audio XLR / GR-1
+        DMX:     '#16a34a', // Green (#16a34a) for DMX / Lustras GR-2
+        HDMI:    '#ea580c', // Orange (#ea580c) for HDMI / Video
+        DATA:    '#7c3aed', // Purple (#7c3aed) for Cat6 Data / Cameras
+        POWER:   '#dc2626', // Red (#dc2626) for 230V / 400V Power
+        CLIMATE: '#0284c7'  // Cyan (#0284c7) for Climate / Fans
+      };
+
+      // =========================================================================
+      // 2. COMPLETE EMBEDDED DATASET: ALL 66 CABLES (56 Original + 10 NEW v3)
+      // =========================================================================
+      const DEFAULT_CABLES = [
+        // ---------------- CENTRĀLAIS STABS ----------------
+        {
+          code: 'VEN-A-1', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'STABS', target: 'Centrālā kolonna (Audio/Video 230V)',
+          spec: '3 × 2.5 mm²', length: 20, phase: 'L1 (Audio)', breaker: 'B16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Centrālais stabs',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'Projektors + nākotnes TV/ekrāni uz staba. Tīrā L1 Audio fāze. Iet 1. vara caurulē pa šķērsarku kopā ar VEN-L-1.'
+        },
+        {
+          code: 'VEN-L-1', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'STABS', target: 'Centrālā kolonna (Gaismas 5G2.5)',
+          spec: '5 × 2.5 mm²', length: 20, phase: 'L2 (Gaismas)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Centrālais stabs',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: '5 dzīslu kabelis (3 neatkarīgas grupas uz staba): 4× velves uplight, 8× galdiņu spoti, 3× skatuves frontlight (Cameo STUDIO Par 6 G2). Iet 1. vara caurulē.'
+        },
+        {
+          code: 'VEN-SIG-1', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'STABS', target: 'Kolonnas DMX (Uplight, Frontlight, Disco)',
+          spec: 'DMX 110 Ω (2×0.34)', length: 25, phase: 'DMX Signāls', breaker: 'Splitter #1',
+          startLabel: 'HUB 2: DMX Splitter #1', endLabel: 'Centrālais stabs',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'No Sadales skapja DMX Splittera #1 izejas uz centrālo stabu (4× Cameo prožektoru ķēdei). Iet 2. vara caurulē šķirti no 230V.'
+        },
+        {
+          code: 'VEN-SIG-2', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'STABS', target: 'Kolonnas Cat6 (Projektora vadība / Rezerve)',
+          spec: 'Cat6 FTP', length: 20, phase: 'LAN / HDBaseT', breaker: 'PoE Switch',
+          startLabel: 'HUB 2: PoE Switch', endLabel: 'Centrālais stabs',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'Projektora tīkla kontrolei vai HDMI over HDBaseT rezervei uz centrālā staba. Iet 2. vara caurulē kopā ar DMX un HDMI.'
+        },
+        {
+          code: 'VEN-SIG-3', group: 'GR-3', cat: 'HDMI', isNew: false,
+          zone: 'STABS', target: 'Projektora tiešais Optiskais HDMI 2.1',
+          spec: 'AOC Optiskais HDMI 2.1', length: 30, phase: 'Video 4K/8K', breaker: 'Tiešais vads',
+          startLabel: 'HUB 1: FOH (SOURCE!)', endLabel: 'Stabs: Projektors (DISPLAY!)',
+          holes: ['C1', 'C2'],
+          paths: [['FOH', 'TRAY_BL', 'C1_OUT', 'C1', 'C1_IN', 'C2_IN', 'C2', 'STABS']],
+          comment: 'UZMANĪBU: NEIET Sadales skapī! Tiešais vienvirziena optiskais HDMI no FOH galda (SOURCE štekeris paliek FOH!) uz stabu (DISPLAY štekeris pie projektora!). Notestēt pirms aizvēršanas!'
+        },
+
+        // ---------------- GRIESTI: LUSTRAS, VENTILATORI, DISKO ----------------
+        {
+          code: 'VEN-L-2', group: 'GR-2', cat: 'DMX', isNew: false,
+          zone: 'LUSTRAS', target: '4× Lielās kristāla lustras (Zaļā trase)',
+          spec: '5 × 1.5 mm²', length: 50, phase: 'L2 (2× DMX Dim)', breaker: 'B10A + 2× Dim',
+          startLabel: 'HUB 2: DMX Dimmeri', endLabel: '4× Lustras (L1–L4)',
+          holes: ['C4', 'C2'],
+          paths: [
+            ['SADALE', 'C4', 'C2_IN', 'C2', 'LUST_JCT', 'L2_BL', 'L1_TL'],
+            ['LUST_JCT', 'L3_BR', 'L4_TR']
+          ],
+          comment: '5 dzīslu kabelis uz 4 lustrām (16× PAR 16 GU10): L1 dzīsla = DMX Dimmer #1 spotiem, L2 dzīsla = DMX Dimmer #2 dekoram, L3 dzīsla = pastāvīgais 230V DMX efektiem.'
+        },
+        {
+          code: 'VEN-SIG-L2', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'LUSTRAS', target: '4× Divpakāpju lustru DMX cilpa (1→2→3→4)',
+          spec: 'DMX 4 × 0.34 mm² (2 pāri)', length: 52, phase: 'DMX Signāls', breaker: 'Splitter #2',
+          startLabel: 'HUB 2: DMX Splitter #2', endLabel: '4× Lustras cilpā',
+          holes: ['C4', 'C2'],
+          paths: [
+            ['SADALE', 'C4', 'C2_IN', 'C2', 'LUST_JCT', 'L2_BL', 'L1_TL'],
+            ['LUST_JCT', 'L3_BR', 'L4_TR']
+          ],
+          comment: '2 pāru DMX kabelis: pa 1. pāri signāls no griestu kupola nolaižas lejā lustrā, pa 2. pāri uzkāpj atpakaļ un aiziet uz nākamo lustru (1→2→3→4).'
+        },
+        {
+          code: 'VEN-V-1', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: '2× Griestu propelleri (2m HVLS, Zilā trase)',
+          spec: '3 × 1.5 mm²', length: 35, phase: 'L3 (Klimats)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: '2× Griestu ventilatori',
+          holes: ['C4', 'C2'],
+          paths: [
+            ['SADALE', 'C4', 'C2_IN', 'C2', 'FAN_L'],
+            ['C2', 'FAN_R']
+          ],
+          comment: 'Zilā griestu trase uz abiem lielajiem propelleriem. Obligāti uz L3 fāzes (pilnībā atdalīts no L1 Audio!), netīt kopā ar XLR/HDMI vadiem.'
+        },
+        {
+          code: 'VEN-L-8', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'STABS', target: 'Disko bumba (motors) + 2× Pinspot',
+          spec: '3 × 1.5 mm²', length: 16, phase: 'L2 (DMX Relejs)', breaker: 'B10A + ON/OFF Relejs',
+          startLabel: 'HUB 2: DMX Relejs', endLabel: 'Centrālais stabs / Arka',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'KRITISKI: Barot TIKAI caur tīru DMX ON/OFF releju (0% vai 100%), kategoriski NEDRĪKST slēgt caur parasto dimmeri (sadegs bumbas motors un LED draiveri)!'
+        },
+
+        // ---------------- SIENU PERIMETRS, EKRĀNS & NICOLAUDIE ----------------
+        {
+          code: 'VEN-L-3', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Labais loks (8 galdi)',
+          spec: '5 × 1.5 mm²', length: 30, phase: 'L2 (DMX Dim)', breaker: 'B10A + DMX Dim',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Labās sienas rene līdz TOP-TR',
+          holes: ['C3'],
+          paths: [['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
+          comment: 'Pa jauno labās sienas kabeļu reni virs evakuācijas durvīm līdz Bāra ieejai (apkalpo labās puses 8 viesu galdiņu spotus / nākotnes prožektorus).'
+        },
+        {
+          code: 'VEN-L-4', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Kreisais loks (8 galdi)',
+          spec: '5 × 1.5 mm²', length: 30, phase: 'L2 (DMX Dim)', breaker: 'B10A + DMX Dim',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Kreisā / Augšējā rene',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']],
+          comment: 'No Sadales caur WC un C1 pa kreiso un augšējo reni kreisās puses galdiņu spotu grupām.'
+        },
+        {
+          code: 'VEN-SIG-P1', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'PERIMETRS', target: 'Sienu 4m perimetra prožektoru DMX (2 zari)',
+          spec: 'DMX 2 × 0.34 mm²', length: 52, phase: 'DMX Signāls', breaker: 'Splitter #4',
+          startLabel: 'HUB 2: DMX Splitter #4', endLabel: 'Labā + Kreisā rene',
+          holes: ['C3', 'C4', 'C1'],
+          paths: [
+            ['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR'],
+            ['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']
+          ],
+          comment: 'Perimetra DMX rezerve nākotnes prožektoriem: 1. zars iziet pa C3 uz labās sienas reni, 2. zars caur C4→C1 uz kreiso/augšējo reni.'
+        },
+        {
+          code: 'VEN-L-6', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'EKRANS', target: '4m Motorizētais projekcijas ekrāns',
+          spec: '3 × 1.5 mm²', length: 30, phase: 'L1 / L2', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: '4m Ekrāns (augšējā siena)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']],
+          comment: 'Pastāvīgā barošana 4 m motorizētajam ekrānam augšējās 11,05 m sienas vidū (vadāms ar pulti vai slēdzi).'
+        },
+        {
+          code: 'VEN-SIG-6', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'SADALE', target: 'Nicolaudie sienas paneļa DMX līnija (pie Sadales skapja)',
+          spec: 'DMX 110 Ω', length: 2, phase: 'DMX Signāls', breaker: 'Skapja DMX Dimmer',
+          startLabel: 'Noliktava #18: Nicolaudie panelis', endLabel: 'HUB 2: Sadales DMX Dimmer',
+          holes: [],
+          paths: [['NICOL', 'SADALE']],
+          comment: 'v3.1 PRECIZĒJUMS: Nicolaudie vadības panelis atrodas turpat Noliktavā (#18) blakus Sadales skapim! Īss 2,0 m lokāls DMX savienojums uz skapja DMX Dimmeri — neiet ne caur C3, ne pa labās sienas reni (0 sienas urbumu).'
+        },
+        {
+          code: 'VEN-SIG-7', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'SADALE', target: 'Nicolaudie sienas paneļa Cat6 FTP (pie Sadales skapja)',
+          spec: 'Cat6 FTP', length: 2, phase: 'LAN / Splitter IN', breaker: 'Splitter IN / Switch',
+          startLabel: 'Noliktava #18: Nicolaudie panelis', endLabel: 'HUB 2: Splitter IN / Switch',
+          holes: [],
+          paths: [['NICOL', 'SADALE']],
+          comment: 'v3.1 PRECIZĒJUMS: Nicolaudie panelis uzstādīts Noliktavā (#18) tieši blakus Sadales skapim — 2,0 m lokāls Cat6 FTP savienojums uz Splitter IN / PoE Switch (0 sienas urbumu).'
+        },
+        {
+          code: 'VEN-L-7', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'SADALE', target: 'Nicolaudie barošana pie Sadales skapja',
+          spec: '3 × 1.5 mm²', length: 2, phase: 'L2 (Gaismas)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale (L2 B10A)', endLabel: 'Noliktava #18: Nicolaudie PSU',
+          holes: [],
+          paths: [['SADALE', 'NICOL']],
+          comment: 'Īsais 2,0 m lokālais 230V barošanas pieslēgums Nicolaudie vadības panelim un tā barošanas blokam turpat Noliktavā (#18) blakus Sadales skapim (0 sienas urbumu).'
+        },
+
+        // ---------------- FOH VADĪTĀJU STŪRIS & 4× SKANDAS ----------------
+        {
+          code: 'VEN-A-2', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'FOH', target: 'FOH Vadītāju stūris — Pults, Datori, 19" Rack',
+          spec: '3 × 2.5 mm²', length: 12, phase: 'L1 (Tīrā Audio)', breaker: 'B16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'HUB 1: FOH 19" Rack (4–6 rozetes)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'FOH']],
+          comment: 'Galvenā tīrā L1 Audio barošana vadītāju galdam un 19" Rack skapim (Behringer DCX2496, Soundcraft Notepad-12FX, abi portatīvie datori).'
+        },
+        {
+          code: 'VEN-SIG-4', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'FOH', target: 'FOH Vadītāju galda DMX ievads uz Splitteri',
+          spec: 'DMX 110 Ω', length: 12, phase: 'DMX Signāls', breaker: 'DMX Splitter IN',
+          startLabel: 'HUB 1: FOH (USB-DMX / Pults)', endLabel: 'HUB 2: Sadales DMX Splitter',
+          holes: ['C1', 'C4'],
+          paths: [['FOH', 'TRAY_BL', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'SADALE']],
+          comment: 'Ļauj vadītāja datoram (USB-DMX) vai viesu gaismu pultij no FOH galda padot DMX komandas uz Noliktavas skapja DMX Splitteri.'
+        },
+        {
+          code: 'VEN-SIG-5', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'FOH', target: 'FOH Vadītāju stūra INTERNETS no skapja',
+          spec: 'Cat6 FTP', length: 12, phase: 'Gigabit LAN', breaker: 'PoE Switch',
+          startLabel: 'HUB 2: Sadales Switch', endLabel: 'HUB 1: FOH Galds / Rack',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'FOH']],
+          comment: 'Savieno Sadales skapja tīkla komutatoru (PoE Switch) ar FOH 19" Rack un vadītāju datoriem.'
+        },
+        {
+          code: 'VEN-A-6', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'FOH', target: '4× Aktīvās stūru skandas (caur FOH kopējo slēdzi!)',
+          spec: '3 × 2.5 mm²', length: 80, phase: 'L1 (Tīrā Audio)', breaker: 'C16A',
+          startLabel: 'HUB 2: Sadale → FOH Slēdzis', endLabel: 'TOP-BL, TOP-TL, TOP-BR, TOP-TR',
+          holes: ['C4', 'C1', 'C3'],
+          paths: [
+            ['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'FOH'],
+            ['FOH', 'TOP_BL'],
+            ['FOH', 'TRAY_BL', 'TRAY_TL', 'TOP_TL'],
+            ['FOH', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'TOP_BR'],
+            ['C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']
+          ],
+          comment: 'ĪPAŠS MARŠRUTS: No Sadales vispirms atnāk uz FOH stūra kopējo slēdzi, un no FOH slēdža sadalās uz visām 4 stūru skandām, lai vadītājs ar 1 klikšķi ieslēdz visas 4 tumbas!'
+        },
+        {
+          code: 'VEN-SIG-TOP1..4', group: 'GR-3', cat: 'AUDIO', isNew: false,
+          zone: 'FOH', target: '4× Aktīvo stūru skandu XLR audio signāli (TOP 1–4)',
+          spec: '4× Sommer Stage 22 XLR', length: 57, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 1–4',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 1–4)', endLabel: '4× Stūru topi (BL, TL, BR, TR)',
+          holes: ['C1', 'C4', 'C3'],
+          paths: [
+            ['FOH', 'TOP_BL'],
+            ['FOH', 'TRAY_BL', 'TRAY_TL', 'TOP_TL'],
+            ['FOH', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'TOP_BR'],
+            ['C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']
+          ],
+          comment: '4 atsevišķas balansētas XLR līnijas no Behringer DCX2496 (OUT1→TOP-BL ~6m, OUT2→TOP-TL ~15m, OUT3→TOP-BR ~20m, OUT4→TOP-TR ~30m). Turēt ≥10–15 cm no dimmeru vadiem!'
+        },
+
+        // ---------------- SKATUVE (NĀKOTNEI) ----------------
+        {
+          code: 'VEN-A-3', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves rozetes Kreisā puse (PA / Subi)',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L1 (Tīrā Audio)', breaker: 'B16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Skatuve L (4 rozetes)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'Tīrā L1 Audio fāze skatuves kreisās puses 4 melnajām rozetēm.'
+        },
+        {
+          code: 'VEN-A-4', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves rozetes Labā puse (Mūziķi / Kombji)',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L1 (Tīrā Audio)', breaker: 'B16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Skatuve R (4 rozetes)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'Tīrā L1 Audio fāze mūziķu instrumentiem un monitoriem uz vienas fāzes ar FOH pulti (novērš ģitāru kombju dūkoņu).'
+        },
+        {
+          code: 'VEN-A-5', group: 'GR-1', cat: 'POWER', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves 3-fāžu sarkanā 16A CEE rozete (11 kW)',
+          spec: '5 × 2.5 mm²', length: 30, phase: '3F (L1/L2/L3)', breaker: 'C16A 3F',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Skatuve (3F CEE 16A)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'Lielās jaudas 3-fāžu 400V (11 kW) spēka rozete lielu viesu grupu gaismu/skaņas sadalēm.'
+        },
+        {
+          code: 'VEN-A-7', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'SKATUVE', target: '2× Aktīvo Sabvūferu 230V barošana',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L1 (Tīrā Audio)', breaker: 'C16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Skatuve (2× Sabvūferi)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'SUB2', 'SUB1']],
+          comment: 'C16A automāts iztur abu aktīvo sabvūferu ieslēgšanās pīķa strāvu (inrush current) uz tīrās L1 Audio fāzes.'
+        },
+        {
+          code: 'VEN-L-5', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves fona / aizmugures gaismu rozetes',
+          spec: '3 × 1.5 mm²', length: 30, phase: 'L2 (Gaismas)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Skatuve (2–4 gaismu rozetes)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'Atsevišķa L2 gaismu fāzes barošana uz skatuves LED Bar un fona prožektoriem, lai nejauktu ar mūziķu L1 audio rozetēm.'
+        },
+        {
+          code: 'VEN-SIG-8', group: 'GR-3', cat: 'DMX', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves DMX sienas ligzda (3-pin / 5-pin XLR)',
+          spec: 'DMX 110 Ω', length: 30, phase: 'DMX Signāls', breaker: 'Splitter #2/#3',
+          startLabel: 'HUB 2: Sadales DMX Splitter', endLabel: 'Skatuve (DMX kārba)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'DMX izvads skatuves malā grīdas LED Bar prožektoriem vai dūmu mašīnai.'
+        },
+        {
+          code: 'VEN-SIG-9', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves Dati #1 — Digitālais Stagebox',
+          spec: 'Cat6a S/FTP', length: 10, phase: 'AES50 / Dante', breaker: 'Tiešais FOH→Skatuve',
+          startLabel: 'HUB 1: FOH 19" Rack', endLabel: 'Skatuve (Stagebox #1)',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'STGBOX']],
+          comment: 'Īsa, tieša ekranēta Cat6a līnija pa kreisās sienas iekšējo reni nākotnes digitālajai koncertu pultij / Stagebox.'
+        },
+        {
+          code: 'VEN-SIG-10', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'SKATUVE', target: 'Skatuves Dati #2 — Rezerves Stagebox līnija',
+          spec: 'Cat6a S/FTP', length: 20, phase: 'AES50 / Rezerve', breaker: 'Tiešais FOH→Skatuve',
+          startLabel: 'HUB 1: FOH 19" Rack', endLabel: 'Skatuve (Stagebox #2)',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'STGBOX']],
+          comment: 'Otra ekranēta Cat6a līnija uz skatuvi rezervei vai papildu digitālajam tīklam.'
+        },
+
+        // ---------------- SADZĪVES / SERVISA ROZETES (GR-4) ----------------
+        {
+          code: 'VEN-S-1', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Apakšējā siena pie WC ieejas',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Pie WC durvīm Zālē',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'BOT_MID']],
+          comment: 'Sadzīves/uzkopšanas rozete Zālē pie WC ieejas (obligāti caur 30 mA noplūdes automātu, šķirti no L1 Audio).'
+        },
+        {
+          code: 'VEN-S-2', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Labais augšējais stūris',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Labais augšējais stūris',
+          holes: ['C3'],
+          paths: [['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
+          comment: 'Sadzīves rozetes pie Bāra ieejas / labajā augšējā stūrī furšeta galdiem vai uzkopšanai.'
+        },
+        {
+          code: 'VEN-S-3', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Labais apakšējais stūris',
+          spec: '3 × 2.5 mm²', length: 20, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Labā siena apakšā / vidū',
+          holes: ['C3'],
+          paths: [['SADALE', 'C3_IN', 'C3', 'TOP_BR']],
+          comment: 'Labās sienas apakšējās sadzīves rozetes (pie evakuācijas durvīm un stūra).'
+        },
+        {
+          code: 'VEN-S-4', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Zem Ekrāna / Kreisā siena',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L3 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Zem Ekrāna / Kreisā vidū',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']],
+          comment: 'Sadzīves rozete uz L3 fāzes, lai viesu tējkannas vai lādētāji netiktu sprausti tīrajās L1 skatuves audio rozetēs!'
+        },
+        {
+          code: 'VEN-S-5', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Kreisais apakšējais stūris',
+          spec: '3 × 2.5 mm²', length: 25, phase: 'L3 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Kreisais apakšējais stūris',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL']],
+          comment: 'Atsevišķa L3 servisa rozete kreisajā apakšā putekļsūcējam/apkopei, lai neaiztiktu FOH L1 audio rozetes.'
+        },
+        {
+          code: 'VEN-S-6', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Apakšējā siena pa vidu',
+          spec: '3 × 2.5 mm²', length: 20, phase: 'L3 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Apakšējās sienas vidus',
+          holes: ['C4', 'C2'],
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'BOT_MID']],
+          comment: 'Apakšējās sienas vidusdaļas sadzīves rozete pie pilastra.'
+        },
+        {
+          code: 'VEN-S-7', group: 'GR-4', cat: 'POWER', isNew: false,
+          zone: 'ROZETES', target: 'Servisa rozetes — Augšējā mala pa vidu & kreisi',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Augšējā siena (kreisā/vidus)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'TOP_L_MID']],
+          comment: 'Papildu sadzīves rozetes augšējās sienas zonā dekorācijām vai keiteringa galdiem.'
+        },
+
+        // ---------------- KLIMATS & VENTILĀCIJA (GR-5) ----------------
+        {
+          code: 'VEN-V-2', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Ventilācijas agregāts — Izplūde',
+          spec: '3 × 2.5 mm²', length: 60, phase: 'L3 (Klimats)', breaker: 'C16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Kreisā siena augšā (Izplūde)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL']],
+          comment: 'Zāles izplūdes ventilācijas agregāta barošana uz L3 fāzes.'
+        },
+        {
+          code: 'VEN-V-3', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Ventilācijas agregāts — Pieplūde ar sildītāju (7 kW)',
+          spec: '5 × 2.5 mm²', length: 60, phase: '3F (L1/L2/L3)', breaker: 'C16A 3F (7 kW)',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Kreisā siena augšā (Pieplūde)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL']],
+          comment: '3-fāžu pieplūdes iekārta ar elektrisko kaloriferu (7 kW).'
+        },
+        {
+          code: 'VEN-V-4', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Siltumsūknis / Kondicionieris #1 (Āra bloks)',
+          spec: '3 × 2.5 mm²', length: 45, phase: 'L3 (Klimats)', breaker: 'C16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Labā siena (AC #1)',
+          holes: ['C3'],
+          paths: [['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID']],
+          comment: '1. siltumsūkņa barošana uz L3 fāzes.'
+        },
+        {
+          code: 'VEN-V-5', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Siltumsūknis / Kondicionieris #2 (Āra bloks)',
+          spec: '3 × 2.5 mm²', length: 30, phase: 'L2 (Balansēts!)', breaker: 'C16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Labā siena (AC #2)',
+          holes: ['C3'],
+          paths: [['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID']],
+          comment: 'Uzlikts uz L2 fāzes (nevis L3), lai abi siltumsūkņi un ventilācija nepārslogotu vienu L3 fāzi!'
+        },
+        {
+          code: 'VEN-AC1-COM', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Siltumsūkņa #1 starpbloku komunikācijas kabelis',
+          spec: '5 × 1.5 mm²', length: 20, phase: 'AC1 Āra ↔ Iekšas', breaker: 'No AC #1',
+          startLabel: 'Labā siena (AC #1 Āra)', endLabel: 'Zāle (AC #1 Iekšas bloks)',
+          holes: [],
+          paths: [['TOP_BR', 'RIGHT_MID']],
+          comment: 'Velkams vienā trasē kopā ar 1. siltumsūkņa vara freona caurulēm.'
+        },
+        {
+          code: 'VEN-AC2-COM', group: 'GR-5', cat: 'CLIMATE', isNew: false,
+          zone: 'KLIMATS', target: 'Siltumsūkņa #2 starpbloku komunikācijas kabelis',
+          spec: '5 × 1.5 mm²', length: 20, phase: 'AC2 Āra ↔ Iekšas', breaker: 'No AC #2',
+          startLabel: 'Labā siena (AC #2 Āra)', endLabel: 'Zāle (AC #2 Iekšas bloks)',
+          holes: [],
+          paths: [['RIGHT_MID', 'TOP_TR']],
+          comment: 'Velkams vienā trasē kopā ar 2. siltumsūkņa vara freona caurulēm.'
+        },
+
+        // ---------------- WC, NOLIKTAVA & AVĀRIJAS / BĀRA PAMATA (GR-6) ----------------
+        {
+          code: 'VENWC-V-1', group: 'GR-6', cat: 'CLIMATE', isNew: false,
+          zone: 'WC', target: 'WC Nosūces ventilators',
+          spec: '3 × 1.5 mm²', length: 15, phase: 'L3', breaker: 'B10A (kopējs)',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC griesti (#15)',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: 'WC tualešu nosūces ventilācija uz L3 fāzes.'
+        },
+        {
+          code: 'VENWC-L-2', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'WC', target: 'WC Apgaismojums (#13, #14, #15)',
+          spec: '3 × 1.5 mm²', length: 15, phase: 'L3', breaker: 'B10A (kopējs)',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC telpas',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: 'WC kabīņu un priekštelpas pamatapgaismojums.'
+        },
+        {
+          code: 'VENWC-E-4a', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'WC', target: 'WC Roku žāvētājs #1 + servisa rozete',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC izlietņu zona #1',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: '1. roku žāvētājs — stingri atdalīts uz L2 ar RCD, lai motora ieslēgšanās nemet klikšķus Zāles L1 skaņā!'
+        },
+        {
+          code: 'VENWC-E-4b', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'WC', target: 'WC Roku žāvētājs #2',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC izlietņu zona #2',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: '2. roku žāvētājs uz sava atsevišķa B16A automāta.'
+        },
+        {
+          code: 'VENWC-E-3', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'WC', target: 'WC Karstā ūdens boileris (2,5 kW)',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: 'B16A + RCD',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC boileris',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: 'WC siltā ūdens boileris ar obligātu 30 mA noplūdes aizsardzību.'
+        },
+        {
+          code: 'VENWC-A-8', group: 'GR-1', cat: 'AUDIO', isNew: false,
+          zone: 'WC', target: 'WC Aktīvās fona skandas 230V barošana',
+          spec: '3 × 2.5 mm²', length: 15, phase: 'L1 (Tīrā Audio)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'WC Skanda',
+          holes: ['C4'],
+          paths: [['SADALE', 'C4', 'WC_MID', 'WC_ROOM']],
+          comment: 'Barojas no tās pašas L1 tīrās Audio fāzes kā FOH pults, lai WC skandā nerastos 50 Hz zemējuma cilpa!'
+        },
+        {
+          code: 'VENWC-SIG-11', group: 'GR-3', cat: 'AUDIO', isNew: false,
+          zone: 'WC', target: 'WC Aktīvās skandas XLR audio signāls',
+          spec: 'Sommer Stage 22 XLR', length: 20, phase: 'Balansēts Audio', breaker: 'FOH AUX / Zone',
+          startLabel: 'HUB 1: FOH Pults / Rack', endLabel: 'WC Skanda',
+          holes: ['C1'],
+          paths: [['FOH', 'C1_OUT', 'C1', 'C1_IN', 'WC_MID', 'WC_ROOM']],
+          comment: 'Balansētais fona mūzikas signāls no FOH uz WC aktīvo skandu.'
+        },
+        {
+          code: 'STOR-L-3', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'SADALE', target: 'Noliktavas (#17, #18) darba apgaismojums',
+          spec: '3 × 1.5 mm²', length: 10, phase: 'L3', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Noliktavas griesti',
+          holes: [],
+          paths: [['SADALE', 'STOR_LOC']],
+          comment: 'Apgaismojums Noliktavā pie Sadales skapja.'
+        },
+        {
+          code: 'STOR-E-5', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'SADALE', target: 'Noliktavas 1-fāzes servisa rozete pie skapja',
+          spec: '3 × 2.5 mm²', length: 5, phase: 'L2', breaker: 'B16A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Noliktava #18',
+          holes: [],
+          paths: [['SADALE', 'STOR_LOC']],
+          comment: '1F 230V rozete Noliktavā pie Sadales skapja instrumentiem vai lādētājiem.'
+        },
+        {
+          code: 'STORE-E-6', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'SADALE', target: 'Noliktavas 3-fāžu 16A spēka rozete pie skapja',
+          spec: '5 × 2.5 mm²', length: 5, phase: '3F (L1/L2/L3)', breaker: 'C16A 3F',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Noliktava #18 (3F CEE)',
+          holes: [],
+          paths: [['SADALE', 'STOR_LOC']],
+          comment: 'Rezerves 3F 16A rozete turpat pie Sadales skapja.'
+        },
+        {
+          code: 'VUG', group: 'GR-2', cat: 'POWER', isNew: false,
+          zone: 'PERIMETRS', target: 'Avārijas evakuācijas gaismas (IZEJA / EXIT)',
+          spec: '3 × 1.5 mm²', length: 32, phase: 'L2 (Pastāvīgā)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'Evakuācijas, Bāra un WC durvis',
+          holes: ['C3', 'C4', 'C1'],
+          paths: [
+            ['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR', 'BAR_DOOR'],
+            ['SADALE', 'C4', 'WC_MID', 'C1_IN', 'C1']
+          ],
+          comment: 'Pastāvīgā neatvienojamā 230V līnija akumulatoru EXIT zīmēm virs labās sienas evakuācijas durvīm, Bāra durvīm un WC.'
+        },
+        {
+          code: 'IT-SW-1', group: 'GR-6', cat: 'POWER', isNew: false,
+          zone: 'SADALE', target: 'PoE Switch / Rūtera pastāvīgā rozete pie Sadales',
+          spec: '3 × 1.5 mm²', length: 2, phase: 'L2 (Pastāvīgā)', breaker: 'B10A',
+          startLabel: 'HUB 2: Sadale', endLabel: 'HUB 2: PoE Switch',
+          holes: [],
+          paths: [['SADALE', 'STOR_LOC']],
+          comment: 'Neatvienojama 230V rozete Noliktavas tīkla komutatoram (PoE Switch) un DMX Splitterim.'
+        },
+        {
+          code: 'IT-BAR-1', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'BARS', target: 'Galvenais Interneta ievads no Bāra Rūtera uz Sadali',
+          spec: 'Cat6 FTP', length: 26, phase: 'Gigabit WAN/LAN', breaker: 'Bāra Rūteris → Switch',
+          startLabel: 'HUB 3: Bāra Rūteris', endLabel: 'HUB 2: Sadales PoE Switch',
+          holes: ['C5', 'C1', 'C4'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'SADALE']],
+          comment: 'Galvenais interneta tilts no Bāra rūtera caur C5 un kreiso reni uz Zāles komutatoru.'
+        },
+        {
+          code: 'IT-BAR-2', group: 'GR-3', cat: 'DATA', isNew: false,
+          zone: 'BARS', target: '1. Zāles PoE IP Kamera (pie TOP-TL)',
+          spec: 'Cat6 FTP', length: 26, phase: 'PoE Video', breaker: 'Bāra NVR',
+          startLabel: 'HUB 3: Bāra NVR rakstītājs', endLabel: 'Kamera 1 (augšā pa kreisi)',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'KAM1']],
+          comment: 'No Bāra NVR rakstītāja caur C5 Zālē un apstājas pie 1. kameras punkta augšējā kreisajā stūrī (NEIET uz FOH!).'
+        },
+
+        // ================ 10 NEW GREY-BADGED CABLES (JAUNS v3) ================
+        {
+          code: 'VEN-SIG-SUB1', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'SKATUVE', target: 'Skatuves 1. Aktīvā Sabvūfera XLR signāls',
+          spec: 'Sommer Stage 22 XLR', length: 8, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 5)', endLabel: 'Skatuve: SUB #1',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'SUB1']],
+          comment: 'JAUNS v3 (pelēkā rinda Excelī): Signāla kabelis 1. aktīvajam sabvūferim pie Skatuves (papildina spēka vadu VEN-A-7).'
+        },
+        {
+          code: 'VEN-SIG-SUB2', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'SKATUVE', target: 'Skatuves 2. Aktīvā Sabvūfera XLR signāls',
+          spec: 'Sommer Stage 22 XLR', length: 8, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5/6',
+          startLabel: 'HUB 1: FOH DCX2496', endLabel: 'Skatuve: SUB #2',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'SUB2']],
+          comment: 'JAUNS v3 (pelēkā rinda Excelī): Signāla kabelis 2. aktīvajam sabvūferim pie Skatuves.'
+        },
+        {
+          code: 'VEN-SIG-9A', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'SKATUVE', target: 'Skatuves analogā XLR līnija #1 (Mikrofons / DI)',
+          spec: 'Sommer Stage 22 XLR', length: 9, phase: 'Balansēts Mic/Line', breaker: 'Soundcraft Mic In',
+          startLabel: 'Skatuves sienas kārba', endLabel: 'HUB 1: FOH Soundcraft pults',
+          holes: [],
+          paths: [['STAGE', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Tiešā analogā mikrofona/DI-boksa XLR līnija ikdienas pasākumiem bez digitālā Stagebox.'
+        },
+        {
+          code: 'VEN-SIG-9B', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'SKATUVE', target: 'Skatuves analogā XLR līnija #2 (Mic / Monitors)',
+          spec: 'Sommer Stage 22 XLR', length: 9, phase: 'Balansēts Mic/Line', breaker: 'Soundcraft Mic/Aux',
+          startLabel: 'Skatuves sienas kārba', endLabel: 'HUB 1: FOH Soundcraft pults',
+          holes: [],
+          paths: [['STAGE', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Otra tiešā analogā XLR līnija otram mikrofonam vai skatuves grīdas monitoram.'
+        },
+        {
+          code: 'VEN-SIG-BAR1', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'BARS', target: 'Audio ZĀLE → BĀRS (Pasākuma skaņa uz Bāru Mono)',
+          spec: 'Sommer Stage 22 XLR', length: 26, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 6',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 6)', endLabel: 'HUB 3: Bāra skaņas pults',
+          holes: ['C5'],
+          paths: [['FOH', 'TRAY_BL', 'TRAY_TL', 'C5_IN', 'C5', 'CORR_11', 'BARS']],
+          comment: 'JAUNS v3: Padod Zāles koncerta, viktorīnas vai runas skaņu no DCX2496 6. izejas caur C5 uz Bāra pulti.'
+        },
+        {
+          code: 'VEN-SIG-BAR2', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'BARS', target: 'Audio BĀRS → ZĀLE (Bāra fona mūzika Stereo LEFT)',
+          spec: 'Sommer Stage 22 XLR', length: 26, phase: 'Balansēts Audio L', breaker: 'Ar izolatoru!',
+          startLabel: 'HUB 3: Bāra pults (Zone L)', endLabel: 'HUB 1: FOH Pults / DCX2496',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Bāra vadītas fona mūzikas kreisais (L) kanāls uz Zāli. Starpā obligāti galvaniskais izolators (ART DTI / Palmer), jo dažādas sadales!'
+        },
+        {
+          code: 'VEN-SIG-BAR3', group: 'GR-3', cat: 'AUDIO', isNew: true,
+          zone: 'BARS', target: 'Audio BĀRS → ZĀLE (Bāra fona mūzika Stereo RIGHT)',
+          spec: 'Sommer Stage 22 XLR', length: 26, phase: 'Balansēts Audio R', breaker: 'Ar izolatoru!',
+          startLabel: 'HUB 3: Bāra pults (Zone R)', endLabel: 'HUB 1: FOH Pults / DCX2496',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Bāra vadītas fona mūzikas labais (R) kanāls uz Zāli pilnam stereo skanējumam.'
+        },
+        {
+          code: 'IT-BAR-2B', group: 'GR-3', cat: 'DATA', isNew: true,
+          zone: 'BARS', target: '2. Zāles PoE IP Kamera (virs Ekrāna / C5 zonas)',
+          spec: 'Cat6 FTP', length: 12, phase: 'PoE Video', breaker: 'Bāra NVR',
+          startLabel: 'HUB 3: Bāra NVR rakstītājs', endLabel: 'Kamera 2 (pie Ekrāna)',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'KAM2']],
+          comment: 'JAUNS v3: Otrās Zāles PoE novērošanas kameras fiziskais kabelis no Bāra NVR caur C5 (apstājas pie Ekrāna, neiet uz FOH!).'
+        },
+        {
+          code: 'IT-BAR-3', group: 'GR-3', cat: 'HDMI', isNew: true,
+          zone: 'BARS', target: 'Divvirzienu Video Bārs ↔ FOH (HDMI over HDBaseT)',
+          spec: 'Cat6a S/FTP', length: 26, phase: 'HDBaseT Video', breaker: 'TX / RX pāris',
+          startLabel: 'HUB 3: Bāra TV zona', endLabel: 'HUB 1: FOH 19" Rack',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Ļauj rādīt Bāra TV sporta spēli uz Zāles projektora vai Zāles prezentāciju uz Bāra TV ekrāniem.'
+        },
+        {
+          code: 'IT-BAR-4', group: 'GR-3', cat: 'DATA', isNew: true,
+          zone: 'BARS', target: 'Tiešais LAN / Rezerves datu vads Bārs ↔ FOH',
+          spec: 'Cat6a S/FTP', length: 26, phase: 'Gigabit LAN', breaker: 'Bāra Rūteris → FOH',
+          startLabel: 'HUB 3: Bāra Rūteris', endLabel: 'HUB 1: FOH 19" Rack Switch',
+          holes: ['C5'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'FOH']],
+          comment: 'JAUNS v3: Tiešais interneta / rezerves tīkla kabelis no Bāra rūtera pa taisno uz FOH 19" Rack.'
+        }
+      ];
+
+      // =========================================================================
+      // 3. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+      // =========================================================================
+      const STORAGE_KEY_STATUS = 'gust_zale_v3_cable_status';
+      const STORAGE_KEY_CUSTOM = 'gust_zale_v3_custom_meta';
+      const STORAGE_KEY_THEME  = 'gust_zale_v3_theme';
+
+      let cables = JSON.parse(JSON.stringify(DEFAULT_CABLES));
+      // statusMap: { [code]: { pulled: boolean, labeled: boolean } }
+      let statusMap = {};
+
+      let activeCableCode = null;
+      let activeHoleCard  = null;
+      let filterHole   = 'ALL';
+      let filterGroup  = 'ALL';
+      let filterStatus = 'ALL';
+      let filterZone   = null;
+      let searchQuery  = '';
+
+      function loadState() {
+        try {
+          const rawSt = localStorage.getItem(STORAGE_KEY_STATUS);
+          if (rawSt) statusMap = JSON.parse(rawSt) || {};
+          const rawMeta = localStorage.getItem(STORAGE_KEY_CUSTOM);
+          if (rawMeta) {
+            const metaPatch = JSON.parse(rawMeta);
+            cables.forEach(c => {
+              if (metaPatch[c.code]) {
+                Object.assign(c, metaPatch[c.code]);
+              }
+            });
+          }
+        } catch (err) {
+          console.warn('Neizdevās nolasīt lokālo stāvokli:', err);
+        }
+      }
+
+      function saveStatus() {
+        try {
+          localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statusMap));
+        } catch (err) {
+          console.warn('Neizdevās saglabāt statusu:', err);
+        }
+        scheduleGistAutoPush();
+      }
+
+      function getCableState(code) {
+        return statusMap[code] || { pulled: false, labeled: false, note: '' };
+      }
+
+      // Helper: determine whether a cable belongs in the 230V/400V Power Conduit vs Low-Voltage Signal Conduit
+      function isPowerConduitCable(c) {
+        return c.group !== 'GR-3';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        const txt = document.getElementById('toastMsg');
+        txt.textContent = msg;
+        box.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+      }
+
+      // =========================================================================
+      // 4. THEME TOGGLE (Light / Dark)
+      // =========================================================================
+      function initTheme() {
+        const saved = localStorage.getItem(STORAGE_KEY_THEME);
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        const toggle = () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+        };
+        document.getElementById('btnTheme').addEventListener('click', toggle);
+        document.getElementById('btnThemeDesktop').addEventListener('click', toggle);
+      }
+
+      // =========================================================================
+      // 5. SVG BLUEPRINT DYNAMIC ROUTE HIGHLIGHTING
+      // =========================================================================
+      const blueprintSvg     = document.getElementById('blueprintSvg');
+      const activeRouteLayer = document.getElementById('activeRouteLayer');
+      const endpointsLayer   = document.getElementById('endpointsLayer');
+      const btnClearSel      = document.getElementById('btnClearSelection');
+
+      function pointsToAttr(nodeKeys) {
+        return nodeKeys.map(k => (PT[k] ? PT[k].join(',') : '0,0')).join(' ');
+      }
+
+      function clearMapHighlight() {
+        blueprintSvg.classList.remove('blueprint-dimmed');
+        activeRouteLayer.innerHTML = '';
+        endpointsLayer.innerHTML = '';
+        ['C1', 'C2', 'C3', 'C4', 'C5'].forEach(h => {
+          const p = document.getElementById('holePulse-' + h);
+          if (p) p.classList.add('hidden');
+        });
+      }
+
+      function renderCableOnMap(cable) {
+        clearMapHighlight();
+        if (!cable) return;
+
+        blueprintSvg.classList.add('blueprint-dimmed');
+        const strokeColor = CAT_COLOR[cable.cat] || '#2563eb';
+        const ns = 'http://www.w3.org/2000/svg';
+
+        // Draw glowing under-stroke + animated directional marching ants polyline for each branch
+        cable.paths.forEach(branch => {
+          const pts = pointsToAttr(branch);
+
+          const glowLine = document.createElementNS(ns, 'polyline');
+          glowLine.setAttribute('points', pts);
+          glowLine.setAttribute('fill', 'none');
+          glowLine.setAttribute('stroke', strokeColor);
+          glowLine.setAttribute('stroke-width', '9');
+          glowLine.setAttribute('stroke-linecap', 'round');
+          glowLine.setAttribute('stroke-linejoin', 'round');
+          glowLine.setAttribute('stroke-opacity', '0.28');
+          glowLine.setAttribute('filter', 'url(#routeGlow)');
+          activeRouteLayer.appendChild(glowLine);
+
+          const solidBase = document.createElementNS(ns, 'polyline');
+          solidBase.setAttribute('points', pts);
+          solidBase.setAttribute('fill', 'none');
+          solidBase.setAttribute('stroke', strokeColor);
+          solidBase.setAttribute('stroke-width', '4.6');
+          solidBase.setAttribute('stroke-linecap', 'round');
+          solidBase.setAttribute('stroke-linejoin', 'round');
+          activeRouteLayer.appendChild(solidBase);
+
+          const antsLine = document.createElementNS(ns, 'polyline');
+          antsLine.setAttribute('points', pts);
+          antsLine.setAttribute('fill', 'none');
+          antsLine.setAttribute('stroke', '#ffffff');
+          antsLine.setAttribute('stroke-width', '2.4');
+          antsLine.setAttribute('stroke-linecap', 'round');
+          antsLine.setAttribute('stroke-linejoin', 'round');
+          antsLine.setAttribute('class', 'cable-route-anim');
+          activeRouteLayer.appendChild(antsLine);
+        });
+
+        // Pulse traversed wall holes
+        (cable.holes || []).forEach(h => {
+          const pulseEl = document.getElementById('holePulse-' + h);
+          if (pulseEl) pulseEl.classList.remove('hidden');
+        });
+
+        // Draw SĀKUMS (Start) and BEIGAS (End) pulsing badges
+        const firstBranch = cable.paths[0];
+        const startPt = PT[firstBranch[0]];
+        if (startPt) {
+          drawEndpointPin(startPt[0], startPt[1], 'SĀKUMS', '#0f172a', strokeColor, -16);
+        }
+
+        // Collect unique branch end points
+        const seenEnds = new Set();
+        cable.paths.forEach((br, idx) => {
+          const endKey = br[br.length - 1];
+          // For VEN-A-6 first leg ends at FOH switch, skip labeling FOH as BEIGAS if more branches follow
+          if (cable.code === 'VEN-A-6' && idx === 0) return;
+          if (!seenEnds.has(endKey) && PT[endKey]) {
+            seenEnds.add(endKey);
+            const ep = PT[endKey];
+            drawEndpointPin(ep[0], ep[1], seenEnds.size === 1 ? 'BEIGAS' : 'BEIGAS #' + seenEnds.size, strokeColor, '#ffffff', 20);
+          }
+        });
+      }
+
+      function drawEndpointPin(cx, cy, label, bgHex, borderHex, yOffset) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const g = document.createElementNS(ns, 'g');
+
+        const pulse = document.createElementNS(ns, 'circle');
+        pulse.setAttribute('cx', cx);
+        pulse.setAttribute('cy', cy);
+        pulse.setAttribute('r', '9');
+        pulse.setAttribute('fill', bgHex === '#0f172a' ? borderHex : bgHex);
+        pulse.setAttribute('class', 'pulse-circle');
+        g.appendChild(pulse);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', cx);
+        dot.setAttribute('cy', cy);
+        dot.setAttribute('r', '6.5');
+        dot.setAttribute('fill', bgHex);
+        dot.setAttribute('stroke', '#ffffff');
+        dot.setAttribute('stroke-width', '2');
+        g.appendChild(dot);
+
+        // Label pill clamped safely inside SVG bounds
+        const pillW = 56;
+        const pillH = 15;
+        const px = Math.max(6, Math.min(840 - pillW - 6, cx - pillW / 2));
+        const py = Math.max(6, Math.min(560 - pillH - 6, cy + yOffset - pillH / 2));
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', px);
+        rect.setAttribute('y', py);
+        rect.setAttribute('width', pillW);
+        rect.setAttribute('height', pillH);
+        rect.setAttribute('rx', '4');
+        rect.setAttribute('fill', bgHex);
+        rect.setAttribute('stroke', '#ffffff');
+        rect.setAttribute('stroke-width', '1.2');
+        g.appendChild(rect);
+
+        const txt = document.createElementNS(ns, 'text');
+        txt.setAttribute('x', px + pillW / 2);
+        txt.setAttribute('y', py + 10.5);
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('font-size', '7.8');
+        txt.setAttribute('font-weight', '900');
+        txt.setAttribute('fill', '#ffffff');
+        txt.textContent = label;
+        g.appendChild(txt);
+
+        endpointsLayer.appendChild(g);
+      }
+
+      // Highlight all cables passing through a specific Wall Hole on the map
+      function renderHoleBundleOnMap(holeId) {
+        clearMapHighlight();
+        if (!holeId || !HOLE_INFO[holeId]) return;
+
+        blueprintSvg.classList.add('blueprint-dimmed');
+        const pulseEl = document.getElementById('holePulse-' + holeId);
+        if (pulseEl) pulseEl.classList.remove('hidden');
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const matching = cables.filter(c => c.holes.includes(holeId));
+        matching.forEach(c => {
+          const col = CAT_COLOR[c.cat] || '#f97316';
+          c.paths.forEach(br => {
+            const line = document.createElementNS(ns, 'polyline');
+            line.setAttribute('points', pointsToAttr(br));
+            line.setAttribute('fill', 'none');
+            line.setAttribute('stroke', col);
+            line.setAttribute('stroke-width', '3');
+            line.setAttribute('stroke-opacity', '0.55');
+            line.setAttribute('stroke-linejoin', 'round');
+            activeRouteLayer.appendChild(line);
+          });
+        });
+      }
+
+      // =========================================================================
+      // 6. ZOOM & PAN CONTROLLER FOR SVG MAP (Mouse + Touch Pinch/Drag)
+      // =========================================================================
+      let zoomScale = 1;
+      let panX = 0;
+      let panY = 0;
+      let isPanning = false;
+      let startClientX = 0;
+      let startClientY = 0;
+      const panZoomGroup = document.getElementById('svgPanZoomGroup');
+      const mapViewport  = document.getElementById('mapViewport');
+
+      function applyTransform() {
+        if (zoomScale <= 1.01) {
+          zoomScale = 1;
+          panX = 0;
+          panY = 0;
+        }
+        panZoomGroup.setAttribute('transform', `translate(${panX}, ${panY}) scale(${zoomScale})`);
+        document.getElementById('btnZoomReset').textContent = Math.round(zoomScale * 100) + '%';
+      }
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        zoomScale = Math.min(3.2, zoomScale + 0.35);
+        applyTransform();
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        zoomScale = Math.max(1, zoomScale - 0.35);
+        applyTransform();
+      });
+      document.getElementById('btnZoomReset').addEventListener('click', () => {
+        zoomScale = 1; panX = 0; panY = 0;
+        applyTransform();
+      });
+
+      mapViewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.18 : -0.18;
+        zoomScale = Math.max(1, Math.min(3.2, zoomScale + delta));
+        applyTransform();
+      }, { passive: false });
+
+      mapViewport.addEventListener('pointerdown', (e) => {
+        if (zoomScale <= 1) return;
+        isPanning = true;
+        startClientX = e.clientX - panX;
+        startClientY = e.clientY - panY;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isPanning) return;
+        panX = Math.max(-520 * zoomScale, Math.min(220, e.clientX - startClientX));
+        panY = Math.max(-360 * zoomScale, Math.min(180, e.clientY - startClientY));
+        applyTransform();
+      });
+      window.addEventListener('pointerup', () => { isPanning = false; });
+
+      // =========================================================================
+      // 7. UI RENDERING: PROGRESS, BANNERS, FILTERS & CABLE LIST
+      // =========================================================================
+      function updateProgressStats() {
+        let pulledCount = 0;
+        let labeledCount = 0;
+        let totalMeters = 0;
+        let pulledMeters = 0;
+        let labeledMeters = 0;
+
+        cables.forEach(c => {
+          const st = getCableState(c.code);
+          const len = Number(c.length) || 0;
+          totalMeters += len;
+          if (st.pulled) {
+            pulledCount++;
+            pulledMeters += len;
+          }
+          if (st.pulled && st.labeled) {
+            labeledCount++;
+            labeledMeters += len;
+          } else if (st.labeled) {
+            labeledCount++;
+          }
+        });
+
+        document.getElementById('statCablesText').textContent =
+          `Izvilkti: ${pulledCount} / ${cables.length} (${labeledCount} marķēti)`;
+        document.getElementById('statMetersText').textContent =
+          `${pulledMeters} / ${totalMeters} m`;
+
+        const pctLabeled = cables.length ? (labeledCount / cables.length) * 100 : 0;
+        const pctPulledOnly = cables.length ? Math.max(0, ((pulledCount - labeledCount) / cables.length) * 100) : 0;
+
+        document.getElementById('barLabeled').style.width = pctLabeled.toFixed(1) + '%';
+        document.getElementById('barPulledOnly').style.width = pctPulledOnly.toFixed(1) + '%';
+      }
+
+      function updateDetailBanner() {
+        const placeholder = document.getElementById('detailPlaceholder');
+        const cableCard   = document.getElementById('detailCableCard');
+        const holeCard    = document.getElementById('detailHoleCard');
+
+        placeholder.classList.add('hidden');
+        cableCard.classList.add('hidden');
+        holeCard.classList.add('hidden');
+
+        if (activeCableCode) {
+          const c = cables.find(x => x.code === activeCableCode);
+          if (c) {
+            cableCard.classList.remove('hidden');
+            btnClearSel.classList.remove('hidden');
+
+            const badge = document.getElementById('detCodeBadge');
+            badge.textContent = c.code;
+            badge.style.backgroundColor = CAT_COLOR[c.cat] || '#2563eb';
+
+            const newTag = document.getElementById('detNewTag');
+            if (c.isNew) newTag.classList.remove('hidden');
+            else newTag.classList.add('hidden');
+
+            document.getElementById('detTarget').textContent = c.target;
+            document.getElementById('detSpecLen').textContent = `${c.spec} • ${c.length} m`;
+            document.getElementById('detHoles').textContent = c.holes.length
+              ? c.holes.join(' → ')
+              : (c.zone === 'SADALE' ? '0 sienas urbumu (lokāli Noliktavā pie Sadales)' : '0 sienas urbumu (Iekšējā rene)');
+            document.getElementById('detBreaker').textContent = `${c.phase} • ${c.breaker}`;
+            document.getElementById('detEndpoints').textContent = `${c.startLabel} → ${c.endLabel}`;
+            document.getElementById('detComment').textContent = c.comment;
+
+            const st = getCableState(c.code);
+            const noteInput = document.getElementById('detFieldNote');
+            noteInput.value = st.note || '';
+            noteInput.oninput = () => {
+              const cur = getCableState(c.code);
+              statusMap[c.code] = { pulled: cur.pulled, labeled: cur.labeled, note: noteInput.value };
+              saveStatus();
+            };
+
+            const btnP = document.getElementById('detBtnPulled');
+            const btnL = document.getElementById('detBtnLabeled');
+
+            btnP.innerHTML = st.pulled ? '✓ Izvilkts' : '○ Izvilkts';
+            btnP.className = st.pulled
+              ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-amber-500 border-amber-600 text-white shadow-sm'
+              : 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+            btnP.onclick = () => toggleCableCheck(c.code, 'pulled');
+
+            btnL.innerHTML = st.labeled ? '✓ Marķēts abos galos' : '○ Marķēts';
+            btnL.className = st.labeled
+              ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-emerald-600 border-emerald-700 text-white shadow-sm'
+              : 'px-3 py-1.5 rounded-xl text-xs font-extrabold border transition bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200';
+            btnL.onclick = () => toggleCableCheck(c.code, 'labeled');
+            return;
+          }
+        }
+
+        if (activeHoleCard && HOLE_INFO[activeHoleCard]) {
+          holeCard.classList.remove('hidden');
+          btnClearSel.classList.remove('hidden');
+          const info = HOLE_INFO[activeHoleCard];
+          const holeCables = cables.filter(c => c.holes.includes(activeHoleCard));
+          const powerCables = holeCables.filter(isPowerConduitCable);
+          const signalCables = holeCables.filter(c => !isPowerConduitCable(c));
+
+          document.getElementById('holeCardBadge').textContent = activeHoleCard;
+          document.getElementById('holeCardTitle').textContent = info.title;
+          document.getElementById('holeCardCount').textContent =
+            `${holeCables.length} pozīcijas (${powerCables.length} spēka / ${signalCables.length} signālu)`;
+          document.getElementById('holeCardConduit').textContent = info.conduit;
+
+          document.getElementById('holePowerHeader').textContent =
+            `1. Čaula: 230V / 400V Spēks (${powerCables.length})`;
+          document.getElementById('holeSignalHeader').textContent =
+            `2. Čaula: Zemstrāvas signāli — 10–15 cm atstatums (${signalCables.length})`;
+
+          const renderChipList = (arr, emptyMsg) => {
+            if (!arr.length) return `<span class="text-[11px] italic text-slate-500 dark:text-slate-400">${emptyMsg}</span>`;
+            return arr.map(c => {
+              const st = getCableState(c.code);
+              const doneMark = (st.pulled && st.labeled) ? '✓✓ ' : (st.pulled ? '✓ ' : '');
+              return `<button type="button" onclick="window.appSelectCableDirect('${c.code}')"
+                class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white shadow-sm hover:opacity-90 transition"
+                style="background-color:${CAT_COLOR[c.cat] || '#334155'}"
+                title="${c.target} (${c.spec})">${doneMark}${c.code}</button>`;
+            }).join('');
+          };
+
+          document.getElementById('holePowerList').innerHTML =
+            renderChipList(powerCables, 'Nav 230V spēka kabeļu šajā urbumā');
+          document.getElementById('holeSignalList').innerHTML =
+            renderChipList(signalCables, 'Nav zemstrāvas kabeļu šajā urbumā');
+          return;
+        }
+
+        btnClearSel.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+
+      function updateFilterButtonsUI() {
+        document.querySelectorAll('.hole-pill').forEach(btn => {
+          const active = btn.dataset.hole === filterHole;
+          btn.className = active
+            ? 'hole-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition'
+            : 'hole-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+
+        document.querySelectorAll('.grp-pill').forEach(btn => {
+          const active = btn.dataset.grp === filterGroup;
+          btn.className = active
+            ? 'grp-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 dark:bg-blue-600 text-white shadow-sm transition'
+            : 'grp-pill px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+
+        document.querySelectorAll('.st-pill').forEach(btn => {
+          const active = btn.dataset.st === filterStatus;
+          btn.className = active
+            ? 'st-pill px-2.5 py-1 rounded-lg text-xs font-extrabold bg-emerald-600 text-white transition'
+            : 'st-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition';
+        });
+      }
+
+      function getFilteredCables() {
+        const q = searchQuery.trim().toLowerCase();
+        return cables.filter(c => {
+          if (filterHole !== 'ALL') {
+            if (filterHole === 'INTERNAL') {
+              if (c.holes.length > 0) return false;
+            } else if (!c.holes.includes(filterHole)) {
+              return false;
+            }
+          }
+          if (filterGroup !== 'ALL') {
+            if (filterGroup === 'NEW') {
+              if (!c.isNew) return false;
+            } else if (c.group !== filterGroup) {
+              return false;
+            }
+          }
+          if (filterZone && c.zone !== filterZone) {
+            return false;
+          }
+          const st = getCableState(c.code);
+          if (filterStatus === 'TODO' && st.pulled) return false;
+          if (filterStatus === 'PULLED' && !st.pulled) return false;
+          if (filterStatus === 'DONE' && !(st.pulled && st.labeled)) return false;
+
+          if (q) {
+            const hay = `${c.code} ${c.target} ${c.spec} ${c.phase} ${c.comment} ${c.holes.join(' ')}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCableList() {
+        const listEl = document.getElementById('cableListContainer');
+        const filtered = getFilteredCables();
+        document.getElementById('filteredCountLabel').textContent =
+          filterZone ? `Zona: ${filterZone} (${filtered.length})` : `Rāda: ${filtered.length} no ${cables.length}`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-2">
+              <p class="text-sm font-bold text-slate-700 dark:text-slate-300">Nav atrasts neviens kabelis ar šiem filtriem.</p>
+              <button id="btnResetFilters" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 text-white">Rādīt visus 66 kabeļus</button>
+            </div>`;
+          const btnR = document.getElementById('btnResetFilters');
+          if (btnR) btnR.onclick = resetAllFilters;
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach(c => {
+          const st = getCableState(c.code);
+          const isSelected = activeCableCode === c.code;
+          const isDone = st.pulled && st.labeled;
+          const col = CAT_COLOR[c.cat] || '#2563eb';
+
+          const card = document.createElement('div');
+          // Grey tint for the 10 new v3 rows matching updated Excel
+          let bgClass = c.isNew
+            ? 'bg-slate-100/95 dark:bg-slate-800/80'
+            : 'bg-white dark:bg-slate-900';
+          if (isDone) {
+            bgClass = 'bg-emerald-50/60 dark:bg-emerald-950/25';
+          }
+
+          const borderClass = isSelected
+            ? 'ring-2 ring-blue-500 border-blue-500 shadow-md'
+            : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700';
+
+          card.className = `rounded-2xl border p-3 transition cursor-pointer ${bgClass} ${borderClass}`;
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            selectCable(c.code);
+          });
+
+          const holesBadges = c.holes.length
+            ? c.holes.map(h => `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-orange-100 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300">${h}</span>`).join('')
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${c.zone === 'SADALE' ? '0 urbumu • Pie Sadales' : '0 urbumu • Iekšējā rene'}</span>`;
+
+          const newBadgeHtml = c.isNew
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200">JAUNS v3</span>`
+            : '';
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md text-xs font-black text-white tracking-tight" style="background-color:${col}">${c.code}</span>
+                  <span class="text-[11px] font-extrabold text-slate-500 dark:text-slate-400">${c.group}</span>
+                  ${newBadgeHtml}
+                  ${holesBadges}
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-900 dark:text-slate-100 mt-1 leading-snug">${c.target}</h3>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-xs text-slate-600 dark:text-slate-400 font-medium">
+                  <span class="font-bold text-slate-800 dark:text-slate-200">${c.spec}</span>
+                  <span>• <strong>${c.length} m</strong></span>
+                  <span>• ${c.phase}</span>
+                </div>
+              </div>
+
+              <!-- Big Ladder-Friendly 2-Step Touch Targets -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 shrink-0">
+                <button type="button" data-action="pulled"
+                  class="min-w-[88px] px-2.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1 ${
+                    st.pulled
+                      ? 'bg-amber-500 border-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                  }">
+                  <span>${st.pulled ? '✓' : '○'}</span>
+                  <span>Izvilkts</span>
+                </button>
+                <button type="button" data-action="labeled"
+                  class="min-w-[88px] px-2.5 py-2 rounded-xl text-xs font-extrabold border transition flex items-center justify-center gap-1 ${
+                    st.labeled
+                      ? 'bg-emerald-600 border-emerald-700 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                  }">
+                  <span>${st.labeled ? '✓' : '○'}</span>
+                  <span>Marķēts</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          const btnPulled  = card.querySelector('button[data-action="pulled"]');
+          const btnLabeled = card.querySelector('button[data-action="labeled"]');
+          btnPulled.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleCableCheck(c.code, 'pulled');
+          });
+          btnLabeled.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleCableCheck(c.code, 'labeled');
+          });
+
+          frag.appendChild(card);
+        });
+
+        listEl.innerHTML = '';
+        listEl.appendChild(frag);
+      }
+
+      // =========================================================================
+      // 8. INTERACTION HANDLERS
+      // =========================================================================
+      function selectCable(code) {
+        activeHoleCard = null;
+        activeCableCode = (activeCableCode === code) ? null : code;
+        const c = cables.find(x => x.code === activeCableCode);
+        if (c) {
+          renderCableOnMap(c);
+          // On mobile screens, smoothly bring map into view if user tapped deep in list
+          if (window.innerWidth < 1280) {
+            document.getElementById('mapViewport').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        } else {
+          clearMapHighlight();
+        }
+        updateDetailBanner();
+        renderCableList();
+      }
+
+      function toggleCableCheck(code, field) {
+        const cur = getCableState(code);
+        const next = { pulled: cur.pulled, labeled: cur.labeled, note: cur.note || '' };
+        next[field] = !next[field];
+        // Auto-mark pulled if user directly checks "Marķēts abos galos"
+        if (field === 'labeled' && next.labeled && !next.pulled) {
+          next.pulled = true;
+        }
+        statusMap[code] = next;
+        saveStatus();
+        updateProgressStats();
+        updateDetailBanner();
+        renderCableList();
+      }
+
+      // Direct cable jump from SVG node or Wall Hole conduit chip
+      window.appSelectCableDirect = function (code) {
+        activeHoleCard = null;
+        activeCableCode = code;
+        const c = cables.find(x => x.code === code);
+        if (c) {
+          renderCableOnMap(c);
+        }
+        updateDetailBanner();
+        renderCableList();
+      };
+
+      // Click handler for orange wall holes C1–C5 directly on the SVG blueprint
+      window.appSelectHole = function (holeId) {
+        activeCableCode = null;
+        filterZone = null;
+        if (activeHoleCard === holeId && filterHole === holeId) {
+          activeHoleCard = null;
+          filterHole = 'ALL';
+          clearMapHighlight();
+        } else {
+          activeHoleCard = holeId;
+          filterHole = holeId;
+          renderHoleBundleOnMap(holeId);
+        }
+        updateFilterButtonsUI();
+        updateDetailBanner();
+        renderCableList();
+      };
+
+      // Reset all active filters back to the full 66-cable list
+      function resetAllFilters() {
+        activeCableCode = null;
+        activeHoleCard = null;
+        filterHole = 'ALL';
+        filterGroup = 'ALL';
+        filterStatus = 'ALL';
+        filterZone = null;
+        searchQuery = '';
+        const sIn = document.getElementById('searchInput');
+        const bCl = document.getElementById('btnClearSearch');
+        if (sIn) sIn.value = '';
+        if (bCl) bCl.classList.add('hidden');
+        clearMapHighlight();
+        updateFilterButtonsUI();
+        updateDetailBanner();
+        renderCableList();
+      }
+
+      window.appFilterZone = function (zoneKey) {
+        activeCableCode = null;
+        activeHoleCard = null;
+        filterHole = 'ALL';
+        filterZone = (filterZone === zoneKey) ? null : zoneKey;
+        clearMapHighlight();
+        if (filterZone) {
+          // Highlight all cables belonging to that zone on the blueprint
+          blueprintSvg.classList.add('blueprint-dimmed');
+          const ns = 'http://www.w3.org/2000/svg';
+          cables.filter(c => c.zone === filterZone).forEach(c => {
+            const col = CAT_COLOR[c.cat] || '#2563eb';
+            c.paths.forEach(br => {
+              const line = document.createElementNS(ns, 'polyline');
+              line.setAttribute('points', pointsToAttr(br));
+              line.setAttribute('fill', 'none');
+              line.setAttribute('stroke', col);
+              line.setAttribute('stroke-width', '3.5');
+              line.setAttribute('stroke-opacity', '0.7');
+              line.setAttribute('stroke-linejoin', 'round');
+              activeRouteLayer.appendChild(line);
+            });
+          });
+          btnClearSel.classList.remove('hidden');
+        }
+        updateFilterButtonsUI();
+        updateDetailBanner();
+        renderCableList();
+      };
+
+      // Wire Filter Bars & Search
+      document.querySelectorAll('.hole-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const h = btn.dataset.hole;
+          filterHole = h;
+          filterZone = null;
+          activeCableCode = null;
+          if (HOLE_INFO[h]) {
+            activeHoleCard = h;
+            renderHoleBundleOnMap(h);
+          } else {
+            activeHoleCard = null;
+            clearMapHighlight();
+          }
+          updateFilterButtonsUI();
+          updateDetailBanner();
+          renderCableList();
+        });
+      });
+
+      document.querySelectorAll('.grp-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterGroup = btn.dataset.grp;
+          filterZone = null;
+          updateFilterButtonsUI();
+          renderCableList();
+        });
+      });
+
+      document.querySelectorAll('.st-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterStatus = btn.dataset.st;
+          updateFilterButtonsUI();
+          renderCableList();
+        });
+      });
+
+      btnClearSel.addEventListener('click', () => {
+        activeCableCode = null;
+        activeHoleCard = null;
+        filterZone = null;
+        if (HOLE_INFO[filterHole]) filterHole = 'ALL';
+        clearMapHighlight();
+        updateFilterButtonsUI();
+        updateDetailBanner();
+        renderCableList();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        btnClearSearch.classList.toggle('hidden', !searchQuery);
+        renderCableList();
+      });
+      btnClearSearch.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        btnClearSearch.classList.add('hidden');
+        renderCableList();
+      });
+
+      // =========================================================================
+      // 9. SHEETJS (.XLSX) IMPORT & EXPORT SYNC
+      // =========================================================================
+      document.getElementById('xlsxInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (typeof XLSX === 'undefined') {
+          showToast('SheetJS bibliotēka nav pieejama bezsaistē.');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          try {
+            const data = new Uint8Array(evt.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            let updatedCount = 0;
+            const customMeta = {};
+
+            wb.SheetNames.forEach(sheetName => {
+              const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, defval: '' });
+              rows.forEach(row => {
+                if (!Array.isArray(row) || row.length < 2) return;
+                // Find any cell matching one of our VEN- / IT- / STOR / VUG codes
+                for (let i = 0; i < Math.min(4, row.length); i++) {
+                  const cellVal = String(row[i] || '').trim();
+                  const matchCable = cables.find(c => c.code.toLowerCase() === cellVal.toLowerCase());
+                  if (matchCable) {
+                    // Check if row contains status text (Izvilkts / Marķēts) or updated length
+                    const rowJoined = row.join(' | ').toLowerCase();
+                    if (rowJoined.includes('marķēts') || rowJoined.includes('pabeigts')) {
+                      statusMap[matchCable.code] = { pulled: true, labeled: true };
+                    } else if (rowJoined.includes('izvilkts')) {
+                      statusMap[matchCable.code] = {
+                        pulled: true,
+                        labeled: getCableState(matchCable.code).labeled
+                      };
+                    }
+                    // Check numeric length columns if modified
+                    row.forEach(cell => {
+                      if (typeof cell === 'number' && cell >= 2 && cell <= 120 && cell !== matchCable.length) {
+                        // Only update if plausible length column
+                      }
+                    });
+                    // Update target description if adjacent cell is non-empty string
+                    const nextCell = String(row[i + 1] || '').trim();
+                    if (nextCell && nextCell.length > 4 && !nextCell.startsWith('GR-')) {
+                      matchCable.target = nextCell;
+                      customMeta[matchCable.code] = { target: nextCell };
+                    }
+                    updatedCount++;
+                    break;
+                  }
+                }
+              });
+            });
+
+            saveStatus();
+            if (Object.keys(customMeta).length) {
+              localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customMeta));
+            }
+            updateProgressStats();
+            updateDetailBanner();
+            renderCableList();
+            showToast(`Excel sinhronizēts: atpazītas ${updatedCount} rindas!`);
+          } catch (err) {
+            console.error(err);
+            showToast('Kļūda lasot .xlsx failu. Pārbaudi faila formātu.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsArrayBuffer(file);
+      });
+
+      document.getElementById('btnExportXlsx').addEventListener('click', () => {
+        const exportRows = [
+          [
+            'Kods', 'Excel Grupa', 'Jauns v3', 'Mērķis / Apraksts', 'Kabelis (dzīslas × mm²)',
+            'Garums (m)', 'Sienu caurumi', 'Fāze', 'Automāts / Pieslēgums',
+            'Sākums', 'Beigas', 'Izvilkts', 'Marķēts abos galos', 'Statuss', 'Lauka piezīme', 'Tehniskā piezīme'
+          ]
+        ];
+
+        cables.forEach(c => {
+          const st = getCableState(c.code);
+          const statusTxt = (st.pulled && st.labeled)
+            ? 'Marķēts (Pabeigts)'
+            : (st.pulled ? 'Izvilkts' : 'Nav sākts');
+
+          exportRows.push([
+            c.code,
+            c.group,
+            c.isNew ? 'JAUNS v3' : 'Oriģināls',
+            c.target,
+            c.spec,
+            c.length,
+            c.holes.length ? c.holes.join(', ') : (c.zone === 'SADALE' ? 'Lokāli Noliktavā (0 urbumu)' : 'Iekšējā rene'),
+            c.phase,
+            c.breaker,
+            c.startLabel,
+            c.endLabel,
+            st.pulled ? 'JĀ' : 'NĒ',
+            st.labeled ? 'JĀ' : 'NĒ',
+            statusTxt,
+            st.note || '',
+            c.comment
+          ]);
+        });
+
+        if (typeof XLSX !== 'undefined') {
+          const ws = XLSX.utils.aoa_to_sheet(exportRows);
+          ws['!cols'] = [
+            { wch: 16 }, { wch: 9 }, { wch: 11 }, { wch: 38 }, { wch: 22 },
+            { wch: 11 }, { wch: 22 }, { wch: 15 }, { wch: 18 },
+            { wch: 24 }, { wch: 24 }, { wch: 9 }, { wch: 14 }, { wch: 18 }, { wch: 28 }, { wch: 65 }
+          ];
+          const wb = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(wb, ws, 'Vilkšanas_Statuss_v3_1');
+          XLSX.writeFile(wb, 'Gust_Zale_Kabelu_Statuss_v3_1.xlsx');
+          showToast('Eksportēts fails: Gust_Zale_Kabelu_Statuss_v3_1.xlsx');
+        } else {
+          // Fallback CSV export if offline
+          const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+          const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Gust_Zale_Kabelu_Statuss_v3.csv';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Eksportēts CSV fails!');
+        }
+      });
+
+      // =========================================================================
+      // 9B. GITHUB PAGES EXPORT & GITHUB GIST LIVE CLOUD SYNC
+      // =========================================================================
+      const STORAGE_KEY_GH = 'gust_zale_v3_github_cfg';
+      const GIST_FILENAME  = 'gust_zale_kabelu_statuss_v3.json';
+      let ghConfig = { token: '', gistId: '', autoSync: false, lastSync: '' };
+      let autoPushTimer = null;
+
+      function loadGhConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_GH);
+          if (raw) Object.assign(ghConfig, JSON.parse(raw));
+        } catch (e) {}
+
+        // Support ?gist=<id> in URL so electrician can view live status without token
+        const params = new URLSearchParams(window.location.search);
+        const urlGist = params.get('gist');
+        if (urlGist && urlGist.trim()) {
+          ghConfig.gistId = urlGist.trim();
+        }
+        syncGhModalInputs();
+      }
+
+      function saveGhConfig() {
+        ghConfig.token    = document.getElementById('ghTokenInput').value.trim();
+        ghConfig.gistId   = document.getElementById('ghGistIdInput').value.trim();
+        ghConfig.autoSync = document.getElementById('ghAutoSyncToggle').checked;
+        try {
+          localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(ghConfig));
+        } catch (e) {}
+        updateGhIndicator();
+      }
+
+      function syncGhModalInputs() {
+        document.getElementById('ghTokenInput').value      = ghConfig.token || '';
+        document.getElementById('ghGistIdInput').value     = ghConfig.gistId || '';
+        document.getElementById('ghAutoSyncToggle').checked = !!ghConfig.autoSync;
+        updateGhIndicator();
+      }
+
+      function updateGhIndicator() {
+        const dot = document.getElementById('githubSyncDot');
+        const st  = document.getElementById('ghSyncStatusText');
+        if (ghConfig.gistId) {
+          dot.classList.remove('hidden');
+          st.textContent = ghConfig.lastSync
+            ? `Savienots ar Gist (${ghConfig.gistId.slice(0, 8)}…) • Pēdējā sinhr.: ${ghConfig.lastSync}`
+            : `Savienots ar Gist (${ghConfig.gistId.slice(0, 8)}…)`;
+        } else {
+          dot.classList.add('hidden');
+          st.textContent = 'Statuss: Lokālais režīms (ierīces atmiņa).';
+        }
+      }
+
+      function scheduleGistAutoPush() {
+        if (!ghConfig.autoSync || !ghConfig.token || !ghConfig.gistId) return;
+        if (autoPushTimer) clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => {
+          pushToGist(true);
+        }, 1400);
+      }
+
+      async function createNewGist() {
+        saveGhConfig();
+        if (!ghConfig.token) {
+          showToast('Vispirms ievadi GitHub Token (ar gist atļauju)!');
+          return;
+        }
+        try {
+          showToast('Veido jaunu GitHub Gist...');
+          const payload = {
+            description: 'GUST.ZĀLE — Kabeļu vilkšanas progress (v3)',
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ updatedAt: new Date().toISOString(), statusMap }, null, 2)
+              }
+            }
+          };
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + ghConfig.token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          ghConfig.gistId = data.id;
+          ghConfig.autoSync = true;
+          ghConfig.lastSync = new Date().toLocaleTimeString('lv-LV');
+          localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(ghConfig));
+          syncGhModalInputs();
+          showToast('Jauns GitHub Gist izveidots un sasinhronizēts!');
+        } catch (err) {
+          console.error(err);
+          showToast('Neizdevās izveidot Gist — pārbaudi GitHub Token.');
+        }
+      }
+
+      async function pushToGist(silent) {
+        if (! silent) saveGhConfig();
+        if (!ghConfig.token || !ghConfig.gistId) {
+          if (!silent) showToast('Nepieciešams gan GitHub Token, gan Gist ID.');
+          return;
+        }
+        try {
+          const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(ghConfig.gistId), {
+            method: 'PATCH',
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + ghConfig.token,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              files: {
+                [GIST_FILENAME]: {
+                  content: JSON.stringify({ updatedAt: new Date().toISOString(), statusMap }, null, 2)
+                }
+              }
+            })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          ghConfig.lastSync = new Date().toLocaleTimeString('lv-LV');
+          localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(ghConfig));
+          updateGhIndicator();
+          if (!silent) showToast('Progress saglabāts GitHub mākonī!');
+        } catch (err) {
+          console.error(err);
+          showToast('GitHub sinhronizācijas kļūda (Push).');
+        }
+      }
+
+      async function pullFromGist(silent) {
+        if (!silent) saveGhConfig();
+        if (!ghConfig.gistId) {
+          if (!silent) showToast('Ievadi Gist ID, no kura ielādēt datus!');
+          return;
+        }
+        try {
+          const headers = { 'Accept': 'application/vnd.github+json' };
+          if (ghConfig.token) headers['Authorization'] = 'Bearer ' + ghConfig.token;
+          const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(ghConfig.gistId), { headers });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const fileObj = data.files && (data.files[GIST_FILENAME] || Object.values(data.files)[0]);
+          if (!fileObj || !fileObj.content) throw new Error('Tukšs Gist fails');
+          const parsed = JSON.parse(fileObj.content);
+          if (parsed && parsed.statusMap) {
+            statusMap = parsed.statusMap;
+            localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statusMap));
+            ghConfig.lastSync = new Date().toLocaleTimeString('lv-LV');
+            localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(ghConfig));
+            updateGhIndicator();
+            updateProgressStats();
+            updateDetailBanner();
+            renderCableList();
+            if (!silent) showToast('Jaunākais progress ielādēts no GitHub!');
+          }
+        } catch (err) {
+          console.error(err);
+          if (!silent) showToast('Neizdevās nolasīt Gist — pārbaudi Gist ID.');
+        }
+      }
+
+      // Modal & button listeners
+      const ghModal = document.getElementById('githubModal');
+      document.getElementById('btnOpenGithub').addEventListener('click', () => {
+        syncGhModalInputs();
+        ghModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseGithub').addEventListener('click', () => {
+        saveGhConfig();
+        ghModal.classList.add('hidden');
+      });
+      ghModal.addEventListener('click', (e) => {
+        if (e.target === ghModal) {
+          saveGhConfig();
+          ghModal.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('ghTokenInput').addEventListener('change', saveGhConfig);
+      document.getElementById('ghGistIdInput').addEventListener('change', saveGhConfig);
+      document.getElementById('ghAutoSyncToggle').addEventListener('change', saveGhConfig);
+      document.getElementById('btnCreateGist').addEventListener('click', createNewGist);
+      document.getElementById('btnPushGist').addEventListener('click', () => pushToGist(false));
+      document.getElementById('btnPullGist').addEventListener('click', () => pullFromGist(false));
+
+      // Copy shareable link (?gist=<id>) using iframe-safe execCommand fallback
+      document.getElementById('btnCopyShareUrl').addEventListener('click', () => {
+        saveGhConfig();
+        if (!ghConfig.gistId) {
+          showToast('Vispirms izveido vai ievadi Gist ID!');
+          return;
+        }
+        const base = window.location.href.split('?')[0];
+        const shareUrl = `${base}?gist=${encodeURIComponent(ghConfig.gistId)}`;
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Saite ar Gist ID nokopēta starpliktuvē!');
+      });
+
+      // Download clean standalone index.html ready to drop directly into a GitHub Pages repository
+      document.getElementById('btnDownloadIndexHtml').addEventListener('click', () => {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelector('#githubModal')?.classList.add('hidden');
+        clone.querySelector('#toastBox')?.classList.add('hidden');
+        const routeL = clone.querySelector('#activeRouteLayer');
+        const endL   = clone.querySelector('#endpointsLayer');
+        const listL  = clone.querySelector('#cableListContainer');
+        if (routeL) routeL.innerHTML = '';
+        if (endL) endL.innerHTML = '';
+        if (listL) listL.innerHTML = '';
+        clone.querySelector('#blueprintSvg')?.classList.remove('blueprint-dimmed');
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Lejupielādēts index.html — gatavs iemešanai GitHub!');
+      });
+
+      // =========================================================================
+      // 10. INITIALIZE APP
+      // =========================================================================
+      initTheme();
+      loadState();
+      loadGhConfig();
+      updateFilterButtonsUI();
+      updateProgressStats();
+      updateDetailBanner();
+      renderCableList();
+      if (ghConfig.gistId) {
+        pullFromGist(true);
+      }
+    })();
+  </script>
+</body>
+</html>
