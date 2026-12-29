@@ -12,7 +12,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2316100f'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%235a231b' stroke='%237c352a' stroke-width='3' stroke-dasharray='7 4.9'/%3E%3Ccircle cx='60' cy='60' r='43' fill='%23181211' stroke='%233d1813' stroke-width='2.5'/%3E%3Ctext x='60' y='36' text-anchor='middle' fill='%23f59e0b' font-family='Arial,sans-serif' font-size='10.5' font-weight='900' letter-spacing='2.4'%3EZ%C4%80LE%3C/text%3E%3Ctext x='60' y='67' text-anchor='middle' fill='%23faf6f0' font-family='Georgia,Times,serif' font-size='33' font-weight='900'%3EGust.%3C/text%3E%3Cpolygon points='63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webAppManifest" rel="manifest" href="" />
-  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.6)</title>
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.7)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for .xlsx Import / Export -->
@@ -116,7 +116,7 @@
         <div class="truncate">
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-black tracking-tight text-slate-900 dark:text-white truncate">GUST.ZĀLE</h1>
-            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.6</span>
+            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.7 (24M + 9U)</span>
           </div>
         </div>
       </div>
@@ -196,151 +196,160 @@
   <!-- ================= PRINT-ONLY CABINET DOOR LEGEND SHEET ================= -->
   <div id="printPassportSheet"></div>
 
-  <!-- ================= 3-CABINET CONNECTION SCHEMATIC MODAL (NOLIKTAVA #18 & FOH) ================= -->
+  <!-- ================= 3-CABINET CONNECTION SCHEMATIC MODAL (NOLIKTAVA #18 & FOH — v3.7) ================= -->
   <div id="boxesDiagramModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-2 sm:p-5 overflow-y-auto flex items-start sm:items-center justify-center">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[93vh]">
       <div class="px-4 sm:px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-extrabold">🗄️ NOLIKTAVA #18 — 3 Skapju Izvietojums &amp; Savienojošie Tilti (v3.6)</h2>
-          <p class="text-[11px] text-slate-300 mt-0.5">Pa kreisi sānā 2 mazās kastes viena virs otras (Mazā Gaismu/DMX DIN augšā + 9U 19&quot; Rack apakšā) • Pa labi Lielā Spēka sadalne</p>
+          <h2 class="text-sm sm:text-base font-extrabold">🗄️ NOLIKTAVA #18 — 3 Skapju Izvietojums &amp; Savienojošie Tilti (v3.7 • 24M Dimmeri + 9U Rack)</h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">Pa labi: 1. Lielajā sadalnē paliek VISI B10A automāti (VEN-L-1..8) • Pa kreisi augšā: 24 mod. (2×12) DMX Dimmeru kaste • Pa kreisi apakšā: 9U 19&quot; Rack + Showtec RP-405</p>
         </div>
         <button id="btnCloseBoxesDiagram" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
       </div>
       <div class="p-3 sm:p-5 overflow-y-auto space-y-4 text-xs">
         <div class="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-2 overflow-x-auto">
-          <svg viewBox="0 0 920 590" class="w-full h-auto min-w-[680px] block select-none">
+          <svg viewBox="0 0 920 600" class="w-full h-auto min-w-[680px] block select-none">
             <!-- Left Low-Voltage Vertical Duct -->
-            <rect x="14" y="95" width="22" height="460" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
-            <text x="25" y="325" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af" transform="rotate(-90 25 325)">ATSEVIŠĶA VĀJSTRĀVU TRASE (Cat6 + DMX 110Ω)</text>
+            <rect x="14" y="95" width="22" height="470" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="25" y="330" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e40af" transform="rotate(-90 25 330)">ATSEVIŠĶA VĀJSTRĀVU TRASE (Cat6 + DMX 110Ω)</text>
 
-            <!-- BOX 2: TOP-LEFT MAZĀ GAISMU / DMX DIN SADALNE -->
-            <rect x="55" y="42" width="365" height="238" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/>
+            <!-- BOX 2: TOP-LEFT 24-MODULE DMX DIMMER DIN ENCLOSURE (NO BREAKERS HERE!) -->
+            <rect x="55" y="42" width="365" height="226" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.6"/>
             <rect x="55" y="42" width="365" height="42" rx="9" fill="#d97706"/>
-            <text x="237" y="61" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">2. MAZĀ GAISMU / DMX DIN SADALNE (AUGŠĀ)</text>
-            <text x="237" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fef3c7">24–36 DIN moduļi (~140 mm dziļa) • Tikai L2 (Gaismu) fāze</text>
+            <text x="237" y="61" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">2. MAZĀ DMX DIN SADALNE — 24 MOD. (2×12)</text>
+            <text x="237" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">IP40, tonētas durvis (~340×390×120 mm, VS212TD) • 0 automātu!</text>
 
-            <rect x="70" y="94" width="335" height="46" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4"/>
-            <text x="237" y="113" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">DIN 1. rinda: Individuālie B10A automāti + N / PE kopnes</text>
-            <text x="237" y="129" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">Katram 5G kabelim (VEN-L-1..4) viens kopējs B10A pirms dalīšanas!</text>
+            <rect x="70" y="94" width="335" height="78" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="237" y="113" text-anchor="middle" font-size="9.8" font-weight="900" fill="#fde68a">1. DIN rinda: Tikai 2× Skydance S1-DR Dimmeri + Gaiss</text>
+            <text x="80" y="130" font-size="8.4" font-weight="700" fill="#fef3c7">• M2–M4: 1. S1-DR (Adr A001) → 4× Lustras VEN-L-2 (CH1+CH2)</text>
+            <text x="80" y="145" font-size="8.4" font-weight="700" fill="#e2e8f0">• M5–M6: 36 mm gaisa sprauga  |  • M7–M9: 2. S1-DR (A003, Sienas)</text>
+            <text x="80" y="160" font-size="8.3" font-weight="800" fill="#fca5a5">• 2. S1-DR spailēs D+/D−: 120 Ω rezistors!  |  • M10–M12: 3 mod. rez.</text>
 
-            <rect x="70" y="148" width="215" height="54" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4"/>
-            <text x="177" y="168" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">DIN 230V DMX Dimmeri</text>
-            <text x="177" y="183" text-anchor="middle" font-size="8.8" fill="#475569">Lustras, Stabs, Sienu spoti</text>
-            <text x="177" y="196" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0369a1">DMX IN spailes (D+, D-, GND)</text>
+            <rect x="70" y="180" width="108" height="76" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+            <text x="124" y="199" text-anchor="middle" font-size="9" font-weight="900" fill="#1e3a8a">2. rinda (kreisā)</text>
+            <text x="124" y="215" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d4ed8">DMX 110Ω spailes</text>
+            <text x="124" y="229" text-anchor="middle" font-size="8" fill="#1e40af">D+ | D- | GND</text>
+            <text x="124" y="244" text-anchor="middle" font-size="7.6" font-weight="800" fill="#991b1b">+ Izol. starpsiena!</text>
 
-            <rect x="293" y="148" width="112" height="54" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.4"/>
-            <text x="349" y="168" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">DMX Relejs</text>
-            <text x="349" y="183" text-anchor="middle" font-size="8.8" fill="#475569">ON/OFF (VEN-L-8)</text>
-            <text x="349" y="196" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0369a1">+ 120Ω galā</text>
-
-            <rect x="70" y="210" width="335" height="58" rx="6" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.2"/>
-            <text x="80" y="226" font-size="9" font-weight="800" fill="#78350f">Pienākošie 230V gaismu kabeļi (CYKY-J, 7 līnijas):</text>
-            <text x="80" y="241" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-L-1 (5×2.5 Stabs) • VEN-L-2 (5×1.5 4×Lustras) • VEN-L-3/L-4 (2× 5×1.5 Spoti)</text>
-            <text x="80" y="256" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-L-5 (3×1.5 Skatuve) • VEN-L-7 (3×1.5 Nicolaudie) • VEN-L-8 (3×1.5 Disko RELEJS)</text>
+            <rect x="186" y="180" width="219" height="76" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+            <text x="295.5" y="199" text-anchor="middle" font-size="9" font-weight="900" fill="#92400e">2. rinda (labā): 230V pārejas spailes</text>
+            <text x="295.5" y="215" text-anchor="middle" font-size="8.1" fill="#1e293b">Ienāk L2+N no Lielās sadalnes B10A →</text>
+            <text x="295.5" y="229" text-anchor="middle" font-size="8.1" font-weight="700" fill="#b45309">Atgriežas dimmētās dzīslas (Brūnā/Melnā)</text>
+            <text x="295.5" y="244" text-anchor="middle" font-size="7.8" fill="#64748b">(+ ~4 brīvi moduļi vidū rezervei / PSU)</text>
 
             <!-- BOX 3: BOTTOM-LEFT 9U 19" KOMUNIKĀCIJU RACK SKAPIS -->
-            <rect x="55" y="335" width="365" height="235" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
-            <rect x="55" y="335" width="365" height="42" rx="9" fill="#1e40af"/>
-            <text x="237" y="354" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">3. 9U 19&quot; KOMUNIKĀCIJU RACK SKAPIS (APAKŠĀ)</text>
-            <text x="237" y="369" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dbeafe">600 × 450 mm (RAL 9005 melns) • Stairville DMX + Cat6 PoE</text>
+            <rect x="55" y="318" width="365" height="258" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.6"/>
+            <rect x="55" y="318" width="365" height="40" rx="9" fill="#1e40af"/>
+            <text x="237" y="336" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">3. 9U 19&quot; KOMUNIKĀCIJU RACK SKAPIS (APAKŠĀ)</text>
+            <text x="237" y="350" text-anchor="middle" font-size="9" font-weight="700" fill="#dbeafe">600 × 450 mm (RAL 9005 melns) • Stairville DMX, PoE &amp; Showtec RP-405</text>
 
-            <rect x="70" y="386" width="335" height="32" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
-            <text x="237" y="406" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">1U: 19&quot; Rack PDU rozetšu bloks (8× Schuko) + 6.0 mm² PE zemējums</text>
+            <rect x="70" y="366" width="335" height="44" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+            <text x="237" y="383" text-anchor="middle" font-size="9.3" font-weight="800" fill="#0f766e">1U Keystone + 2U–3U Plaukts: PoE+ Switch &amp; Daslight / Nicolaudie</text>
+            <text x="237" y="399" text-anchor="middle" font-size="8.1" font-weight="700" fill="#334155">IT-BAR-1 (WAN) | VEN-SIG-7 | VEN-SIG-5 (FOH) | VEN-SIG-2 (Stabs) | Komfovent C5</text>
 
-            <rect x="70" y="425" width="335" height="46" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
-            <text x="237" y="443" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f766e">1U–2U Plaukts: Rūteris / UniFi PoE Switch (Cat6 FTP)</text>
-            <text x="237" y="460" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">IT-BAR-1 (WAN) | VEN-SIG-7 (Nicolaudie) | VEN-SIG-5 (FOH) | VEN-SIG-2 (Stabs) | Komfovent C5</text>
+            <rect x="70" y="416" width="335" height="62" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="237" y="433" text-anchor="middle" font-size="9.6" font-weight="900" fill="#1e3a8a">4U: Stairville DMX Splitter 8 USB (3-pin XLR, TERM=ON)</text>
+            <text x="80" y="449" font-size="8.2" font-weight="700" fill="#1e40af">• OUT 6 (vai 1) → TILTS-DMX uz 24M kasti | • OUT 7 → Showtec RP-405</text>
+            <text x="80" y="464" font-size="8.2" font-weight="700" fill="#1e40af">• OUT 1 → Stabs | • OUT 2 → 4×Lustras | • OUT 3 → Skatuve | • OUT 4/5 → Rene</text>
 
-            <rect x="70" y="478" width="335" height="80" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
-            <text x="237" y="496" text-anchor="middle" font-size="10" font-weight="900" fill="#1e3a8a">1U: Stairville DMX Splitter 8 USB (3-pin XLR, galvaniski izolēts)</text>
-            <text x="80" y="513" font-size="8.5" font-weight="800" fill="#0f172a">• DMX IN: VEN-SIG-6 (no Nicolaudie #18) / VEN-SIG-4 (no FOH viesu pults)</text>
-            <text x="80" y="529" font-size="8.4" font-weight="700" fill="#1e40af">• OUT 1 → TILTS-DMX uz Mazo DIN sadalni  |  • OUT 4 → VEN-SIG-L2 (4× Lustras)</text>
-            <text x="80" y="545" font-size="8.4" font-weight="700" fill="#1e40af">• OUT 2 → VEN-SIG-1 (Stabs) | • OUT 3 → VEN-SIG-8 (Skatuve) | • OUT 5 → SIG-P1 (Rene)</text>
+            <rect x="70" y="484" width="335" height="50" rx="6" fill="#431407" stroke="#fb923c" stroke-width="1.6"/>
+            <text x="237" y="501" text-anchor="middle" font-size="9.3" font-weight="900" fill="#fed7aa">6U–8U Plauktā (vai pie sienas): SHOWTEC RP-405 MKII (Adr 005)</text>
+            <text x="237" y="516" text-anchor="middle" font-size="8.1" font-weight="700" fill="#ffedd5">4× Schuko DMX Relejs: [CH 1] ligzdā iesprauž Zāles VEN-L-8 (Disko) dakšu!</text>
+            <text x="237" y="528" text-anchor="middle" font-size="7.7" fill="#fde047">(Barojas no Lielās sadalnes B10A • DMX OUT: 120 Ω XLR terminators)</text>
+
+            <rect x="70" y="540" width="335" height="28" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+            <text x="237" y="558" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">9U: the t.racks Power 8 (8× Schuko PDU) + H07V-K 6.0 mm² PE</text>
 
             <!-- Duct arrows into 9U Rack -->
-            <line x1="36" y1="448" x2="54" y2="448" stroke="#0d9488" stroke-width="3"/>
-            <line x1="36" y1="518" x2="54" y2="518" stroke="#2563eb" stroke-width="3"/>
+            <line x1="36" y1="388" x2="54" y2="388" stroke="#0d9488" stroke-width="3"/>
+            <line x1="36" y1="448" x2="54" y2="448" stroke="#2563eb" stroke-width="3"/>
 
             <!-- BOX 1: RIGHT LIELĀ SPĒKA SADALNE -->
-            <rect x="535" y="42" width="368" height="528" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.8"/>
+            <rect x="535" y="42" width="368" height="534" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.8"/>
             <rect x="535" y="42" width="368" height="42" rx="9" fill="#991b1b"/>
-            <text x="719" y="61" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">1. LIELĀ SPĒKA SADALNE (GALVENAIS SKAPIS)</text>
-            <text x="719" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fee2e2">3F 400V / 230V • Lielās strāvas, Audio L1, HVAC un Rozetes</text>
+            <text x="719" y="61" text-anchor="middle" font-size="12.2" font-weight="900" fill="#ffffff">1. LIELĀ SPĒKA SADALNE (GALVENAIS SKAPIS)</text>
+            <text x="719" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#fee2e2">Šeit paliek VISI automāti (arī VEN-L-1..8 B10A!), Audio L1 un HVAC</text>
 
-            <rect x="552" y="96" width="334" height="62" rx="6" fill="#ffffff" stroke="#ef4444" stroke-width="1.4"/>
-            <text x="719" y="115" text-anchor="middle" font-size="10.2" font-weight="900" fill="#7f1d1d">Galvenais 3F ievads (L1, L2, L3, N, PE) + Galvenā PE kopne</text>
-            <text x="719" y="132" text-anchor="middle" font-size="8.8" font-weight="800" fill="#15803d">• Fāze L1 = TĪRĀ AUDIO / VIDEO FĀZE (bez dimmeriem un motoriem!)</text>
-            <text x="719" y="147" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">• Fāze L2 = Gaismu padeve + Daikin #2 + Rozetes | • Fāze L3 = Klimats + Daikin #1</text>
+            <!-- Gaismu B10A Automātu rinda that STAYS in Lielā sadalne! -->
+            <rect x="550" y="94" width="338" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="719" y="112" text-anchor="middle" font-size="9.8" font-weight="900" fill="#92400e">GAISMU DIN RINDA (VISI B10A PALIEK LIELAJĀ SADALNĒ!)</text>
+            <text x="560" y="129" font-size="8.3" font-weight="800" fill="#b45309">• Dimmējamie 5G (VEN-L-2 un kopējs B10A priekš VEN-L-3/L-4):</text>
+            <text x="566" y="143" font-size="8" fill="#1e293b">PE, N un Pelēkā paliek šeit; L2+N aiziet ← uz 24M S1-DR un CH1/2 atpakaļ!</text>
+            <text x="560" y="160" font-size="8.3" font-weight="800" fill="#0369a1">• Nedimmējamie B10A (VEN-L-1 Stabs, L-5 Skat., L-6 Ekr., L-7, VUG):</text>
+            <text x="566" y="174" font-size="8" fill="#1e293b">Saslēdzas 100% Lielajā sadalnē — uz 24M dimmeru kasti vispār neiet!</text>
+            <text x="560" y="191" font-size="8.3" font-weight="800" fill="#9a3412">• VEN-L-8 (Disko B10A): baro RP-405, Zāles vads iziet caur RP-405 [CH 1]!</text>
+            <text x="560" y="207" font-size="7.9" font-weight="700" fill="#15803d">• Visi L2 gaismu automāti zem 30 mA RCD (šķirti no L1 Audio!)</text>
 
-            <rect x="552" y="168" width="334" height="118" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-            <text x="719" y="187" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">GR-1: TĪRĀ AUDIO &amp; VIDEO GRUPA (Fāze L1)</text>
-            <text x="562" y="205" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-A-6 (3×2.5, C16A) → FOH DIN slēdzis [1. TOPI] → 4× LD ICOA PRO 12 A</text>
-            <text x="562" y="222" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-A-7 (3×2.5, C16A) → FOH DIN slēdzis [2. SUBI] → 2× Aktīvie Sabvūferi</text>
-            <text x="562" y="239" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-A-2 (3×2.5, B16A) → FOH Pults &amp; DCX2496 | • VENWC-A-8 WC Skanda</text>
-            <text x="562" y="256" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-A-1 (3×2.5) Projektors uz staba | • VEN-A-3, A-4 Skatuves 230V L1</text>
-            <text x="562" y="273" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-A-5 (5×2.5, C16A 3F) Skatuves 3F sarkanā CEE rozete (11 kW)</text>
+            <rect x="550" y="224" width="338" height="106" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+            <text x="719" y="242" text-anchor="middle" font-size="9.8" font-weight="900" fill="#166534">GR-1: TĪRĀ AUDIO &amp; VIDEO GRUPA (Izolēta Fāze L1)</text>
+            <text x="560" y="259" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-6 (3×2.5, C16A) → FOH DIN slēdzis [1. TOPI] → 4× LD ICOA PRO 12 A</text>
+            <text x="560" y="275" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-7 (3×2.5, C16A) → FOH DIN slēdzis [2. SUBI] → 2× 18&quot; Sabvūferi</text>
+            <text x="560" y="291" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-2 (B16A) → FOH Pults &amp; DCX2496 | • VEN-A-1 Stabs | • VENWC-A-8</text>
+            <text x="560" y="307" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-3, A-4 (Skatuves 230V L1) | • VEN-A-5 (5×2.5, 3P C16A CEE 11kW)</text>
 
-            <rect x="552" y="296" width="334" height="118" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
-            <text x="719" y="315" text-anchor="middle" font-size="10" font-weight="900" fill="#0369a1">GR-5: KLIMATS, VENTILĀCIJA UN SILTUMSŪKŅI (L2 / L3)</text>
-            <text x="562" y="333" font-size="8.6" font-weight="800" fill="#991b1b">• VEN-V-3: Komfovent VERSO 2000 HE C5 → CYKY 5×4.0 mm² (3P C20A, 8.8kW)</text>
-            <text x="562" y="348" font-size="8.3" font-weight="700" fill="#475569">  (Ventilatoru vadības fāzi sēdināt uz L2 vai L3, nevis uz tīrās L1 Audio!)</text>
-            <text x="562" y="365" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-V-4: Daikin Perfera 40 #1 (ODU) → CYKY 3×2.5 mm² (1P C16A, max 15A, L3)</text>
-            <text x="562" y="382" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-V-5: Daikin Perfera 40 #2 (ODU) → CYKY 3×2.5 mm² (1P C16A, max 15A, L2)</text>
-            <text x="562" y="399" font-size="8.6" font-weight="700" fill="#1e293b">• VEN-V-1 (3×1.5) 2× Griestu HVLS propelleri | • VEN-V-2 (3×2.5) Izplūde (L3)</text>
+            <rect x="550" y="338" width="338" height="108" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="719" y="356" text-anchor="middle" font-size="9.8" font-weight="900" fill="#0369a1">GR-5: KLIMATS, VENTILĀCIJA UN SILTUMSŪKŅI (L2 / L3)</text>
+            <text x="560" y="373" font-size="8.4" font-weight="800" fill="#991b1b">• VEN-V-3: Komfovent VERSO 2000 HE C5 → CYKY 5×4.0 mm² (3P C20A, 8.8kW)</text>
+            <text x="560" y="388" font-size="8.1" font-weight="700" fill="#475569">  (Ventilatoru vadības fāzi sēdināt uz L2 vai L3, nevis uz tīrās L1 Audio!)</text>
+            <text x="560" y="404" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-V-4 &amp; V-5: 2× Daikin Perfera 40 → 2× CYKY 3×2.5 (1P C16A, L3 un L2)</text>
+            <text x="560" y="420" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-V-1 (3×1.5) 2× Griestu HVLS propelleri | • VEN-V-2 (3×2.5) Izplūde</text>
 
-            <rect x="552" y="424" width="334" height="130" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
-            <text x="719" y="443" text-anchor="middle" font-size="9.8" font-weight="900" fill="#334155">GR-4 &amp; GR-6: ROZETES, WC/NOLIKTAVA &amp; IZEJAS UZ KASTĒM</text>
-            <text x="562" y="461" font-size="8.5" font-weight="700" fill="#1e293b">• VEN-S-1..S-7 (7× 3×2.5) Zāles servisa rozetes (L2/L3 ar 30mA RCD)</text>
-            <text x="562" y="478" font-size="8.5" font-weight="700" fill="#1e293b">• VENWC-* (WC boileris, žāvētāji, gaisma) | • STOR-* (Noliktavas rozetes/gaisma)</text>
-            <text x="562" y="495" font-size="8.5" font-weight="700" fill="#1e293b">• VEN-L-6 (3×1.5) 4m Motorizētais ekrāns | • VUG (3×1.5) EXIT avārijas gaismas</text>
-            <text x="562" y="514" font-size="8.5" font-weight="800" fill="#991b1b">• TILTS-L2 uz 2. kasti: CYKY 3×4.0 mm² (no L2 1P C20/25A + 30mA RCD)</text>
-            <text x="562" y="531" font-size="8.5" font-weight="800" fill="#9a3412">• IT-SW-1 (Tilts B) uz 3. kasti: CYKY 3×2.5 (1P C16A) + H07V-K 6.0 mm² PE</text>
+            <rect x="550" y="454" width="338" height="108" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+            <text x="719" y="472" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">GR-4 &amp; GR-6: ROZETES, WC, NOLIKTAVA &amp; 9U BAROŠANA</text>
+            <text x="560" y="489" font-size="8.3" font-weight="700" fill="#1e293b">• VEN-S-1..S-7 (7× 3×2.5) Zāles servisa rozetes (L2/L3 ar 30mA RCD)</text>
+            <text x="560" y="505" font-size="8.3" font-weight="700" fill="#1e293b">• VENWC-* (Boileris, žāvētāji, gaisma) | • STOR-* (Noliktavas rozetes/gaisma)</text>
+            <text x="560" y="522" font-size="8.3" font-weight="800" fill="#9a3412">• IT-SW-1 (Tilts B uz 9U PDU): CYKY 3×2.5 (1P C16A) + H07V-K 6.0 mm² PE</text>
+            <text x="560" y="539" font-size="8.3" font-weight="800" fill="#7f1d1d">• Galvenais 3F 400V ievads (L1, L2, L3, N, PE)</text>
 
             <!-- INTER-CABINET BRIDGES -->
-            <!-- Tilts A: Lielā -> Mazā DIN -->
-            <line x1="534" y1="125" x2="424" y2="125" stroke="#dc2626" stroke-width="3.5"/>
-            <polygon points="428,119 420,125 428,131" fill="#dc2626"/>
-            <rect x="431" y="88" width="95" height="30" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
-            <text x="478.5" y="101" text-anchor="middle" font-size="8.2" font-weight="900" fill="#991b1b">TILTS A (L2 Spēks)</text>
-            <text x="478.5" y="112" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7f1d1d">CYKY 3×4.0 mm²</text>
+            <!-- Tilts A: Bidirectional Dimmer Loop between Lielā B10A <-> 24M S1-DR -->
+            <line x1="533" y1="155" x2="424" y2="155" stroke="#d97706" stroke-width="3.6"/>
+            <polygon points="428,149 420,155 428,161" fill="#d97706"/>
+            <polygon points="527,149 535,155 527,161" fill="#d97706"/>
+            <rect x="428" y="106" width="100" height="42" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+            <text x="478" y="119" text-anchor="middle" font-size="8" font-weight="900" fill="#92400e">TILTS A (Ø25–32)</text>
+            <text x="478" y="130" text-anchor="middle" font-size="7.5" font-weight="700" fill="#78350f">2× CYKY 5×1.5:</text>
+            <text x="478" y="141" text-anchor="middle" font-size="7.3" font-weight="800" fill="#991b1b">L2+N ↔ CH1/CH2</text>
+
+            <!-- VEN-L-8 Disco loop from Lielā B10A <-> RP-405 CH1 -->
+            <path d="M 534 192 C 490 192, 485 505, 422 505" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <rect x="431" y="315" width="94" height="32" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
+            <text x="478" y="328" text-anchor="middle" font-size="7.6" font-weight="900" fill="#9a3412">VEN-L-8 cilpa</text>
+            <text x="478" y="339" text-anchor="middle" font-size="7.3" font-weight="700" fill="#7c2d12">caur RP-405 CH1</text>
 
             <!-- Tilts B: Lielā -> 9U Rack PDU + PE -->
-            <line x1="534" y1="396" x2="424" y2="396" stroke="#ea580c" stroke-width="3"/>
-            <polygon points="428,391 420,396 428,401" fill="#ea580c"/>
-            <rect x="431" y="361" width="95" height="29" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
-            <text x="478.5" y="373" text-anchor="middle" font-size="8" font-weight="900" fill="#9a3412">TILTS B (IT-SW-1)</text>
-            <text x="478.5" y="384" text-anchor="middle" font-size="7.6" font-weight="700" fill="#9a3412">CYKY 3×2.5 PDU</text>
+            <line x1="534" y1="546" x2="424" y2="546" stroke="#dc2626" stroke-width="2.8"/>
+            <polygon points="428,541 420,546 428,551" fill="#dc2626"/>
+            <line x1="534" y1="560" x2="424" y2="560" stroke="#16a34a" stroke-width="2.4" stroke-dasharray="5,3"/>
+            <rect x="431" y="508" width="94" height="30" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
+            <text x="478" y="520" text-anchor="middle" font-size="7.6" font-weight="900" fill="#0f172a">IT-SW-1 (3×2.5)</text>
+            <text x="478" y="531" text-anchor="middle" font-size="7.3" font-weight="800" fill="#166534">+ 6.0 mm² PE</text>
 
-            <line x1="534" y1="412" x2="424" y2="412" stroke="#16a34a" stroke-width="2.6" stroke-dasharray="5,3"/>
-            <rect x="431" y="420" width="95" height="27" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.2"/>
-            <text x="478.5" y="432" text-anchor="middle" font-size="7.8" font-weight="900" fill="#166534">PE ZEMĒJUMS</text>
-            <text x="478.5" y="442" text-anchor="middle" font-size="7.5" font-weight="700" fill="#166534">H07V-K 6.0 mm²</text>
-
-            <!-- Tilts C: 9U Rack Stairville OUT 1 -> Mazā DIN DMX IN -->
-            <line x1="237" y1="334" x2="237" y2="283" stroke="#2563eb" stroke-width="3.4"/>
-            <polygon points="231,287 237,279 243,287" fill="#2563eb"/>
-            <rect x="92" y="294" width="290" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-            <text x="237" y="306" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1e3a8a">TILTS C (TILTS-DMX): 1× DMX 110Ω vads (Ø25mm gofrā)</text>
-            <text x="237" y="317" text-anchor="middle" font-size="8" font-weight="700" fill="#1e40af">Stairville OUT 1 (3-pin XLR) → DIN Dimmeru &amp; Releja DMX IN</text>
+            <!-- Tilts C: 9U Rack Stairville -> 24M Left-side DMX Terminals -->
+            <line x1="124" y1="317" x2="124" y2="271" stroke="#2563eb" stroke-width="3.4"/>
+            <polygon points="118,275 124,267 130,275" fill="#2563eb"/>
+            <rect x="65" y="280" width="275" height="27" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="202.5" y="292" text-anchor="middle" font-size="8.2" font-weight="900" fill="#1e3a8a">TILTS C (TILTS-DMX): DMX 110Ω (Ø20–25mm gofrā)</text>
+            <text x="202.5" y="302" text-anchor="middle" font-size="7.7" font-weight="700" fill="#1e40af">Stairville OUT 6 → 24M kreisās malas DMX IN spailes</text>
           </svg>
         </div>
 
-        <!-- FOH Dual Switch Reminder Card -->
+        <!-- FOH Dual Switch & Electrician Rules Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-xl p-3">
             <div class="font-extrabold text-blue-900 dark:text-blue-200 mb-1">🎛️ FOH Skandu Vadības Mezgls (4-moduļu DIN kārbiņa)</div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
               FOH stūrī pie sienas uzstāda divus rūpnieciskos <strong>20A/25A 2-polu DIN slodzes slēdžus ar LED indikatoru</strong>:
               <strong>[1. TOPI]</strong> (<code class="font-bold">VEN-A-6</code> → viens 3×2.5 atpakaļ augšā uz <code class="font-bold">OBO T60</code> kārbu ar <code class="font-bold">WAGO 221</code> un 2 zari pa reni uz 4× <em>LD Systems ICOA PRO 12 A</em>) un
-              <strong>[2. SUBI]</strong> (<code class="font-bold">VEN-A-7</code> → uz 2× aktīvajiem sabvūferiem). Secība: <em>Pults → 1. TOPI → 2. SUBI</em>.
+              <strong>[2. SUBI]</strong> (<code class="font-bold">VEN-A-7</code> → uz 2× 18&quot; sabvūferiem). Secība: <em>Pults → 1. TOPI → 2. SUBI</em>.
             </p>
           </div>
           <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl p-3">
-            <div class="font-extrabold text-amber-900 dark:text-amber-200 mb-1">⚠️ Kritiskie noteikumi elektriķim</div>
+            <div class="font-extrabold text-amber-900 dark:text-amber-200 mb-1">⚠️ Kritiskie noteikumi elektriķim (24M Dimmeru kastei)</div>
             <ul class="list-disc list-inside text-slate-700 dark:text-slate-300 space-y-0.5 leading-relaxed">
-              <li><strong>5G gaismu kabeļi (<code class="font-bold">VEN-L-1..4</code>):</strong> barot no viena kopēja <code class="font-bold">B10A</code> pirms sadalīšanas uz dimmeri un pastāvīgo 230V (kopēja <code class="font-bold">N</code> dzīsla!).</li>
-              <li><strong>Komfovent VERSO 2000 HE C5:</strong> <code class="font-bold">CYKY 5×4.0 mm²</code>, <code class="font-bold">3P C20A</code>; ventilatoru fāzi likt uz L2/L3 (ne L1 Audio!).</li>
-              <li><strong>2× Daikin Perfera 40:</strong> katram savs <code class="font-bold">1F CYKY 3×2.5 mm²</code> (<code class="font-bold">1P C16A</code>, L3 un L2) uz āra bloku ODU.</li>
+              <li><strong>2. Skydance S1-DR (<code class="font-bold">VEN-L-3 &amp; L-4</code>):</strong> tā kā dimmerim ir kopīgs <code class="font-bold">L IN</code>, abus sienu lokus Lielajā sadalnē barot no <strong>viena kopēja <code class="font-bold">B10A</code></strong>!</li>
+              <li><strong>Disko bumba (<code class="font-bold">VEN-L-8</code>):</strong> Lielās sadalnes <code class="font-bold">B10A</code> baro <code class="font-bold">Showtec RP-405</code>, bet Zāles <code class="font-bold">VEN-L-8</code> spraužas <code class="font-bold">RP-405 [CH 1]</code> rozetē (citādi griezīsies 24/7!).</li>
+              <li><strong>Nedimmējamie (<code class="font-bold">VEN-L-1, L-5, L-6, L-7, VUG</code>):</strong> paliek 100% Lielajā sadalnē (uz 24M kasti neiet).</li>
             </ul>
           </div>
         </div>
@@ -740,7 +749,7 @@
                 <!-- HUB 2B (TOP-LEFT): 2. MAZĀ GAISMU / DMX DIN SADALNE -->
                 <g class="cursor-pointer" onclick="window.appSetPanelFilter('MAZ_DIN_DMX')">
                   <rect x="427" y="411" width="43" height="12" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.4"></rect>
-                  <text x="448.5" y="419.5" text-anchor="middle" font-size="5.8" font-weight="900" fill="#ffffff">DMX DIN</text>
+                  <text x="448.5" y="419.5" text-anchor="middle" font-size="5.6" font-weight="900" fill="#ffffff">24M DIM</text>
                 </g>
 
                 <!-- HUB 2C (BOTTOM-LEFT): 3. 9U 19" KOMUNIKĀCIJU RACK SKAPIS -->
@@ -760,19 +769,19 @@
                 <g class="cursor-pointer" onclick="window.appSetPanelFilter('LIEL_SADALE')">
                   <rect x="558" y="384" width="194" height="26" rx="5" fill="#7f1d1d" stroke="#dc2626" stroke-width="1.4"></rect>
                   <text x="655" y="395.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">⚡ 1. LIELĀ SPĒKA SADALNE (#18 labā)</text>
-                  <text x="655" y="405.5" text-anchor="middle" font-size="6.8" fill="#fecaca">3F 400V, Audio L1, Komfovent, Daikin, Rozetes</text>
+                  <text x="655" y="405.5" text-anchor="middle" font-size="6.7" fill="#fecaca">Visi automāti (arī VEN-L B10A!), Audio L1, HVAC</text>
                   <line x1="515" y1="419" x2="558" y2="397" stroke="#dc2626" stroke-width="1.3"></line>
                 </g>
                 <g class="cursor-pointer" onclick="window.appSetPanelFilter('MAZ_DIN_DMX')">
                   <rect x="558" y="414" width="194" height="26" rx="5" fill="#92400e" stroke="#f59e0b" stroke-width="1.4"></rect>
-                  <text x="655" y="425.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">💡 2. MAZĀ DMX DIN (#18 kreisi augšā)</text>
-                  <text x="655" y="435.5" text-anchor="middle" font-size="6.8" fill="#fef3c7">L2 B10A, DIN DMX Dimmeri, Relejs (VEN-L)</text>
+                  <text x="655" y="425.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">💡 2. MAZĀ 24M DMX DIN (#18 kreisi augšā)</text>
+                  <text x="655" y="435.5" text-anchor="middle" font-size="6.7" fill="#fef3c7">24 mod. (2×12): Tikai 2× S1-DR Dimmeri + Spailes</text>
                   <line x1="470" y1="417" x2="558" y2="427" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2"></line>
                 </g>
                 <g class="cursor-pointer" onclick="window.appSetPanelFilter('RACK_9U')">
                   <rect x="558" y="444" width="194" height="26" rx="5" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.4"></rect>
                   <text x="655" y="455.5" text-anchor="middle" font-size="7.8" font-weight="900" fill="#ffffff">🔌 3. 9U 19&quot; RACK (#18 kreisi apakšā)</text>
-                  <text x="655" y="465.5" text-anchor="middle" font-size="6.8" fill="#dbeafe">Stairville DMX Splitter 8 USB, PoE Switch</text>
+                  <text x="655" y="465.5" text-anchor="middle" font-size="6.7" fill="#dbeafe">Stairville DMX, PoE Switch, Showtec RP-405</text>
                   <line x1="470" y1="433" x2="558" y2="457" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="3,2"></line>
                 </g>
 
@@ -1059,7 +1068,7 @@
       // =========================================================================
       const PT = {
         SADALE:      [494, 424], // HUB 2A (Right): 1. Lielā Spēka sadalne (3F 400V/230V, Audio L1, HVAC, Rozetes)
-        SADALE_DMX:  [448, 417], // HUB 2B (Top-Left): 2. Mazā Gaismu / DMX DIN sadalne (230V L2 B10A, DIN Dimmeri, Relejs)
+        SADALE_DMX:  [448, 417], // HUB 2B (Top-Left): 2. Mazā 24M (2x12) DMX Dimmeru DIN sadalne (tikai 2x Skydance S1-DR + spailes)
         SADALE_RACK: [448, 431], // HUB 2C (Bottom-Left): 3. 9U 19" Komunikāciju Rack (600x450, Stairville DMX Splitter 8 USB, PoE Switch)
         SADALE_MAZ:  [448, 431], // Legacy alias -> 9U Rack
         NICOL:       [398, 421], // Nicolaudie sienas panelis Noliktavā #18 pa kreisi no skapjiem
@@ -1115,15 +1124,15 @@
         },
         C2: {
           title: 'C2 — Apakšējās sienas vidus (WC rene → Centrālā arka, Stabs, Lustras, Ventilatori)',
-          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 40 mm (230V CYKY spēka kabeļiem VEN-A-1 no Lielās sadalnes, VEN-L-1/L-2/L-8 no Mazās DMX DIN sadalnes, VEN-V-1 propelleriem) + 1× Ø 50 mm (2. vara caurule stabam: AOC HDMI DISPLAY gals, DMX VEN-SIG-1 no 9U Rack Stairville OUT 2 un Cat6 VEN-SIG-2).'
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 40 mm (230V CYKY spēka kabeļiem VEN-A-1 no Lielās sadalnes, VEN-L-1 no Lielās sadalnes, VEN-L-2 caur 24M S1-DR dimmeri, VEN-L-8 caur Showtec RP-405, VEN-V-1 propelleriem) + 1× Ø 50 mm (2. vara caurule stabam: AOC HDMI DISPLAY gals, DMX VEN-SIG-1 no 9U Rack Stairville OUT 2 un Cat6 VEN-SIG-2).'
         },
         C3: {
           title: 'C3 — Apakšējā siena pašā labajā stūrī (3-Skapju mezgls #18 → Labās sienas rene)',
-          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 no Mazās DMX DIN sadalnes, rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4 un DMX VEN-SIG-P1 no 9U Rack Stairville OUT 5).'
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 (Lielās B10A → 24M 2. S1-DR dimmeris), rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4 un DMX VEN-SIG-P1 no 9U Rack Stairville OUT 5).'
         },
         C4: {
           title: 'C4 — Iekšējā starpsiena Noliktava #17 ↔ WC #15 (virs melnajām durvīm)',
-          conduit: 'Galvenais tranzīta šķērsojums zem griestiem no visiem 3 skapjiem (#18): 1× Ø 50 mm spēka čaula (Lielās sadalnes un Mazās DMX DIN sadalnes CYKY kabeļiem, ieskaitot Komfovent 5×4.0) + 1× Ø 32–40 mm zemstrāvas čaula (9U Rack DMX un Cat6 kabeļiem, 10–15 cm atstatumā).'
+          conduit: 'Galvenais tranzīta šķērsojums zem griestiem no visiem 3 skapjiem (#18): 1× Ø 50 mm spēka čaula (Lielās sadalnes (ieskaitot VEN-L B10A un Komfovent 5×4.0) un 24M dimmerēto līniju CYKY kabeļiem, ieskaitot Komfovent 5×4.0) + 1× Ø 32–40 mm zemstrāvas čaula (9U Rack DMX un Cat6 kabeļiem, 10–15 cm atstatumā).'
         },
         C5: {
           title: 'C5 — Augšējā 11,05 m siena aiz Ekrāna (taisnā līnijā caur #11 uz Bāru "Gust.")',
@@ -1155,13 +1164,13 @@
           comment: 'Projektors + nākotnes TV/ekrāni uz staba. Tīrā L1 Audio fāze no 1. Lielās Spēka sadalnes. Iet 1. vara caurulē pa šķērsarku.'
         },
         {
-          code: 'VEN-L-1', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'STABS', target: 'Centrālā kolonna (Gaismas 5G2.5 — dimm. + past. 230V)',
-          spec: 'CYKY-J 5 × 2.5 mm²', length: 20, phase: 'L2 (Mazā DMX DIN)', breaker: 'Kopējs B10A + DIN Dim',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: 'Centrālais stabs',
+          code: 'VEN-L-1', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
+          zone: 'STABS', target: 'Centrālā kolonna (Cameo pastāvīgais 230V — 5G2.5)',
+          spec: 'CYKY-J 5 × 2.5 mm²', length: 20, phase: 'L2 (1. Lielā sadalne)', breaker: '1P B10A (nedimmēts!)',
+          startLabel: '1. Lielā Spēka sadalne (L2 B10A)', endLabel: 'Centrālais stabs (Cameo Power Twist)',
           holes: ['C4', 'C2'],
-          paths: [['SADALE_DMX', 'C4', 'C2_IN', 'C2', 'STABS']],
-          comment: 'Pārcelts uz 2. Mazo Gaismu/DMX DIN sadalni! 5 dzīslu kabelis (4× velves uplight, 8× galdiņu spoti, 3× Cameo frontlight). SVARĪGI: barot no viena kopēja B10A pirms dalīšanas uz DIN dimmeri un pastāvīgo 230V (kopēja N dzīsla)!'
+          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'PALIEK 100% 1. LIELAJĀ SADALNĒ (uz 24M dimmeru kasti NEIET!): Cameo STUDIO Par 6 G2 prožektoriem vajag tīru, nedimmētu pastāvīgo 230V no B10A automāta, jo tie dimmējas elektroniski savā iekšienē (PWM 25 kHz) pa DMX!'
         },
         {
           code: 'VEN-SIG-1', group: 'GR-3', cat: 'DMX', isNew: false, panelBox: 'RACK_9U',
@@ -1194,15 +1203,15 @@
         // ---------------- GRIESTI: LUSTRAS, VENTILATORI, DISKO ----------------
         {
           code: 'VEN-L-2', group: 'GR-2', cat: 'DMX', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'LUSTRAS', target: '4× Lielās kristāla lustras (Zaļā trase)',
-          spec: 'CYKY-J 5 × 1.5 mm² (+ H03VV-F 3×0.75)', length: 50, phase: 'L2 (Mazā DMX DIN)', breaker: 'Kopējs B10A + 2× Dim',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: '4× Lustras (L1–L4)',
+          zone: 'LUSTRAS', target: '4× Lielās kristāla lustras (Lielās B10A → 24M 1. S1-DR Dimmeris)',
+          spec: 'CYKY-J 5 × 1.5 mm² (+ H03VV-F 3×0.75)', length: 50, phase: 'L2 (B10A → 24M Dim)', breaker: 'Lielā B10A → 1. S1-DR (A001)',
+          startLabel: '1. Lielā (B10A) → 2. Mazā 24M (1. S1-DR)', endLabel: '4× Lustras (L1–L4, 24× GU10)',
           holes: ['C4', 'C2'],
           paths: [
-            ['SADALE_DMX', 'C4', 'C2_IN', 'C2', 'LUST_JCT', 'L2_BL', 'L1_TL'],
+            ['SADALE', 'SADALE_DMX', 'C4', 'C2_IN', 'C2', 'LUST_JCT', 'L2_BL', 'L1_TL'],
             ['LUST_JCT', 'L3_BR', 'L4_TR']
           ],
-          comment: '2. Mazajā DMX DIN sadalnē: kopējs B10A → L1 dzīsla = DIN DMX Dimmer #1 spotiem, L2 dzīsla = DIN DMX Dimmer #2 dekoram, L3 dzīsla = pastāvīgais 230V DMX efektiem. Lustru iekšējiem lokiem lokanais H03VV-F 3×0.75.'
+          comment: 'PRECIZĒTS v3.7: B10A automāts, PE, N un Pelēkā (pastāvīgais 230V) atrodas 1. Lielajā sadalnē! Pa sānu cauruli (TILTS-L2) L2+N ieiet 2. Mazās 24M kastes 1. Skydance S1-DR dimmerī (A001) un atgriežas divas dimmētas dzīslas: Brūnā (CH1, Adr 001 → 16× GU10 Ø1300 riņķī, 88W) un Melnā (CH2, Adr 002 → 8× GU10 Ø2000 riņķī, 44W).'
         },
         {
           code: 'VEN-SIG-L2', group: 'GR-3', cat: 'DMX', isNew: false, panelBox: 'RACK_9U',
@@ -1229,33 +1238,33 @@
           comment: 'Paliek 1. Lielajā Spēka sadalnē uz L3 fāzes (pilnībā atdalīts no L1 Audio!), netīt kopā ar XLR/HDMI vadiem.'
         },
         {
-          code: 'VEN-L-8', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'STABS', target: 'Disko bumba (motors) + 2× Pinspot [DMX RELEJS]',
-          spec: 'CYKY-J 3 × 1.5 mm² (+ H03VV-F 3×0.75)', length: 16, phase: 'L2 (Mazā DMX DIN)', breaker: 'B10A + DMX ON/OFF Relejs',
-          startLabel: '2. Mazā DMX DIN: ON/OFF Relejs', endLabel: 'Centrālais stabs / Arka',
+          code: 'VEN-L-8', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
+          zone: 'STABS', target: 'Disko bumba (motors) + 2× Pinspot [caur Showtec RP-405 CH 1!]',
+          spec: 'CYKY-J 3 × 1.5 mm² (+ H03VV-F 3×0.75)', length: 16, phase: 'L2 (B10A → RP-405 Relejs)', breaker: 'Lielā B10A → RP-405 [CH 1]',
+          startLabel: '1. Lielā (B10A) → Showtec RP-405 [CH 1]', endLabel: 'Centrālais stabs / Arka (Disko)',
           holes: ['C4', 'C2'],
-          paths: [['SADALE_DMX', 'C4', 'C2_IN', 'C2', 'STABS']],
-          comment: 'KRITISKI: 2. Mazajā DMX DIN sadalnē slēgt TIKAI caur tīru DIN DMX ON/OFF releju (0% vai 100%), kategoriski NEDRĪKST slēgt pie dimmera! Pie bumbas/pinspotiem lokālais H03VV-F 3×0.75.'
+          paths: [['SADALE', 'SADALE_RACK', 'C4', 'C2_IN', 'C2', 'STABS']],
+          comment: 'KRITISKI v3.7: Gan B10A automāts, gan Zāles VEN-L-8 kabelis pienāk 1. Lielajā sadalnē, BET tos nedrīkst savienot pa taisno (citādi bumba griezīsies 24/7)! B10A baro jau nopirktā Showtec RP-405 MKII (Adr 005, 9U skapī vai pie sienas) ievadu, bet Zāles VEN-L-8 ar lokano H05VV-F 3×1.5 galu un Schuko dakšu iesprauž RP-405 vadāmajā rozetē [CH 1]!'
         },
 
         // ---------------- SIENU PERIMETRS, EKRĀNS & NICOLAUDIE ----------------
         {
           code: 'VEN-L-3', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Labais loks (8 galdi)',
-          spec: 'CYKY-J 5 × 1.5 mm²', length: 30, phase: 'L2 (Mazā DMX DIN)', breaker: 'Kopējs B10A + DIN Dim',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: 'Labās sienas OBO rene līdz TOP-TR',
+          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Labais loks (Lielās B10A → 24M 2. S1-DR)',
+          spec: 'CYKY-J 5 × 1.5 mm²', length: 30, phase: 'L2 (B10A → 24M Dim)', breaker: 'Kopējs B10A → 2. S1-DR CH1 (003)',
+          startLabel: '1. Lielā (B10A) → 2. Mazā 24M (2. S1-DR)', endLabel: 'Labās sienas OBO rene līdz TOP-TR',
           holes: ['C3'],
-          paths: [['SADALE_DMX', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
-          comment: '2. Mazajā DMX DIN sadalnē (viens kopējs B10A pirms dimmera + pastāvīgās 230V dzīslas!). Iet pa labās sienas OBO reni virs evakuācijas durvīm.'
+          paths: [['SADALE', 'SADALE_DMX', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
+          comment: 'PRECIZĒTS v3.7: B10A automāts (kopējs abiem sienu lokiem VEN-L-3 un L-4, jo 2. Skydance S1-DR ir kopīgs L-IN!), PE, N un pastāvīgā dzīsla paliek 1. Lielajā sadalnē, bet dimmējamā dzīsla iziet caur 24M kastes 2. S1-DR CH1 (Adr 003).'
         },
         {
           code: 'VEN-L-4', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Kreisais loks (8 galdi)',
-          spec: 'CYKY-J 5 × 1.5 mm²', length: 30, phase: 'L2 (Mazā DMX DIN)', breaker: 'Kopējs B10A + DIN Dim',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: 'Kreisā / Augšējā OBO rene',
+          zone: 'PERIMETRS', target: 'Galdiņu Spot prožektori — Kreisais loks (Lielās B10A → 24M 2. S1-DR)',
+          spec: 'CYKY-J 5 × 1.5 mm²', length: 30, phase: 'L2 (B10A → 24M Dim)', breaker: 'Kopējs B10A → 2. S1-DR CH2 (004)',
+          startLabel: '1. Lielā (B10A) → 2. Mazā 24M (2. S1-DR)', endLabel: 'Kreisā / Augšējā OBO rene',
           holes: ['C4', 'C1'],
-          paths: [['SADALE_DMX', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']],
-          comment: '2. Mazajā DMX DIN sadalnē (viens kopējs B10A pirms dalīšanas!). No skapja caur WC un C1 pa kreiso un augšējo OBO reni.'
+          paths: [['SADALE', 'SADALE_DMX', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'EKRANS']],
+          comment: 'PRECIZĒTS v3.7: Barojas no tā paša 1. Lielās sadalnes B10A kā VEN-L-3; dimmējamā dzīsla iziet caur 24M kastes 2. Skydance S1-DR CH2 (Adr 004, kurā ieskrūvēts arī 120 Ω DMX gala rezistors).'
         },
         {
           code: 'VEN-SIG-P1', group: 'GR-3', cat: 'DMX', isNew: false, panelBox: 'RACK_9U',
@@ -1297,13 +1306,13 @@
           comment: 'Īss 2,0 m lokāls Cat6 FTP savienojums no Nicolaudie paneļa (#18) uz 3. 9U 19" Rack skapja UniFi PoE Switch (aplikācijas / Wi-Fi kontrolei).'
         },
         {
-          code: 'VEN-L-7', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
-          zone: 'SADALE', target: 'Nicolaudie vadības bloka 230V barošana (#18)',
-          spec: 'CYKY-J 3 × 1.5 mm²', length: 2, phase: 'L2 (Mazā DMX DIN)', breaker: '1P B10A',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: 'Noliktava #18: Nicolaudie PSU',
+          code: 'VEN-L-7', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
+          zone: 'SADALE', target: 'Nicolaudie / Gaismu vadības bloka 230V barošana (#18)',
+          spec: 'CYKY-J 3 × 1.5 mm²', length: 2, phase: 'L2 (1. Lielā sadalne)', breaker: '1P B10A',
+          startLabel: '1. Lielā Spēka sadalne (L2 B10A)', endLabel: 'Noliktava #18: Gaismu vadības PSU',
           holes: [],
-          paths: [['SADALE_DMX', 'NICOL']],
-          comment: 'Īsais 2,0 m lokālais 230V barošanas pieslēgums Nicolaudie barošanas blokam no 2. Mazās Gaismu/DMX DIN sadalnes turpat Noliktavā #18.'
+          paths: [['SADALE', 'NICOL']],
+          comment: 'PALIEK 1. LIELAJĀ SADALNĒ: Īsais 2,0 m lokālais 230V barošanas pieslēgums no Lielās sadalnes B10A automāta (vai barojas no 9U Rack PDU).'
         },
 
         // ---------------- FOH VADĪTĀJU STŪRIS, 4× LD TOPI & 2× SUBI ----------------
@@ -1405,13 +1414,13 @@
           comment: 'ATJAUNOTS v3.6: No 1. Lielās sadalnes (L1, C16A) vispirms nokāpj FOH 4-moduļu DIN kārbiņā uz otro 20A/25A 2-polu slēdzi [2. SUBI] (blakus [1. TOPI] slēdzim) un tālāk nobaro abu sabvūferu rozetes! Ļauj ieslēgt secībā Pults → Topi → pēc 1 sek. Subi (bez automāta izsišanas un bez staigāšanas apkārt).'
         },
         {
-          code: 'VEN-L-5', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'MAZ_DIN_DMX',
+          code: 'VEN-L-5', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
           zone: 'SKATUVE', target: 'Skatuves fona / aizmugures gaismu rozetes',
-          spec: 'CYKY-J 3 × 1.5 mm²', length: 30, phase: 'L2 (Mazā DMX DIN)', breaker: '1P B10A',
-          startLabel: '2. Mazā DMX DIN sadalne', endLabel: 'Skatuve (2–4 gaismu rozetes)',
+          spec: 'CYKY-J 3 × 1.5 mm²', length: 30, phase: 'L2 (1. Lielā sadalne)', breaker: '1P B10A (nedimmēts)',
+          startLabel: '1. Lielā Spēka sadalne (L2 B10A)', endLabel: 'Skatuve (2–4 gaismu rozetes)',
           holes: ['C4', 'C1'],
-          paths: [['SADALE_DMX', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
-          comment: 'Pārcelts uz 2. Mazo Gaismu/DMX DIN sadalni (L2 gaismu fāze skatuves LED Bar un fona prožektoriem, šķirti no mūziķu L1 audio rozetēm).'
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'STAGE']],
+          comment: 'PALIEK 100% 1. LIELAJĀ SADALNĒ (uz 24M dimmeru kasti neiet): L2 gaismu fāzes pastāvīgā 230V barošana skatuves LED Bar prožektoriem, šķirti no mūziķu L1 audio rozetēm.'
         },
         {
           code: 'VEN-SIG-8', group: 'GR-3', cat: 'DMX', isNew: false, panelBox: 'RACK_9U',
@@ -1675,22 +1684,22 @@
           comment: 'STARPSKAPJU TILTS B (#18): Neatvienojama 230V barošana no 1. Lielās sadalnes uz 3. 9U 19" Rack skapja (600×450) 1U PDU rozetšu bloku (baro Stairville DMX Splitter 8 USB, PoE Switch un Rūteri) + atsevišķs zaļdzeltens H07V-K 6.0 mm² korpusa zemējums!'
         },
         {
-          code: 'TILTS-L2', group: 'GR-6', cat: 'POWER', isNew: true, panelBox: 'LIEL_SADALE',
-          zone: 'SADALE', target: 'TILTS A: Galvenā L2 spēka padeve uz 2. Mazo DMX DIN sadalni',
-          spec: 'CYKY-J 3 × 4.0 mm²', length: 2, phase: 'L2 (Gaismu ievads)', breaker: '1P C20A/C25A + 30mA RCD',
-          startLabel: '1. Lielā Spēka sadalne (L2)', endLabel: '2. Mazā Gaismu / DMX DIN sadalne',
+          code: 'TILTS-L2', group: 'GR-6', cat: 'POWER', isNew: true, panelBox: 'MAZ_DIN_DMX',
+          zone: 'SADALE', target: 'TILTS A: Sānu caurules cilpa (Lielās B10A ↔ 24M Skydance dimmeri)',
+          spec: '2× CYKY-J 5 × 1.5 mm² (Ø25–32mm sānu caurulē)', length: 2, phase: 'L2 turp ↔ Dimmēts atpakaļ', breaker: 'No Lielās 2× B10A → 2× S1-DR',
+          startLabel: '1. Lielā sadalne (VEN-L-2 & L-3/4 B10A)', endLabel: '2. Mazā 24M DMX DIN (1. & 2. S1-DR)',
           holes: [],
           paths: [['SADALE', 'SADALE_DMX']],
-          comment: 'JAUNS v3.6 (STARPSKAPJU TILTS A): Padod tikai L2 (Gaismu) fāzi no 1. Lielās Spēka sadalnes (caur 1P C20A/C25A un 30mA RCD) uz blakus sānā augšā esošo 2. Mazo Gaismu/DMX DIN sadalni. Pilnībā izolē dimmeru traucējumus no L1 Audio!'
+          comment: 'ATJAUNOTS v3.7 (STARPSKAPJU TILTS A): Tā kā B10A automāti paliek 1. Lielajā sadalnē, starp Lielo sadalni un 24M dimmeru kasti ieliek Ø25–32mm sānu cauruli ar 2× CYKY 5×1.5 mm² tiltiņiem (pa vienam katram S1-DR): PE + N + Pelēkā (L2 padeve no B10A uz S1-DR L-IN) iet turp, bet Brūnā (CH1 OUT) un Melnā (CH2 OUT) atgriežas uz VEN-L-2 un VEN-L-3/4!'
         },
         {
           code: 'TILTS-DMX', group: 'GR-3', cat: 'DMX', isNew: true, panelBox: 'RACK_9U',
-          zone: 'SADALE', target: 'TILTS C: DMX vadības tilts (Stairville OUT 1 → DIN Dimmeri)',
-          spec: 'DMX 110 Ω (Ø25mm gofrā, 3-pin XLR)', length: 2, phase: 'DMX Signāls', breaker: 'Stairville OUT 1',
-          startLabel: '3. 9U Rack: Stairville OUT 1', endLabel: '2. Mazā DMX DIN (Dimmeri + Relejs + 120Ω)',
+          zone: 'SADALE', target: 'TILTS C: DMX vadības tilts (9U Stairville → 24M S1-DR Dimmeri)',
+          spec: 'DMX 110 Ω (Ø20–25mm gofrā, 3-pin XLR)', length: 2, phase: 'DMX Signāls', breaker: 'Stairville OUT 6 (vai OUT 1)',
+          startLabel: '3. 9U Rack: Stairville OUT 6', endLabel: '2. Mazā 24M DIN (M1–M2 DMX spailes + 120Ω)',
           holes: [],
           paths: [['SADALE_RACK', 'SADALE_DMX']],
-          comment: 'JAUNS v3.6 (STARPSKAPJU TILTS C): Īss ekranēts DMX 110Ω vads atsevišķā Ø20–25mm gofrā starp apakšējo 3. 9U Rack skapi (Stairville DMX Splitter 8 USB izeja OUT 1 ar 3-pin XLR) un augšējo 2. Mazo DIN sadalni (DIN DMX Dimmeru un Disko bumbas releja DMX IN spailes + 120Ω rezistors ķēdes galā).'
+          comment: 'PRECIZĒTS v3.7 (STARPSKAPJU TILTS C): Īss ekranēts DMX 110Ω vads atsevišķā Ø20–25mm gofrā no apakšējā 9U Rack Stairville splittera uz augšējās 24M kastes kreisās malas DMX spailēm (aiz izolējošās starpsienas!) → 1. S1-DR (A001) → 2. S1-DR (A003 + 120 Ω gala rezistors D+/D- spailēs).'
         },
         {
           code: 'IT-BAR-1', group: 'GR-3', cat: 'DATA', isNew: false, panelBox: 'RACK_9U',
@@ -1837,7 +1846,7 @@
         // Fallback classification if imported/custom row lacks panelBox
         if (!box) {
           if (c.code === 'VEN-AC1-COM' || c.code === 'VEN-AC2-COM') box = 'LIEL_AC';
-          else if (['VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8'].includes(c.code)) box = 'MAZ_DIN_DMX';
+          else if (['VEN-L-2','VEN-L-3','VEN-L-4','TILTS-L2'].includes(c.code)) box = 'MAZ_DIN_DMX';
           else if (c.group !== 'GR-3') box = 'LIEL_SADALE';
           else if (flatPts.includes('SADALE_RACK') || flatPts.includes('SADALE_MAZ') || flatPts.includes('SADALE')) box = 'RACK_9U';
           else if (c.code === 'IT-BAR-2' || c.code === 'IT-BAR-2B') box = 'MAZ_BARS';
@@ -1864,10 +1873,10 @@
             sub: 'MAZ_DIN_DMX',
             touchesSadale18: true,
             touchesFoh: touchesFoh,
-            shortBadge: '💡 2. Mazā DMX DIN #18',
-            detailBadge: '💡 2. MAZĀ GAISMU / DMX DIN SADALNE (#18 kreisi augšā • L2 B10A, DIN Dimmeri, Relejs)',
+            shortBadge: '⚡ Lielā B10A → 💡 24M Dim',
+            detailBadge: '💡 2. MAZĀ 24M DMX DIN SADALNE (#18 kreisi augšā • B10A Lielajā → 2× Skydance S1-DR Dimmeri)',
             excelType: 'Lieljauda 230V DMX (L2)',
-            excelHub: '2. Mazā Gaismu/DMX DIN sadalne #18 (kreisi augšā)',
+            excelHub: '2. Mazā 24M (2×12) DMX Dimmeru sadalne #18 (B10A Lielajā skapī)',
             cls: 'bg-amber-100 text-amber-950 border border-amber-300 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-700'
           };
         }
@@ -1932,9 +1941,9 @@
       function matchesPanelFilter(c, pnlFilter) {
         if (!pnlFilter || pnlFilter === 'ALL') return true;
         const info = getPowerPanelInfo(c);
-        if (pnlFilter === 'LIEL_SADALE') return info.sub === 'LIEL_SADALE';
-        if (pnlFilter === 'MAZ_DIN_DMX') return info.sub === 'MAZ_DIN_DMX' || c.code === 'TILTS-L2' || c.code === 'TILTS-DMX';
-        if (pnlFilter === 'RACK_9U')     return info.sub === 'RACK_9U' || c.code === 'IT-SW-1';
+        if (pnlFilter === 'LIEL_SADALE') return info.sub === 'LIEL_SADALE' || info.sub === 'MAZ_DIN_DMX';
+        if (pnlFilter === 'MAZ_DIN_DMX') return info.sub === 'MAZ_DIN_DMX' || c.code === 'TILTS-DMX';
+        if (pnlFilter === 'RACK_9U')     return info.sub === 'RACK_9U' || c.code === 'IT-SW-1' || c.code === 'VEN-L-8';
         if (pnlFilter === 'MAZ_FOH')     return info.touchesFoh;
         if (pnlFilter === 'LIELJAUDA')   return info.type === 'LIELJAUDA';
         if (pnlFilter === 'MAZJAUDA')    return info.type === 'MAZJAUDA';
@@ -1954,7 +1963,7 @@
         const labels = {
           ALL:         `Visi (${counts.ALL})`,
           LIEL_SADALE: `⚡ 1. Lielā Spēka #18 (${counts.LIEL_SADALE})`,
-          MAZ_DIN_DMX: `💡 2. Mazā DMX DIN #18 (${counts.MAZ_DIN_DMX})`,
+          MAZ_DIN_DMX: `💡 2. Mazā 24M Dim #18 (${counts.MAZ_DIN_DMX})`,
           RACK_9U:     `🔌 3. 9U Rack #18 (${counts.RACK_9U})`,
           MAZ_FOH:     `🎛️ FOH & Slēdži (${counts.MAZ_FOH})`,
           LIELJAUDA:   `Visi 230/400V (${counts.LIELJAUDA})`,
@@ -1967,9 +1976,9 @@
 
         // Also update Passport tab counts dynamically
         const pTabLabels = {
-          LIEL_SADALE: `⚡ 1. Lielā Spēka #18 (${cables.filter(c => getPowerPanelInfo(c).sub === 'LIEL_SADALE' || getPowerPanelInfo(c).sub === 'LIEL_AC').length})`,
-          MAZ_DIN_DMX: `💡 2. Mazā DMX DIN #18 (${cables.filter(c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX').length})`,
-          RACK_9U:     `🔌 3. 9U Rack #18 (${cables.filter(c => getPowerPanelInfo(c).sub === 'RACK_9U').length})`,
+          LIEL_SADALE: `⚡ 1. Lielā Spēka #18 (${cables.filter(c => { const s = getPowerPanelInfo(c).sub; return s === 'LIEL_SADALE' || s === 'LIEL_AC' || s === 'MAZ_DIN_DMX'; }).length})`,
+          MAZ_DIN_DMX: `💡 2. Mazā 24M Dim #18 (${cables.filter(c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX' || c.code === 'TILTS-DMX').length})`,
+          RACK_9U:     `🔌 3. 9U Rack & RP-405 (${cables.filter(c => getPowerPanelInfo(c).sub === 'RACK_9U' || c.code === 'VEN-L-8' || c.code === 'IT-SW-1').length})`,
           MAZ_FOH:     `🎛️ FOH Rack & Bārs (${cables.filter(c => { const s = getPowerPanelInfo(c).sub; return s === 'MAZ_FOH' || s === 'MAZ_BARS'; }).length})`,
           ALL:         `Visas līnijas (${cables.length})`
         };
@@ -1993,7 +2002,7 @@
             const metaPatch = JSON.parse(rawMeta);
             cables.forEach(c => {
               // Preserve updated v3.6 targets for modernized HVAC/Audio/Bridges while keeping custom user edits on others
-              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX'];
+              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8'];
               if (metaPatch[c.code] && !v36Locked.includes(c.code)) {
                 Object.assign(c, metaPatch[c.code]);
               }
@@ -2397,7 +2406,7 @@
 
             const newTag = document.getElementById('detNewTag');
             if (c.isNew) {
-              newTag.textContent = c.code.startsWith('TILTS') ? 'TILTS v3.6' : 'JAUNS v3';
+              newTag.textContent = c.code.startsWith('TILTS') ? 'TILTS v3.7' : 'JAUNS v3';
               newTag.classList.remove('hidden');
             } else {
               newTag.classList.add('hidden');
@@ -2423,12 +2432,12 @@
             const btnConn = document.getElementById('detBtnConnected');
 
             slotLbl.textContent = isDmxDin
-              ? '💡 Automāta / DIN Dimmera Nr. 2. Mazajā sadalnē'
+              ? '⚡ B10A Nr. 1. Lielajā sadalnē (otrs gals: 24M S1-DR Dimmeris)'
               : (isLiel
                   ? '⚡ Drošinātāja Nr. 1. Lielajā sadalnē (piem., 1.1, 2.4)'
                   : '🔌 9U Rack / FOH Ports (piem., OUT-2, PoE-04, DCX-1)');
             slotIn.placeholder = isDmxDin
-              ? 'piem., B10-1, Dim-1, Relejs...'
+              ? 'piem., 2.3 (B10A Lielajā skapī)...'
               : (isLiel ? 'piem., 1.1, 2.4, C20A...' : 'piem., Stairville OUT-2, PoE-04...');
             slotIn.value = st.panelSlot || '';
             destIn.value = st.destSlot || '';
@@ -2647,7 +2656,7 @@
             : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200/70 text-slate-700 dark:bg-slate-800 dark:text-slate-300">${c.zone === 'SADALE' ? '0 urbumu • #18 Skapji' : '0 urbumu • Iekšējā rene'}</span>`;
 
           const newBadgeHtml = c.isNew
-            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${c.code.startsWith('TILTS') ? 'bg-amber-300 text-amber-950 dark:bg-amber-700 dark:text-amber-100' : 'bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200'}">${c.code.startsWith('TILTS') ? 'TILTS v3.6' : 'JAUNS v3'}</span>`
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${c.code.startsWith('TILTS') ? 'bg-amber-300 text-amber-950 dark:bg-amber-700 dark:text-amber-100' : 'bg-slate-300 text-slate-800 dark:bg-slate-700 dark:text-slate-200'}">${c.code.startsWith('TILTS') ? 'TILTS v3.7' : 'JAUNS v3'}</span>`
             : '';
 
           const pnlInfo = getPowerPanelInfo(c);
@@ -3055,9 +3064,9 @@
       function getPassportTabCables(tabKey) {
         let list = cables.filter(c => {
           const sub = getPowerPanelInfo(c).sub;
-          if (tabKey === 'LIEL_SADALE') return sub === 'LIEL_SADALE' || sub === 'LIEL_AC';
-          if (tabKey === 'MAZ_DIN_DMX') return sub === 'MAZ_DIN_DMX';
-          if (tabKey === 'RACK_9U')     return sub === 'RACK_9U';
+          if (tabKey === 'LIEL_SADALE') return sub === 'LIEL_SADALE' || sub === 'LIEL_AC' || sub === 'MAZ_DIN_DMX';
+          if (tabKey === 'MAZ_DIN_DMX') return sub === 'MAZ_DIN_DMX' || c.code === 'TILTS-DMX';
+          if (tabKey === 'RACK_9U')     return sub === 'RACK_9U' || c.code === 'VEN-L-8' || c.code === 'IT-SW-1';
           if (tabKey === 'MAZ_FOH')     return sub === 'MAZ_FOH' || sub === 'MAZ_BARS';
           return true;
         });
@@ -3184,16 +3193,16 @@
       document.getElementById('btnPrintPassport').addEventListener('click', () => {
         const sections = [
           {
-            title: '1. LIELĀ SPĒKA SADALNE #18 (pa labi — 3F 400V/230V, Audio L1, Komfovent C5, 2× Daikin Perfera 40, Rozetes, Tilti A/B)',
-            list: cables.filter(c => { const s = getPowerPanelInfo(c).sub; return s === 'LIEL_SADALE' || s === 'LIEL_AC'; }).sort(compareByBreakerOrPort)
+            title: '1. LIELĀ SPĒKA SADALNE #18 (pa labi — VISI 230V/400V automāti, ieskaitot VEN-L-1..8 B10A, Audio L1, Komfovent C5, 2× Daikin, Rozetes)',
+            list: cables.filter(c => { const s = getPowerPanelInfo(c).sub; return s === 'LIEL_SADALE' || s === 'LIEL_AC' || s === 'MAZ_DIN_DMX'; }).sort(compareByBreakerOrPort)
           },
           {
-            title: '2. MAZĀ GAISMU / DMX DIN SADALNE #18 (pa kreisi augšā — 24–36 mod., L2 B10A, DIN DMX Dimmeri, Disko ON/OFF Relejs)',
-            list: cables.filter(c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX').sort(compareByBreakerOrPort)
+            title: '2. MAZĀ DMX DIMMERU DIN SADALNE #18 (pa kreisi augšā — 24 mod. 2×12, IP40: tikai 2× Skydance S1-DR Dimmeri + DMX/230V spailes)',
+            list: cables.filter(c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX' || c.code === 'TILTS-DMX').sort(compareByBreakerOrPort)
           },
           {
-            title: '3. 9U 19" KOMUNIKĀCIJU RACK SKAPIS #18 (pa kreisi apakšā, 600×450 — Stairville DMX Splitter 8 USB, UniFi PoE Switch, 1U PDU)',
-            list: cables.filter(c => getPowerPanelInfo(c).sub === 'RACK_9U').sort(compareByBreakerOrPort)
+            title: '3. 9U 19" KOMUNIKĀCIJU RACK SKAPIS #18 (pa kreisi apakšā, 600×450 — Stairville DMX Splitter 8 USB, PoE+ Switch, Showtec RP-405 CH1, PDU)',
+            list: cables.filter(c => getPowerPanelInfo(c).sub === 'RACK_9U' || c.code === 'VEN-L-8' || c.code === 'IT-SW-1').sort(compareByBreakerOrPort)
           },
           {
             title: '4. FOH VADĪTĀJU STŪRIS (2× 20A/25A DIN Slēdži [1. TOPI / 2. SUBI], 19" Rack DCX2496) & BĀRA NVR',
@@ -3204,7 +3213,7 @@
         let html = `
           <div style="border-bottom:2px solid #0f172a; padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:flex-end;">
             <div>
-              <div style="font-size:8.5pt; font-weight:800; color:#b91c1c; text-transform:uppercase;">GUST.ZĀLE — 3-SKAPJU EKSPLUATĀCIJAS DOKUMENTĀCIJA DURVĪM (v3.6)</div>
+              <div style="font-size:8.5pt; font-weight:800; color:#b91c1c; text-transform:uppercase;">GUST.ZĀLE — 3-SKAPJU EKSPLUATĀCIJAS DOKUMENTĀCIJA DURVĪM (v3.7)</div>
               <div style="font-size:14pt; font-weight:900;">1. Lielā Spēka • 2. Mazā Gaismu/DMX DIN • 3. 9U 19" Rack • FOH Pase</div>
             </div>
             <div style="font-size:8.5pt; font-weight:700;">Atjaunots: ${today}</div>
@@ -3360,7 +3369,7 @@
             pnl.excelType,
             pnl.excelHub,
             c.group,
-            c.code.startsWith('TILTS') ? 'TILTS v3.6' : (c.isNew ? 'JAUNS v3' : 'Pamatprojekts'),
+            c.code.startsWith('TILTS') ? 'TILTS v3.7' : (c.isNew ? 'JAUNS v3' : 'Pamatprojekts'),
             c.target,
             c.spec,
             c.length,
@@ -3378,9 +3387,9 @@
         });
 
         const buckets = [
-          { name: '1. Lielā Spēka sadalne #18 (pa labi — 3F 400V, Audio L1, Komfovent 5×4.0, 2× Daikin, Rozetes, Tilti A/B)', fn: c => getPowerPanelInfo(c).sub === 'LIEL_SADALE' },
-          { name: '2. Mazā Gaismu / DMX DIN sadalne #18 (pa kreisi augšā — L2 B10A, DIN DMX Dimmeri, Disko Relejs)', fn: c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX' },
-          { name: '3. 9U 19" Komunikāciju Rack skapis #18 (pa kreisi apakšā, 600×450 — Stairville DMX Splitter 8 USB, PoE Switch)', fn: c => getPowerPanelInfo(c).sub === 'RACK_9U' },
+          { name: '1. Lielā Spēka sadalne #18 (pa labi — visi B10A/B16A/C16A/C20A automāti, nedimmētās gaismas, Audio L1, HVAC, Rozetes)', fn: c => getPowerPanelInfo(c).sub === 'LIEL_SADALE' },
+          { name: '2. Mazā 24M (2×12) DMX Dimmeru DIN sadalne #18 (pa kreisi augšā — B10A Lielajā skapī ↔ 2× Skydance S1-DR Dimmeri)', fn: c => getPowerPanelInfo(c).sub === 'MAZ_DIN_DMX' },
+          { name: '3. 9U 19" Komunikāciju Rack skapis #18 (pa kreisi apakšā, 600×450 — Stairville DMX Splitter 8 USB, PoE Switch, Showtec RP-405)', fn: c => getPowerPanelInfo(c).sub === 'RACK_9U' },
           { name: '4. FOH 19" Rack & Skandu slēdžu mezgls (DCX2496 XLR, Optiskais HDMI, Stagebox)', fn: c => getPowerPanelInfo(c).sub === 'MAZ_FOH' },
           { name: '5. Daikin Perfera 40 starpbloku vadi (ODU ↔ IDU, neiet #18 skapī)', fn: c => getPowerPanelInfo(c).sub === 'LIEL_AC' },
           { name: '6. Bāra NVR PoE IP Kameru līnijas caur C5', fn: c => getPowerPanelInfo(c).sub === 'MAZ_BARS' }
@@ -3442,10 +3451,10 @@
           wsLeg['!cols'] = [{ wch: 44 }, { wch: 24 }, { wch: 24 }, { wch: 16 }, { wch: 42 }, { wch: 26 }, { wch: 26 }, { wch: 10 }, { wch: 32 }];
 
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_6');
+          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_7');
           XLSX.utils.book_append_sheet(wb, wsLeg, '3_Skapju_Durvju_Legenda');
           XLSX.utils.book_append_sheet(wb, wsSum, '3_Skapju_Kopsavilkums');
-          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_6_3Skapji.xlsx');
+          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_7_3Skapji.xlsx');
           showToast('Eksportēts XLSX ar 3-Skapju pasi un durvju leģendu!');
         } else {
           const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -3453,7 +3462,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Gust_Zale_3Skapju_Pase_v3_6.csv';
+          a.download = 'Gust_Zale_3Skapju_Pase_v3_7.csv';
           a.click();
           URL.revokeObjectURL(url);
           showToast('Eksportēts CSV fails!');
@@ -3530,7 +3539,7 @@
         try {
           showToast('Veido jaunu GitHub Gist...');
           const payload = {
-            description: 'GUST.ZĀLE — Kabeļu un 3-Skapju progress (v3.6)',
+            description: 'GUST.ZĀLE — Kabeļu un 3-Skapju progress (v3.7)',
             public: false,
             files: {
               [GIST_FILENAME]: {
