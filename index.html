@@ -12,7 +12,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2316100f'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%235a231b' stroke='%237c352a' stroke-width='3' stroke-dasharray='7 4.9'/%3E%3Ccircle cx='60' cy='60' r='43' fill='%23181211' stroke='%233d1813' stroke-width='2.5'/%3E%3Ctext x='60' y='36' text-anchor='middle' fill='%23f59e0b' font-family='Arial,sans-serif' font-size='10.5' font-weight='900' letter-spacing='2.4'%3EZ%C4%80LE%3C/text%3E%3Ctext x='60' y='67' text-anchor='middle' fill='%23faf6f0' font-family='Georgia,Times,serif' font-size='33' font-weight='900'%3EGust.%3C/text%3E%3Cpolygon points='63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webAppManifest" rel="manifest" href="" />
-  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.7)</title>
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.8)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for .xlsx Import / Export -->
@@ -116,7 +116,7 @@
         <div class="truncate">
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-black tracking-tight text-slate-900 dark:text-white truncate">GUST.ZĀLE</h1>
-            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.7 (24M + 9U)</span>
+            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.8 (24M + 9U)</span>
           </div>
         </div>
       </div>
@@ -124,7 +124,7 @@
       <!-- Inline Compact Progress Pill -->
       <div class="flex-1 max-w-[230px] sm:max-w-xs bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 rounded-xl px-2.5 py-1">
         <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold leading-none mb-1 gap-1.5">
-          <span id="statCablesText" class="text-slate-800 dark:text-slate-100 truncate">0/68 izv.</span>
+          <span id="statCablesText" class="text-slate-800 dark:text-slate-100 truncate">0/69 izv.</span>
           <span id="statMetersText" class="text-emerald-700 dark:text-emerald-400 shrink-0">0/0 m</span>
         </div>
         <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
@@ -675,12 +675,10 @@
                   <line x1="140" y1="375" x2="176" y2="379" stroke="#2563eb" stroke-width="1.2"></line>
                 </g>
 
-                <!-- 4m EKRĀNS & Kamera 2 -->
+                <!-- 4m EKRĀNS (KAM.2 pārcelta uz labo apakšējo stūri pie C3) -->
                 <g class="cursor-pointer" onclick="window.appFilterZone('EKRANS')">
                   <rect x="282" y="171" width="84" height="5" rx="1.5" fill="#0f172a" class="dark:fill-slate-200"></rect>
                   <text x="324" y="186" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">4m EKRĀNS</text>
-                  <rect x="322" y="189" width="20" height="10" rx="2" fill="#7c3aed"></rect>
-                  <text x="332" y="197" text-anchor="middle" font-size="6.8" font-weight="800" fill="#ffffff">KAM.2</text>
                 </g>
 
                 <!-- CENTRĀLAIS STABS -->
@@ -720,11 +718,13 @@
                   <text x="436" y="305" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369a1">2× VENTILATORI</text>
                 </g>
 
-                <!-- 4x CORNER SPEAKERS (4x LD Systems ICOA PRO 12 A) -->
+                <!-- 4x CORNER SPEAKERS (4x LD Systems ICOA PRO 12 A) & 3x PoE CAMERAS -->
                 <polygon points="177,174 191,169 195,181 181,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
                 <text x="198" y="182" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TL</text>
-                <rect x="198" y="185" width="21" height="10" rx="2" fill="#7c3aed"></rect>
-                <text x="208.5" y="193" text-anchor="middle" font-size="6.8" font-weight="800" fill="#ffffff">KAM.1</text>
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('IT-BAR-2')">
+                  <rect x="198" y="185" width="22" height="10" rx="2" fill="#7c3aed"></rect>
+                  <text x="209" y="192.8" text-anchor="middle" font-size="6.6" font-weight="800" fill="#ffffff">KAM.1</text>
+                </g>
 
                 <polygon points="518,174 504,169 500,181 514,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
                 <text x="497" y="182" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TR</text>
@@ -734,6 +734,17 @@
 
                 <polygon points="518,388 504,393 500,381 514,376" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
                 <text x="496" y="376" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-BR</text>
+                <!-- KAM.2 (IT-BAR-2B: Zāles labajā apakšējā stūrī blakus C3) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('IT-BAR-2B')">
+                  <rect x="476" y="387" width="23" height="10.5" rx="2" fill="#7c3aed" stroke="#4c1d95" stroke-width="0.8"></rect>
+                  <text x="487.5" y="394.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="#ffffff">KAM.2</text>
+                </g>
+
+                <!-- KAM.3 (IT-BAR-2C: Noliktavas PoE kamera pie sienas uz leju aiz C4) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('IT-BAR-2C')">
+                  <rect x="362" y="471" width="24" height="10.5" rx="2" fill="#7c3aed" stroke="#4c1d95" stroke-width="0.8"></rect>
+                  <text x="374" y="478.6" text-anchor="middle" font-size="6.6" font-weight="800" fill="#ffffff">KAM.3</text>
+                </g>
 
                 <!-- WC SKANDA -->
                 <rect x="255" y="492" width="44" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"></rect>
@@ -857,7 +868,7 @@
           <div id="detailPlaceholder" class="flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
             <div class="flex items-center gap-2.5">
               <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-extrabold">i</span>
-              <span>Izvēlies jebkuru no <strong>68 līnijām</strong> (66 Zāles kabeļi + 2 starpskapju tilti), nospied uz kāda no <strong>3 skapjiem (#18)</strong> vai oranžā urbuma <strong>C1–C5</strong>.</span>
+              <span>Izvēlies jebkuru no <strong>69 līnijām</strong> (67 kabeļi + 2 starpskapju tilti), nospied uz kāda no <strong>3 skapjiem (#18)</strong> vai oranžā urbuma <strong>C1–C5</strong>.</span>
             </div>
           </div>
 
@@ -1024,7 +1035,7 @@
             <button id="btnSortOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
               ↕ Kārtot: Pēc zonas
             </button>
-            <span id="filteredCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">Rāda: 68</span>
+            <span id="filteredCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">Rāda: 69</span>
           </div>
         </div>
       </div>
@@ -1046,7 +1057,7 @@
       <button id="btnOpenPassport" type="button" title="Atvērt 3-Skapju (Lielā Spēka, Mazā DMX DIN un 9U Rack) sadalu pasi"
         class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition truncate">
         <span>📋 3-Sadalu Pase</span>
-        <span id="passportCountBadge" class="px-1.5 py-0.5 rounded bg-black/25 text-[10px] leading-none">0/68</span>
+        <span id="passportCountBadge" class="px-1.5 py-0.5 rounded bg-black/25 text-[10px] leading-none">0/69</span>
       </button>
 
       <button id="btnOpenGithub" type="button" title="GitHub Pages un Gist mākoņa sinhronizācija"
@@ -1075,12 +1086,15 @@
         STOR_LOC:    [448, 448], // Local Noliktava outlets/light
         C3_IN:       [514, 421],
         C3:          [514, 406],
+        C3_HALL:     [514, 392], // Inside Hall right above C3 for KAM.2 turn
         C3_OUT:      [523, 395],
         TOP_BR:      [514, 383],
         RIGHT_MID:   [523, 285], // Right wall mid (Daikin Perfera 40 heat pumps / perimeter)
         TOP_TR:      [518, 176], // Top-right corner speaker
         BAR_DOOR:    [450, 166], // Top-right double doors to Bar
         C4:          [356, 421], // Partition wall Noliktava <-> WC
+        C4_NOL:      [365, 421], // Noliktava #17 side of C4 wall before dropping down to KAM.3
+        KAM3:        [365, 476], // PoE Camera 3 (IT-BAR-2C) in Noliktava #17 on wall below C4
         WC_MID:      [285, 421],
         WC_ROOM:     [277, 488], // WC interior
         C2_IN:       [347, 421],
@@ -1110,7 +1124,7 @@
         KAM1:        [208, 190], // PoE Camera 1 near TOP-TL
         TOP_L_MID:   [245, 166],
         EKRANS:      [324, 173], // 4m Motorized Screen
-        KAM2:        [332, 194], // PoE Camera 2 at Screen
+        KAM2:        [488, 392], // PoE Camera 2 (IT-BAR-2B) moved to bottom-right Hall corner beside C3
         C5_IN:       [316, 166],
         C5:          [316, 156], // Wall hole C5 behind screen
         CORR_11:     [316, 112],
@@ -1128,15 +1142,15 @@
         },
         C3: {
           title: 'C3 — Apakšējā siena pašā labajā stūrī (3-Skapju mezgls #18 → Labās sienas rene)',
-          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 (Lielās B10A → 24M 2. S1-DR dimmeris), rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4 un DMX VEN-SIG-P1 no 9U Rack Stairville OUT 5).'
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 (Lielās B10A → 24M 2. S1-DR dimmeris), rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4, DMX VEN-SIG-P1 un 2. Zāles PoE IP kameras Cat6 vads IT-BAR-2B, kas iznāk turpat pie C3).'
         },
         C4: {
           title: 'C4 — Iekšējā starpsiena Noliktava #17 ↔ WC #15 (virs melnajām durvīm)',
-          conduit: 'Galvenais tranzīta šķērsojums zem griestiem no visiem 3 skapjiem (#18): 1× Ø 50 mm spēka čaula (Lielās sadalnes (ieskaitot VEN-L B10A un Komfovent 5×4.0) un 24M dimmerēto līniju CYKY kabeļiem, ieskaitot Komfovent 5×4.0) + 1× Ø 32–40 mm zemstrāvas čaula (9U Rack DMX un Cat6 kabeļiem, 10–15 cm atstatumā).'
+          conduit: 'Galvenais tranzīta šķērsojums zem griestiem no visiem 3 skapjiem (#18): 1× Ø 50 mm spēka čaula (Lielās sadalnes (ieskaitot VEN-L B10A un Komfovent 5×4.0) un 24M dimmerēto līniju CYKY kabeļiem, ieskaitot Komfovent 5×4.0) + 1× Ø 32–40 mm zemstrāvas čaula (9U Rack DMX/Cat6 kabeļiem, kā arī Bāra NVR kameru vadiem IT-BAR-2B uz C3 un IT-BAR-2C Noliktavas kamerai aiz C4).'
         },
         C5: {
           title: 'C5 — Augšējā 11,05 m siena aiz Ekrāna (taisnā līnijā caur #11 uz Bāru "Gust.")',
-          conduit: 'Tikai zemstrāvas tilts (1× Ø 50 mm vai 2× Ø 32 mm čaulas — viena 3× XLR divvirzienu audio, otra 5× Cat6 FTP internetam uz 9U Rack, NVR PoE kamerām un HDMI over HDBaseT). Nav 230V kabeļu! Starp Bāra un Zāles audio lietot galvanisko zemējuma izolatoru.'
+          conduit: 'Tikai zemstrāvas tilts (1× Ø 50 mm vai 2× Ø 32 mm čaulas — viena 3× XLR divvirzienu audio, otra 6× Cat6 FTP internetam uz 9U Rack, 3× NVR PoE kamerām (IT-BAR-2, 2B, 2C) un HDMI over HDBaseT). Nav 230V kabeļu! Starp Bāra un Zāles audio lietot galvanisko zemējuma izolatoru.'
         }
       };
 
@@ -1786,12 +1800,21 @@
         },
         {
           code: 'IT-BAR-2B', group: 'GR-3', cat: 'DATA', isNew: true, panelBox: 'MAZ_BARS',
-          zone: 'BARS', target: '2. Zāles PoE IP Kamera (virs Ekrāna / C5 zonas)',
-          spec: 'Cat6 FTP', length: 12, phase: 'PoE Video', breaker: 'Bāra NVR',
-          startLabel: 'HUB 3: Bāra NVR rakstītājs', endLabel: 'Kamera 2 (pie Ekrāna)',
-          holes: ['C5'],
-          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'KAM2']],
-          comment: 'JAUNS v3: Otrās Zāles PoE novērošanas kameras fiziskais kabelis no Bāra NVR caur C5 (apstājas pie Ekrāna, neiet uz FOH!).'
+          zone: 'BARS', target: '2. Zāles PoE IP Kamera — Zāles otrā pusē (pie C3 / TOP-BR)',
+          spec: 'Cat6 FTP', length: 35, phase: 'PoE Video', breaker: 'Bāra NVR',
+          startLabel: 'HUB 3: Bāra NVR rakstītājs', endLabel: 'Kamera 2 (Zālē pie C3 / TOP-BR)',
+          holes: ['C5', 'C1', 'C4', 'C3'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'C3_HALL', 'KAM2']],
+          comment: 'ATJAUNOTS v3.8: 2. Zāles PoE IP kamera pārcelta uz Zāles pretējo (labo apakšējo) stūri blakus C3 zem TOP-BR diagonālajam telpas pārskatam! Trase: Bāra NVR → C5 → pa augšējo/kreiso reni līdz C1 → cauri WC un C4 → līdz C3 un cauri C3 Zālē pie kameras.'
+        },
+        {
+          code: 'IT-BAR-2C', group: 'GR-3', cat: 'DATA', isNew: true, panelBox: 'MAZ_BARS',
+          zone: 'BARS', target: '3. PoE IP Kamera — Noliktavas kamera (#17 pie sienas aiz C4)',
+          spec: 'Cat6 FTP', length: 28, phase: 'PoE Video', breaker: 'Bāra NVR',
+          startLabel: 'HUB 3: Bāra NVR rakstītājs', endLabel: 'Kamera 3 (Noliktavā #17 aiz C4)',
+          holes: ['C5', 'C1', 'C4'],
+          paths: [['BARS', 'CORR_11', 'C5', 'C5_IN', 'TRAY_TL', 'TRAY_BL', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C4_NOL', 'KAM3']],
+          comment: 'JAUNS v3.8: Noliktavas PoE IP kameras kabelis no Bāra NVR rakstītāja → caur C5 → pa reni līdz C1 → cauri WC un cauri C4 Noliktavā #17, kur uzreiz aiz C4 nolaižas uz leju pie starpsienas.'
         },
         {
           code: 'IT-BAR-3', group: 'GR-3', cat: 'HDMI', isNew: true, panelBox: 'MAZ_FOH',
@@ -1849,7 +1872,7 @@
           else if (['VEN-L-2','VEN-L-3','VEN-L-4','TILTS-L2'].includes(c.code)) box = 'MAZ_DIN_DMX';
           else if (c.group !== 'GR-3') box = 'LIEL_SADALE';
           else if (flatPts.includes('SADALE_RACK') || flatPts.includes('SADALE_MAZ') || flatPts.includes('SADALE')) box = 'RACK_9U';
-          else if (c.code === 'IT-BAR-2' || c.code === 'IT-BAR-2B') box = 'MAZ_BARS';
+          else if (['IT-BAR-2', 'IT-BAR-2B', 'IT-BAR-2C'].includes(c.code)) box = 'MAZ_BARS';
           else box = 'MAZ_FOH';
         }
 
@@ -2002,7 +2025,7 @@
             const metaPatch = JSON.parse(rawMeta);
             cables.forEach(c => {
               // Preserve updated v3.6 targets for modernized HVAC/Audio/Bridges while keeping custom user edits on others
-              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8'];
+              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8','IT-BAR-2B','IT-BAR-2C'];
               if (metaPatch[c.code] && !v36Locked.includes(c.code)) {
                 Object.assign(c, metaPatch[c.code]);
               }
@@ -3451,10 +3474,10 @@
           wsLeg['!cols'] = [{ wch: 44 }, { wch: 24 }, { wch: 24 }, { wch: 16 }, { wch: 42 }, { wch: 26 }, { wch: 26 }, { wch: 10 }, { wch: 32 }];
 
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_7');
+          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_8');
           XLSX.utils.book_append_sheet(wb, wsLeg, '3_Skapju_Durvju_Legenda');
           XLSX.utils.book_append_sheet(wb, wsSum, '3_Skapju_Kopsavilkums');
-          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_7_3Skapji.xlsx');
+          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_8_3Skapji.xlsx');
           showToast('Eksportēts XLSX ar 3-Skapju pasi un durvju leģendu!');
         } else {
           const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -3462,7 +3485,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Gust_Zale_3Skapju_Pase_v3_7.csv';
+          a.download = 'Gust_Zale_3Skapju_Pase_v3_8.csv';
           a.click();
           URL.revokeObjectURL(url);
           showToast('Eksportēts CSV fails!');
@@ -3612,7 +3635,7 @@
         try {
           const headers = { 'Accept': 'application/vnd.github+json' };
           if (ghConfig.token) headers['Authorization'] = 'Bearer ' + ghConfig.token;
-          const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(ghConfig.gistId), { headers });
+          const res = await fetch('https://api.github.com/gists/' + encodeURIComponent(ghConfig.gistId) + '?t=' + Date.now(), { headers, cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           const fileObj = data.files && (data.files[GIST_FILENAME] || Object.values(data.files)[0]);
