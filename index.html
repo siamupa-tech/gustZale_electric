@@ -12,7 +12,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2316100f'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%235a231b' stroke='%237c352a' stroke-width='3' stroke-dasharray='7 4.9'/%3E%3Ccircle cx='60' cy='60' r='43' fill='%23181211' stroke='%233d1813' stroke-width='2.5'/%3E%3Ctext x='60' y='36' text-anchor='middle' fill='%23f59e0b' font-family='Arial,sans-serif' font-size='10.5' font-weight='900' letter-spacing='2.4'%3EZ%C4%80LE%3C/text%3E%3Ctext x='60' y='67' text-anchor='middle' fill='%23faf6f0' font-family='Georgia,Times,serif' font-size='33' font-weight='900'%3EGust.%3C/text%3E%3Cpolygon points='63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webAppManifest" rel="manifest" href="" />
-  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.8)</title>
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.9)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for .xlsx Import / Export -->
@@ -116,7 +116,7 @@
         <div class="truncate">
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-black tracking-tight text-slate-900 dark:text-white truncate">GUST.ZĀLE</h1>
-            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.8 (24M + 9U)</span>
+            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.9 (24M + 9U)</span>
           </div>
         </div>
       </div>
@@ -1115,6 +1115,7 @@
         TRAY_BL:     [172, 395],
         FOH:         [186, 379], // HUB 1: FOH 19" Rack, Desk & 2x 20A/25A DIN Switches [1. TOPI / 2. SUBI]
         TOP_BL:      [183, 383], // Bottom-left corner speaker
+        LEFT_MID:    [172, 288], // Left wall middle pilaster (column protrusion)
         STAGE:       [188, 278], // Future Stage middle left wall
         SUB1:        [189, 246],
         SUB2:        [189, 301],
@@ -1476,12 +1477,13 @@
         },
         {
           code: 'VEN-S-2', group: 'GR-4', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
-          zone: 'ROZETES', target: 'Servisa rozetes — Labais augšējais stūris',
-          spec: 'CYKY-J 3 × 2.5 mm²', length: 15, phase: 'L2 + 30mA RCD', breaker: '1P B16A + RCD',
-          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Labais augšējais stūris',
+          zone: 'ROZETES', target: 'Servisa rozetes — Labās sienas vidus kolonna (extra) + Labais augšējais stūris',
+          spec: 'CYKY-J 3 × 2.5 mm²', length: 18, phase: 'L2 + 30mA RCD', breaker: '1P B16A + RCD',
+          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Labās sienas kolonna + Labais augš. stūris',
           holes: ['C3'],
+          midPins: [{ pt: 'RIGHT_MID', label: '+ ROZETE', bg: '#15803d', border: '#86efac', dy: 0, dx: -40, w: 60 }],
           paths: [['SADALE', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
-          comment: '1. Lielajā Spēka sadalnē: sadzīves rozetes pie Bāra ieejas / labajā augšējā stūrī furšeta galdiem.'
+          comment: 'ATJAUNOTS v3.9: No 1. Lielās sadalnes caur C3 pa labo sienu — pa ceļam pie labās sienas vidējās kolonnas (pilastra izbīdījuma) pievienota papildu (extra) caurplūdes rozete, un tālāk līnija aiziet līdz gala rozetei labajā augšējā stūrī pie Bāra ieejas (L2 + 30 mA RCD).'
         },
         {
           code: 'VEN-S-3', group: 'GR-4', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
@@ -1512,21 +1514,21 @@
         },
         {
           code: 'VEN-S-6', group: 'GR-4', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
-          zone: 'ROZETES', target: 'Servisa rozetes — Apakšējā siena pa vidu',
-          spec: 'CYKY-J 3 × 2.5 mm²', length: 20, phase: 'L3 + 30mA RCD', breaker: '1P B16A + RCD',
-          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Apakšējās sienas vidus',
-          holes: ['C4', 'C2'],
-          paths: [['SADALE', 'C4', 'C2_IN', 'C2', 'BOT_MID']],
-          comment: 'Apakšējās sienas vidusdaļas sadzīves rozete pie pilastra.'
+          zone: 'ROZETES', target: 'Servisa rozetes — Kreisā siena pa vidu (pie sienas kolonnas)',
+          spec: 'CYKY-J 3 × 2.5 mm²', length: 25, phase: 'L3 + 30mA RCD', breaker: '1P B16A + RCD',
+          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Kreisās sienas vidus kolonna (pilastrs)',
+          holes: ['C4', 'C1'],
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'LEFT_MID']],
+          comment: 'ATJAUNOTS v3.9: Pārcelta no apakšējās sienas C2 zonas! Tagad iet no 1. Lielās sadalnes caur C4 → WC → C1 → pa kreisās sienas reni līdz kreisās sienas vidējai kolonnai (pilastra izbīdījumam) uz L3 fāzes ar 30 mA RCD.'
         },
         {
           code: 'VEN-S-7', group: 'GR-4', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
-          zone: 'ROZETES', target: 'Servisa rozetes — Augšējā mala pa vidu & kreisi',
-          spec: 'CYKY-J 3 × 2.5 mm²', length: 30, phase: 'L2 + 30mA RCD', breaker: '1P B16A + RCD',
-          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Augšējā siena (kreisā/vidus)',
+          zone: 'ROZETES', target: 'Servisa rozetes — Kreisais augšējais stūris (pie TOP-TL)',
+          spec: 'CYKY-J 3 × 2.5 mm²', length: 28, phase: 'L2 + 30mA RCD', breaker: '1P B16A + RCD',
+          startLabel: '1. Lielā Spēka sadalne', endLabel: 'Kreisais augšējais stūris',
           holes: ['C4', 'C1'],
-          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL', 'TOP_L_MID']],
-          comment: 'Papildu sadzīves rozetes augšējās sienas zonā keiteringa galdiem.'
+          paths: [['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'TRAY_BL', 'TRAY_TL']],
+          comment: 'ATJAUNOTS v3.9: Gala lokācija pabīdīta pa kreisi līdz pašam kreisajam augšējam stūrim (apstājas pie TOP-TL stūra, neejot tālāk pa augšējo sienu). Trase: 1. Lielā sadalne → C4 → WC → C1 → pa kreiso reni līdz augšējam stūrim (L2 + 30 mA RCD).'
         },
 
         // ---------------- KLIMATS & VENTILĀCIJA (GR-5: Komfovent VERSO 2000 + 2x Daikin Perfera 40) ----------------
@@ -2025,7 +2027,7 @@
             const metaPatch = JSON.parse(rawMeta);
             cables.forEach(c => {
               // Preserve updated v3.6 targets for modernized HVAC/Audio/Bridges while keeping custom user edits on others
-              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8','IT-BAR-2B','IT-BAR-2C'];
+              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8','IT-BAR-2B','IT-BAR-2C','VEN-S-2','VEN-S-6','VEN-S-7'];
               if (metaPatch[c.code] && !v36Locked.includes(c.code)) {
                 Object.assign(c, metaPatch[c.code]);
               }
@@ -2200,6 +2202,16 @@
           drawEndpointPin(PT.FOH[0], PT.FOH[1], swLabel, '#1e3a8a', '#fde047', -18);
         }
 
+        // Show intermediate transit outlets / waypoints (e.g. VEN-S-2 extra rozete at right-wall pilaster)
+        if (Array.isArray(cable.midPins)) {
+          cable.midPins.forEach(mp => {
+            const mpt = PT[mp.pt];
+            if (mpt) {
+              drawEndpointPin(mpt[0], mpt[1], mp.label, mp.bg || '#15803d', mp.border || '#86efac', mp.dy || 0, mp.dx || 0, mp.w || 60);
+            }
+          });
+        }
+
         const seenEnds = new Set();
         cable.paths.forEach((br, idx) => {
           const endKey = br[br.length - 1];
@@ -2212,7 +2224,7 @@
         });
       }
 
-      function drawEndpointPin(cx, cy, label, bgHex, borderHex, yOffset) {
+      function drawEndpointPin(cx, cy, label, bgHex, borderHex, yOffset, xOffset, customW) {
         const ns = 'http://www.w3.org/2000/svg';
         const g = document.createElementNS(ns, 'g');
 
@@ -2233,9 +2245,10 @@
         dot.setAttribute('stroke-width', '2');
         g.appendChild(dot);
 
-        const pillW = 58;
+        const pillW = customW || 58;
         const pillH = 15;
-        const px = Math.max(6, Math.min(840 - pillW - 6, cx - pillW / 2));
+        const dx = xOffset || 0;
+        const px = Math.max(6, Math.min(840 - pillW - 6, cx + dx - pillW / 2));
         const py = Math.max(6, Math.min(560 - pillH - 6, cy + yOffset - pillH / 2));
 
         const rect = document.createElementNS(ns, 'rect');
@@ -3474,10 +3487,10 @@
           wsLeg['!cols'] = [{ wch: 44 }, { wch: 24 }, { wch: 24 }, { wch: 16 }, { wch: 42 }, { wch: 26 }, { wch: 26 }, { wch: 10 }, { wch: 32 }];
 
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_8');
+          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_9');
           XLSX.utils.book_append_sheet(wb, wsLeg, '3_Skapju_Durvju_Legenda');
           XLSX.utils.book_append_sheet(wb, wsSum, '3_Skapju_Kopsavilkums');
-          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_8_3Skapji.xlsx');
+          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_9_3Skapji.xlsx');
           showToast('Eksportēts XLSX ar 3-Skapju pasi un durvju leģendu!');
         } else {
           const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -3485,7 +3498,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Gust_Zale_3Skapju_Pase_v3_8.csv';
+          a.download = 'Gust_Zale_3Skapju_Pase_v3_9.csv';
           a.click();
           URL.revokeObjectURL(url);
           showToast('Eksportēts CSV fails!');
