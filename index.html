@@ -12,7 +12,7 @@
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2316100f'/%3E%3Ccircle cx='60' cy='60' r='50' fill='%235a231b' stroke='%237c352a' stroke-width='3' stroke-dasharray='7 4.9'/%3E%3Ccircle cx='60' cy='60' r='43' fill='%23181211' stroke='%233d1813' stroke-width='2.5'/%3E%3Ctext x='60' y='36' text-anchor='middle' fill='%23f59e0b' font-family='Arial,sans-serif' font-size='10.5' font-weight='900' letter-spacing='2.4'%3EZ%C4%80LE%3C/text%3E%3Ctext x='60' y='67' text-anchor='middle' fill='%23faf6f0' font-family='Georgia,Times,serif' font-size='33' font-weight='900'%3EGust.%3C/text%3E%3Cpolygon points='63,75 53,88.5 59.5,88.5 57,100 67,86 60.5,86' fill='%23fbbf24'/%3E%3C/svg%3E" />
   <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="webAppManifest" rel="manifest" href="" />
-  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.10)</title>
+  <title>GUST.ZĀLE — Interaktīvā Kabeļu Karte &amp; 3-Sadalu Pase (v3.11)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for .xlsx Import / Export -->
@@ -116,7 +116,7 @@
         <div class="truncate">
           <div class="flex items-center gap-1.5">
             <h1 class="text-xs sm:text-sm font-black tracking-tight text-slate-900 dark:text-white truncate">GUST.ZĀLE</h1>
-            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.10 (24M + 9U)</span>
+            <span class="hidden md:inline-block text-[11px] font-semibold text-slate-500 dark:text-slate-400">• 3-Skapju Karte &amp; Sadalu Pase v3.11 (24M + 9U)</span>
           </div>
         </div>
       </div>
@@ -124,7 +124,7 @@
       <!-- Inline Compact Progress Pill -->
       <div class="flex-1 max-w-[230px] sm:max-w-xs bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 rounded-xl px-2.5 py-1">
         <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-extrabold leading-none mb-1 gap-1.5">
-          <span id="statCablesText" class="text-slate-800 dark:text-slate-100 truncate">0/70 izv.</span>
+          <span id="statCablesText" class="text-slate-800 dark:text-slate-100 truncate">0/74 izv.</span>
           <span id="statMetersText" class="text-emerald-700 dark:text-emerald-400 shrink-0">0/0 m</span>
         </div>
         <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden flex">
@@ -283,7 +283,7 @@
             <rect x="550" y="224" width="338" height="106" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
             <text x="719" y="242" text-anchor="middle" font-size="9.8" font-weight="900" fill="#166534">GR-1: TĪRĀ AUDIO &amp; VIDEO GRUPA (Izolēta Fāze L1)</text>
             <text x="560" y="259" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-6 (3×2.5, C16A) → FOH DIN slēdzis [1. TOPI] → 4× LD ICOA PRO 12 A</text>
-            <text x="560" y="275" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-7 (3×2.5, C16A) → FOH DIN slēdzis [2. SUBI] → 2× 18&quot; Sabvūferi</text>
+            <text x="560" y="275" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-7 (3×2.5, C16A) → FOH DIN slēdzis [2. SUBI] → 3× Subu rozetes (SUB 1–3)</text>
             <text x="560" y="291" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-2 (B16A) → FOH Pults &amp; DCX2496 | • VEN-A-1 Stabs | • VENWC-A-8</text>
             <text x="560" y="307" font-size="8.4" font-weight="700" fill="#1e293b">• VEN-A-3, A-4 (Skatuves 230V L1) | • VEN-A-5 (5×2.5, 3P C16A CEE 11kW)</text>
 
@@ -341,7 +341,7 @@
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
               FOH stūrī pie sienas uzstāda divus rūpnieciskos <strong>20A/25A 2-polu DIN slodzes slēdžus ar LED indikatoru</strong>:
               <strong>[1. TOPI]</strong> (<code class="font-bold">VEN-A-6</code> → viens 3×2.5 atpakaļ augšā uz <code class="font-bold">OBO T60</code> kārbu ar <code class="font-bold">WAGO 221</code> un 2 zari pa reni uz 4× <em>LD Systems ICOA PRO 12 A</em>) un
-              <strong>[2. SUBI]</strong> (<code class="font-bold">VEN-A-7</code> → uz 2× 18&quot; sabvūferiem). Secība: <em>Pults → 1. TOPI → 2. SUBI</em>.
+              <strong>[2. SUBI]</strong> (<code class="font-bold">VEN-A-7</code> → pa kreiso un augšējo reni uz 3× 18&quot; sabvūferu pozīcijām SUB 2, SUB 1 un SUB 3 pie Ekrāna). Secība: <em>Pults → 1. TOPI → 2. SUBI</em>.
             </p>
           </div>
           <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl p-3">
@@ -641,15 +641,11 @@
                   <text x="405" y="91" text-anchor="middle" font-size="8" fill="#cbd5e1">Rūteris, NVR &amp; Bāra pults</text>
                 </g>
 
-                <!-- SKATUVE -->
+                <!-- SKATUVE (Sabvūferi pārcelti uz SUB.1, SUB.2 un SUB.3 pozīcijām) -->
                 <g class="cursor-pointer" onclick="window.appFilterZone('SKATUVE')">
                   <rect x="177" y="232" width="54" height="96" rx="3" fill="#f1f5f9" class="dark:fill-slate-800" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,3"></rect>
-                  <text x="204" y="276" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b" class="dark:fill-slate-200">SKATUVE</text>
-                  <text x="204" y="286" text-anchor="middle" font-size="7.5" font-weight="700" fill="#64748b">(NĀKOTNEI)</text>
-                  <rect x="181" y="238" width="17" height="17" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"></rect>
-                  <circle cx="189.5" cy="246.5" r="4.5" fill="#334155"></circle>
-                  <rect x="181" y="293" width="17" height="17" rx="2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.3"></rect>
-                  <circle cx="189.5" cy="301.5" r="4.5" fill="#334155"></circle>
+                  <text x="204" y="274" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b" class="dark:fill-slate-200">SKATUVE</text>
+                  <text x="204" y="285" text-anchor="middle" font-size="7.5" font-weight="700" fill="#64748b">(NĀKOTNEI)</text>
                   <rect x="181" y="314" width="24" height="9" rx="1.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"></rect>
                   <text x="208" y="321" font-size="7.2" font-weight="700" fill="#6d28d9">Stagebox</text>
                 </g>
@@ -718,22 +714,50 @@
                   <text x="436" y="305" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369a1">2× VENTILATORI</text>
                 </g>
 
-                <!-- 4x CORNER SPEAKERS (4x LD Systems ICOA PRO 12 A) & 3x PoE CAMERAS -->
-                <polygon points="177,174 191,169 195,181 181,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
-                <text x="198" y="182" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TL</text>
+                <!-- 4x CORNER SPEAKERS (VEN-SIG-TOP1..4), 3x SUBWOOFERS (SUB.1..3) & 3x PoE CAMERAS -->
+                <!-- TOP #3 (Kreisais augšējais stūris — TOP-TL) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-TOP3')">
+                  <polygon points="177,174 191,169 195,181 181,186" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"></polygon>
+                  <text x="198" y="182" font-size="8.0" font-weight="900" fill="#0f172a" class="dark:fill-slate-200">TOP-3 (TL)</text>
+                </g>
                 <g class="cursor-pointer" onclick="window.appSelectCableDirect('IT-BAR-2')">
                   <rect x="198" y="185" width="22" height="10" rx="2" fill="#7c3aed"></rect>
                   <text x="209" y="192.8" text-anchor="middle" font-size="6.6" font-weight="800" fill="#ffffff">KAM.1</text>
                 </g>
+                <!-- SUB.1 (VEN-SIG-SUB1: Kreisajā augšējā stūrī pie TOP-3 / TOP-TL) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-SUB1')">
+                  <rect x="198" y="197" width="25" height="10.5" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="0.8"></rect>
+                  <text x="210.5" y="204.6" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff">SUB.1</text>
+                </g>
 
-                <polygon points="518,174 504,169 500,181 514,186" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
-                <text x="497" y="182" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-TR</text>
+                <!-- TOP #2 (Labais augšējais stūris — TOP-TR) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-TOP2')">
+                  <polygon points="518,174 504,169 500,181 514,186" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"></polygon>
+                  <text x="497" y="182" text-anchor="end" font-size="8.0" font-weight="900" fill="#0f172a" class="dark:fill-slate-200">TOP-2 (TR)</text>
+                </g>
 
-                <polygon points="177,388 191,393 195,381 181,376" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
-                <text x="198" y="346" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-BL</text>
+                <!-- TOP #4 (Kreisais apakšējais stūris virs FOH — TOP-BL) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-TOP4')">
+                  <polygon points="177,388 191,393 195,381 181,376" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"></polygon>
+                  <text x="198" y="346" font-size="8.0" font-weight="900" fill="#0f172a" class="dark:fill-slate-200">TOP-4 (BL)</text>
+                </g>
+                <!-- SUB.2 (VEN-SIG-SUB2: Kreisajā apakšējā stūrī blakus FOH / [2. SUBI]) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-SUB2')">
+                  <rect x="199" y="381" width="25" height="10.5" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="0.8"></rect>
+                  <text x="211.5" y="388.6" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff">SUB.2</text>
+                </g>
 
-                <polygon points="518,388 504,393 500,381 514,376" fill="#334155" stroke="#0f172a" stroke-width="1.2"></polygon>
-                <text x="496" y="376" text-anchor="end" font-size="8.2" font-weight="800" fill="#0f172a" class="dark:fill-slate-200">TOP-BR</text>
+                <!-- SUB.3 (VEN-SIG-SUB3: Augšējā siena pie 4m Ekrāna labās malas / vidus kolonnas) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-SUB3')">
+                  <rect x="368" y="175" width="25" height="10.5" rx="2" fill="#0284c7" stroke="#0c4a6e" stroke-width="0.8"></rect>
+                  <text x="380.5" y="182.6" text-anchor="middle" font-size="6.5" font-weight="900" fill="#ffffff">SUB.3</text>
+                </g>
+
+                <!-- TOP #1 (Labais apakšējais stūris — TOP-BR) -->
+                <g class="cursor-pointer" onclick="window.appSelectCableDirect('VEN-SIG-TOP1')">
+                  <polygon points="518,388 504,393 500,381 514,376" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"></polygon>
+                  <text x="496" y="376" text-anchor="end" font-size="8.0" font-weight="900" fill="#0f172a" class="dark:fill-slate-200">TOP-1 (BR)</text>
+                </g>
                 <!-- KAM.2 (IT-BAR-2B: Zāles labajā apakšējā stūrī blakus C3) -->
                 <g class="cursor-pointer" onclick="window.appSelectCableDirect('IT-BAR-2B')">
                   <rect x="476" y="387" width="23" height="10.5" rx="2" fill="#7c3aed" stroke="#4c1d95" stroke-width="0.8"></rect>
@@ -868,7 +892,7 @@
           <div id="detailPlaceholder" class="flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
             <div class="flex items-center gap-2.5">
               <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-extrabold">i</span>
-              <span>Izvēlies jebkuru no <strong>70 līnijām</strong> (68 kabeļi + 2 starpskapju tilti), nospied uz kāda no <strong>3 skapjiem (#18)</strong> vai oranžā urbuma <strong>C1–C5</strong>.</span>
+              <span>Izvēlies jebkuru no <strong>74 līnijām</strong> (72 kabeļi + 2 starpskapju tilti), nospied uz kāda no <strong>3 skapjiem (#18)</strong> vai oranžā urbuma <strong>C1–C5</strong>.</span>
             </div>
           </div>
 
@@ -1035,7 +1059,7 @@
             <button id="btnSortOrder" type="button" class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
               ↕ Kārtot: Pēc zonas
             </button>
-            <span id="filteredCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">Rāda: 70</span>
+            <span id="filteredCountLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400">Rāda: 74</span>
           </div>
         </div>
       </div>
@@ -1057,7 +1081,7 @@
       <button id="btnOpenPassport" type="button" title="Atvērt 3-Skapju (Lielā Spēka, Mazā DMX DIN un 9U Rack) sadalu pasi"
         class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition truncate">
         <span>📋 3-Sadalu Pase</span>
-        <span id="passportCountBadge" class="px-1.5 py-0.5 rounded bg-black/25 text-[10px] leading-none">0/70</span>
+        <span id="passportCountBadge" class="px-1.5 py-0.5 rounded bg-black/25 text-[10px] leading-none">0/74</span>
       </button>
 
       <button id="btnOpenGithub" type="button" title="GitHub Pages un Gist mākoņa sinhronizācija"
@@ -1117,8 +1141,11 @@
         TOP_BL:      [183, 383], // Bottom-left corner speaker
         LEFT_MID:    [172, 288], // Left wall middle pilaster (column protrusion)
         STAGE:       [188, 278], // Future Stage middle left wall
-        SUB1:        [189, 246],
-        SUB2:        [189, 301],
+        SUB1:        [196, 174], // SUB.1 (VEN-SIG-SUB1) in top-left corner by TOP-3 (TL)
+        SUB2:        [198, 386], // SUB.2 (VEN-SIG-SUB2) in bottom-left corner by FOH / TOP-4 (BL)
+        SUB3_PIL:    [338, 166], // Top-middle pilaster left edge along top tray
+        SUB3_STEP:   [342, 178], // Step around top-middle pilaster / 4m screen
+        SUB3:        [365, 180], // SUB.3 (VEN-SIG-SUB3) at right edge of 4m Screen / top pilaster
         STGBOX:      [189, 318],
         TRAY_TL:     [172, 166],
         TOP_TL:      [183, 177], // Top-left corner speaker
@@ -1143,7 +1170,7 @@
         },
         C3: {
           title: 'C3 — Apakšējā siena pašā labajā stūrī (3-Skapju mezgls #18 → Labās sienas rene)',
-          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 (Lielās B10A → 24M 2. S1-DR dimmeris), rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR TOP3/TOP4, DMX VEN-SIG-P1 un 2. Zāles PoE IP kameras Cat6 vads IT-BAR-2B, kas iznāk turpat pie C3).'
+          conduit: 'Ieguldīt 2 atdalītas čaulas (10–15 cm atstatumā): 1× Ø 32–40 mm (230V skandu zars VEN-A-6 no FOH slēdža, labais gaismu loks VEN-L-3 (Lielās B10A → 24M 2. S1-DR dimmeris), rozetes un 2× Daikin Perfera 40 3×2.5 līnijas) + 1× Ø 32 mm (labās puses skandu XLR VEN-SIG-TOP1 un VEN-SIG-TOP2, DMX VEN-SIG-P1 un 2. Zāles PoE IP kameras Cat6 vads IT-BAR-2B, kas iznāk turpat pie C3).'
         },
         C4: {
           title: 'C4 — Iekšējā starpsiena Noliktava #17 ↔ WC #15 (virs melnajām durvīm)',
@@ -1374,18 +1401,40 @@
           comment: 'FOH SLĒDŽA SHĒMA: No 1. Lielās sadalnes (L1, C16A) nokāpj uz FOH 4-moduļu DIN kārbiņas 1. slēdzi [1. TOPI] (20A/25A 2-polu ar LED). No slēdža VIENS CYKY 3×2.5 uzkāpj atpakaļ OBO T60 kārbā virs renes (WAGO 221-415) un pa OBO reni sazarojas uz visām 4× LD Systems ICOA PRO 12 A skandām (tukšgaitas ietaupījums ~60–100W → 0W)!'
         },
         {
-          code: 'VEN-SIG-TOP1..4', group: 'GR-3', cat: 'AUDIO', isNew: false, panelBox: 'MAZ_FOH',
-          zone: 'FOH', target: '4× Aktīvo stūru skandu XLR audio signāli (LD ICOA PRO 12 A)',
-          spec: '4× Sommer Stage 22 XLR', length: 57, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 1–4',
-          startLabel: 'HUB 1: FOH DCX2496 (OUT 1–4)', endLabel: '4× Stūru topi (BL, TL, BR, TR)',
+          code: 'VEN-SIG-TOP1', group: 'GR-3', cat: 'AUDIO', isNew: false, panelBox: 'MAZ_FOH',
+          zone: 'FOH', target: '1. Aktīvās stūra skandas XLR signāls — Labais apakšējais stūris (TOP-1 / TOP-BR)',
+          spec: 'Sommer Stage 22 XLR', length: 18, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 1',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 1)', endLabel: 'TOP #1 — Labais apakšējais stūris (TOP-BR)',
           holes: ['C1', 'C4', 'C3'],
-          paths: [
-            ['FOH', 'TOP_BL'],
-            ['FOH', 'TRAY_BL', 'TRAY_TL', 'TOP_TL'],
-            ['FOH', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'TOP_BR'],
-            ['C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']
-          ],
-          comment: '4 atsevišķas balansētas XLR līnijas no FOH Behringer DCX2496 (OUT1→TOP-BL ~5m, OUT2→TOP-TL ~14m, OUT3→TOP-BR ~14m, OUT4→TOP-TR ~24m) OBO renes vājstrāvu nodalījumā.'
+          paths: [['FOH', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'TOP_BR']],
+          comment: 'ATJAUNOTS v3.11 (Beigas #1): Balansēta XLR līnija no FOH Behringer DCX2496 uz 1. stūra skandu LD Systems ICOA PRO 12 A Zāles labajā apakšējā stūrī (TOP-BR) — trase caur C1 → WC reni → C4 → C3.'
+        },
+        {
+          code: 'VEN-SIG-TOP2', group: 'GR-3', cat: 'AUDIO', isNew: false, panelBox: 'MAZ_FOH',
+          zone: 'FOH', target: '2. Aktīvās stūra skandas XLR signāls — Labais augšējais stūris (TOP-2 / TOP-TR)',
+          spec: 'Sommer Stage 22 XLR', length: 28, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 2',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 2)', endLabel: 'TOP #2 — Labais augšējais stūris (TOP-TR)',
+          holes: ['C1', 'C4', 'C3'],
+          paths: [['FOH', 'C1_OUT', 'C1', 'C1_IN', 'C4', 'C3_IN', 'C3', 'C3_OUT', 'RIGHT_MID', 'TOP_TR']],
+          comment: 'ATJAUNOTS v3.11 (Beigas #2): Balansēta XLR līnija no FOH Behringer DCX2496 uz 2. stūra skandu LD Systems ICOA PRO 12 A Zāles labajā augšējā stūrī pie Bāra durvīm (TOP-TR) — trase caur C1 → WC → C4 → C3 → labās sienas OBO reni.'
+        },
+        {
+          code: 'VEN-SIG-TOP3', group: 'GR-3', cat: 'AUDIO', isNew: false, panelBox: 'MAZ_FOH',
+          zone: 'FOH', target: '3. Aktīvās stūra skandas XLR signāls — Kreisais augšējais stūris (TOP-3 / TOP-TL)',
+          spec: 'Sommer Stage 22 XLR', length: 15, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 3',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 3)', endLabel: 'TOP #3 — Kreisais augšējais stūris (TOP-TL)',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'TRAY_TL', 'TOP_TL']],
+          comment: 'ATJAUNOTS v3.11 (Beigas #3): Balansēta XLR līnija no FOH Behringer DCX2496 pa kreisās sienas iekšējo OBO reni (0 sienas urbumu) uz 3. stūra skandu LD Systems ICOA PRO 12 A kreisajā augšējā stūrī (TOP-TL).'
+        },
+        {
+          code: 'VEN-SIG-TOP4', group: 'GR-3', cat: 'AUDIO', isNew: false, panelBox: 'MAZ_FOH',
+          zone: 'FOH', target: '4. Aktīvās stūra skandas XLR signāls — Kreisais apakšējais stūris virs FOH (TOP-4 / TOP-BL)',
+          spec: 'Sommer Stage 22 XLR', length: 6, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 4',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 4)', endLabel: 'TOP #4 — Kreisais apakšējais stūris (TOP-BL)',
+          holes: [],
+          paths: [['FOH', 'TOP_BL']],
+          comment: 'ATJAUNOTS v3.11 (Beigas #4): Īsā balansētā XLR līnija no FOH Behringer DCX2496 tieši augšā uz 4. stūra skandu LD Systems ICOA PRO 12 A kreisajā apakšējā stūrī virs FOH (TOP-BL, 0 sienas urbumu).'
         },
 
         // ---------------- SKATUVE & SABVŪFERI ----------------
@@ -1418,15 +1467,23 @@
         },
         {
           code: 'VEN-A-7', group: 'GR-1', cat: 'AUDIO', isNew: false, panelBox: 'LIEL_SADALE',
-          zone: 'SKATUVE', target: '2× Aktīvo 18" Sabvūferu 230V barošana (caur FOH slēdzi [2. SUBI]!)',
-          spec: 'CYKY-J 3 × 2.5 mm²', length: 35, phase: 'L1 (Tīrā Audio)', breaker: '1P C16A → FOH 2P 20A/25A',
-          startLabel: '1. Lielā sadalne → FOH [2. SUBI]', endLabel: '2× Sabvūferi (SUB 1 & SUB 2)',
+          zone: 'FOH', target: '3× Aktīvo 18" Sabvūferu pozīciju 230V barošana (SUB.2, SUB.1 & SUB.3 caur FOH [2. SUBI]!)',
+          spec: 'CYKY-J 3 × 2.5 mm²', length: 45, phase: 'L1 (Tīrā Audio)', breaker: '1P C16A → FOH 2P 20A/25A',
+          startLabel: '1. Lielā sadalne → FOH [2. SUBI]', endLabel: 'SUB.2 (FOH) → SUB.1 (TOP-TL) → SUB.3 (pie Ekrāna)',
           holes: ['C4', 'C1'],
+          noBranchEndPins: true,
+          midPins: [
+            { pt: 'SUB2', label: 'SUB #2', bg: '#0284c7', border: '#bae6fd', dy: -14, dx: 42, w: 54 },
+            { pt: 'SUB1', label: 'SUB #1', bg: '#0284c7', border: '#bae6fd', dy: 20, dx: 36, w: 54 },
+            { pt: 'SUB3', label: 'BEIGAS (SUB #3)', bg: '#2563eb', border: '#ffffff', dy: 20, dx: 22, w: 78 }
+          ],
           paths: [
             ['SADALE', 'C4', 'C1_IN', 'C1', 'C1_OUT', 'FOH'],
-            ['FOH', 'TRAY_BL', 'SUB2', 'SUB1']
+            ['FOH', 'TRAY_BL', 'TRAY_TL', 'C5_IN', 'SUB3_PIL', 'SUB3_STEP', 'SUB3'],
+            ['TRAY_BL', 'SUB2'],
+            ['TRAY_TL', 'SUB1']
           ],
-          comment: 'ATJAUNOTS v3.6: No 1. Lielās sadalnes (L1, C16A) vispirms nokāpj FOH 4-moduļu DIN kārbiņā uz otro 20A/25A 2-polu slēdzi [2. SUBI] (blakus [1. TOPI] slēdzim) un tālāk nobaro abu sabvūferu rozetes! Ļauj ieslēgt secībā Pults → Topi → pēc 1 sek. Subi (bez automāta izsišanas un bez staigāšanas apkārt).'
+          comment: 'PAGARINĀTS v3.11: No 1. Lielās sadalnes (tīrā L1 Audio fāze, C16A) caur C4 un C1 vispirms ieiet FOH 4-moduļu DIN kārbiņas 2. slēdzī [2. SUBI] (20A/25A 2-polu). No slēdža baro visas 3 sabvūferu pozīcijas: 1) SUB.2 kreisajā apakšējā stūrī pie FOH, 2) pa kreiso reni SUB.1 kreisajā augšējā stūrī pie TOP-3 (TL), un 3) tālāk pa augšējo reni līdz SUB.3 pie 4m Ekrāna / vidus kolonnas!'
         },
         {
           code: 'VEN-L-5', group: 'GR-2', cat: 'POWER', isNew: false, panelBox: 'LIEL_SADALE',
@@ -1748,21 +1805,30 @@
         // ================ 10 NEW GREY-BADGED CABLES (JAUNS v3) ================
         {
           code: 'VEN-SIG-SUB1', group: 'GR-3', cat: 'AUDIO', isNew: true, panelBox: 'MAZ_FOH',
-          zone: 'SKATUVE', target: '1. Aktīvā 18" Sabvūfera XLR signāls',
-          spec: 'Sommer Stage 22 XLR', length: 8, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5',
-          startLabel: 'HUB 1: FOH DCX2496 (OUT 5)', endLabel: 'Apakšējais stūris / Skatuve: SUB #1',
+          zone: 'FOH', target: '1. Aktīvā 18" Sabvūfera XLR signāls — Kreisais augšējais stūris (pie TOP-3 / TOP-TL)',
+          spec: 'Sommer Stage 22 XLR', length: 16, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5 (Sub)',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 5)', endLabel: 'SUB.1 — Kreisais augšējais stūris (pie TOP-TL)',
           holes: [],
-          paths: [['FOH', 'TRAY_BL', 'SUB1']],
-          comment: 'JAUNS v3: Balansēts XLR signāla kabelis 1. aktīvajam sabvūferim no Behringer DCX2496 5. izejas (papildina spēka vadu VEN-A-7 caur FOH [2. SUBI] slēdzi).'
+          paths: [['FOH', 'TRAY_BL', 'TRAY_TL', 'SUB1']],
+          comment: 'ATJAUNOTS v3.11: Balansēts XLR signāla kabelis 1. sabvūfera pozīcijai (SUB.1) Zāles kreisajā augšējā stūrī zem TOP-3 (TL) — iet no FOH DCX2496 pa kreisās sienas OBO renes vājstrāvu nodalījumu (0 urbumu).'
         },
         {
           code: 'VEN-SIG-SUB2', group: 'GR-3', cat: 'AUDIO', isNew: true, panelBox: 'MAZ_FOH',
-          zone: 'SKATUVE', target: '2. Aktīvā 18" Sabvūfera XLR signāls',
-          spec: 'Sommer Stage 22 XLR', length: 16, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 6',
-          startLabel: 'HUB 1: FOH DCX2496 (OUT 6)', endLabel: 'Apakšējais stūris / Skatuve: SUB #2',
+          zone: 'FOH', target: '2. Aktīvā 18" Sabvūfera XLR signāls — Kreisais apakšējais stūris (pie FOH / TOP-4)',
+          spec: 'Sommer Stage 22 XLR', length: 6, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5/6 (Sub)',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 5/6)', endLabel: 'SUB.2 — Kreisais apakšējais stūris (pie FOH)',
           holes: [],
           paths: [['FOH', 'TRAY_BL', 'SUB2']],
-          comment: 'JAUNS v3: Balansēts XLR signāla kabelis 2. aktīvajam sabvūferim OBO renes vājstrāvu ailē.'
+          comment: 'ATJAUNOTS v3.11: Īsais balansētais XLR signāla kabelis 2. sabvūfera pozīcijai (SUB.2) Zāles kreisajā apakšējā stūrī turpat pie FOH un [2. SUBI] slēdža (0 urbumu).'
+        },
+        {
+          code: 'VEN-SIG-SUB3', group: 'GR-3', cat: 'AUDIO', isNew: true, panelBox: 'MAZ_FOH',
+          zone: 'FOH', target: '3. Aktīvā 18" Sabvūfera XLR signāls — Augšējā siena pie 4m Ekrāna / vidus kolonnas',
+          spec: 'Sommer Stage 22 XLR', length: 22, phase: 'Balansēts Audio', breaker: 'DCX2496 OUT 5/6 (Sub)',
+          startLabel: 'HUB 1: FOH DCX2496 (OUT 5/6)', endLabel: 'SUB.3 — Pie 4m Ekrāna / augšējās kolonnas',
+          holes: [],
+          paths: [['FOH', 'TRAY_BL', 'TRAY_TL', 'C5_IN', 'SUB3_PIL', 'SUB3_STEP', 'SUB3']],
+          comment: 'JAUNS v3.11: Trešais sabvūfera balansētais XLR signāla kabelis (SUB.3) no FOH DCX2496 pa kreisās un augšējās sienas OBO reni līdz augšējās sienas vidējai kolonnai (pilastram) pie 4m Ekrāna labās malas (kopā ar pagarināto 230V līniju VEN-A-7).'
         },
         {
           code: 'VEN-SIG-9A', group: 'GR-3', cat: 'AUDIO', isNew: true, panelBox: 'MAZ_FOH',
@@ -2022,10 +2088,27 @@
         });
       }
 
+      function migrateLegacyStatusMap() {
+        if (statusMap && statusMap['VEN-SIG-TOP1..4']) {
+          const leg = statusMap['VEN-SIG-TOP1..4'];
+          ['VEN-SIG-TOP1', 'VEN-SIG-TOP2', 'VEN-SIG-TOP3', 'VEN-SIG-TOP4'].forEach(k => {
+            if (!statusMap[k]) {
+              statusMap[k] = {
+                pulled: !!leg.pulled,
+                labeled: !!leg.labeled,
+                connected: !!leg.connected,
+                panelSlot: '',
+                destSlot: '',
+                note: leg.note ? String(leg.note) : ''
+              };
+            }
+          });
+        }
+      }
       function loadState() {
         try {
           const rawSt = localStorage.getItem(STORAGE_KEY_STATUS);
-          if (rawSt) statusMap = JSON.parse(rawSt) || {};
+          if (rawSt) { statusMap = JSON.parse(rawSt) || {}; migrateLegacyStatusMap(); }
           const savedMode = localStorage.getItem(STORAGE_KEY_MODE);
           if (savedMode === 'OPS' || savedMode === 'BUILD') {
             appMode = savedMode;
@@ -2036,7 +2119,7 @@
             const metaPatch = JSON.parse(rawMeta);
             cables.forEach(c => {
               // Preserve updated v3.6 targets for modernized HVAC/Audio/Bridges while keeping custom user edits on others
-              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8','IT-BAR-1B','IT-BAR-2B','IT-BAR-2C','VEN-S-2','VEN-S-6','VEN-S-7'];
+              const v36Locked = ['VEN-V-3','VEN-V-4','VEN-V-5','VEN-A-6','VEN-A-7','IT-SW-1','TILTS-L2','TILTS-DMX','VEN-L-1','VEN-L-2','VEN-L-3','VEN-L-4','VEN-L-5','VEN-L-7','VEN-L-8','IT-BAR-1B','IT-BAR-2B','IT-BAR-2C','VEN-S-2','VEN-S-6','VEN-S-7','VEN-SIG-TOP1','VEN-SIG-TOP2','VEN-SIG-TOP3','VEN-SIG-TOP4','VEN-SIG-SUB1','VEN-SIG-SUB2','VEN-SIG-SUB3'];
               if (metaPatch[c.code] && !v36Locked.includes(c.code)) {
                 Object.assign(c, metaPatch[c.code]);
               }
@@ -2221,16 +2304,18 @@
           });
         }
 
-        const seenEnds = new Set();
-        cable.paths.forEach((br, idx) => {
-          const endKey = br[br.length - 1];
-          if ((cable.code === 'VEN-A-6' || cable.code === 'VEN-A-7') && idx === 0) return;
-          if (!seenEnds.has(endKey) && PT[endKey]) {
-            seenEnds.add(endKey);
-            const ep = PT[endKey];
-            drawEndpointPin(ep[0], ep[1], seenEnds.size === 1 ? 'BEIGAS' : 'BEIGAS #' + seenEnds.size, strokeColor, '#ffffff', 20);
-          }
-        });
+        if (!cable.noBranchEndPins) {
+          const seenEnds = new Set();
+          cable.paths.forEach((br, idx) => {
+            const endKey = br[br.length - 1];
+            if ((cable.code === 'VEN-A-6' || cable.code === 'VEN-A-7') && idx === 0) return;
+            if (!seenEnds.has(endKey) && PT[endKey]) {
+              seenEnds.add(endKey);
+              const ep = PT[endKey];
+              drawEndpointPin(ep[0], ep[1], seenEnds.size === 1 ? 'BEIGAS' : 'BEIGAS #' + seenEnds.size, strokeColor, '#ffffff', 20);
+            }
+          });
+        }
       }
 
       function drawEndpointPin(cx, cy, label, bgHex, borderHex, yOffset, xOffset, customW) {
@@ -3496,10 +3581,10 @@
           wsLeg['!cols'] = [{ wch: 44 }, { wch: 24 }, { wch: 24 }, { wch: 16 }, { wch: 42 }, { wch: 26 }, { wch: 26 }, { wch: 10 }, { wch: 32 }];
 
           const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_10');
+          XLSX.utils.book_append_sheet(wb, ws, 'Elektro_Gust_Zale_v3_11');
           XLSX.utils.book_append_sheet(wb, wsLeg, '3_Skapju_Durvju_Legenda');
           XLSX.utils.book_append_sheet(wb, wsSum, '3_Skapju_Kopsavilkums');
-          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_10_3Skapji.xlsx');
+          XLSX.writeFile(wb, 'Elektrība_Gust_2026_Zāle_v3_11_3Skapji.xlsx');
           showToast('Eksportēts XLSX ar 3-Skapju pasi un durvju leģendu!');
         } else {
           const csv = exportRows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -3507,7 +3592,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Gust_Zale_3Skapju_Pase_v3_10.csv';
+          a.download = 'Gust_Zale_3Skapju_Pase_v3_11.csv';
           a.click();
           URL.revokeObjectURL(url);
           showToast('Eksportēts CSV fails!');
@@ -3665,6 +3750,7 @@
           const parsed = JSON.parse(fileObj.content);
           if (parsed && parsed.statusMap) {
             statusMap = parsed.statusMap;
+            migrateLegacyStatusMap();
             localStorage.setItem(STORAGE_KEY_STATUS, JSON.stringify(statusMap));
             ghConfig.lastSync = new Date().toLocaleTimeString('lv-LV');
             localStorage.setItem(STORAGE_KEY_GH, JSON.stringify(ghConfig));
